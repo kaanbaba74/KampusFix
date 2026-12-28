@@ -282,3 +282,23 @@ Tarih: 28 Aralık 2026
 - Geliştirme ve üretim ayrı Supabase projeleri olacak; üretim projesi Faz 16'da açılacak.
 
 Yalnızca belge değişti; kod komutları yeniden çalıştırılmadı.
+
+## Alt faz 4.6: Uzak kontrol komutu ve yerel kabul testi
+
+Tarih: 28 Aralık 2026
+
+- `npm run db:check`: `.env.local` değerleriyle gerçek projeye bağlanır; tabloların varlığını, `anon` erişiminin reddini ve `audit_log`'un değiştirilemediğini denetler. Anahtar veya satır içeriği yazdırmaz, veri değiştirmez. `npm test` kapsamında değildir.
+- `supabase/.temp` ve `supabase/.branches` Git dışında bırakıldı.
+- CSP değişmedi: tarayıcı henüz Supabase'e bağlanmıyor.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 128 test geçti; tüm migration'lar boş PostgreSQL 17.5'e sırayla uygulandı |
+| `npm run db:check`, yerel sahte sunucu | doğru anahtarla geçti; yanlış anahtar ve eksik değerlerde beklendiği gibi kaldı |
+| Tarayıcı paketinde `SERVICE_ROLE` / `pglite` | yok |
+| Branch değişikliklerinde anahtar kalıbı araması | eşleşme yok |
+| `npm audit` | çalıştırılmadı: paket listesini npm sunucusuna gönderir, kullanıcı onayı bekliyor. Bu fazda bir geliştirme paketi eklendi |
+
+Kalan: 4.7. Gerçek Supabase projesine henüz bağlanılmadı.
