@@ -424,3 +424,19 @@ Tarih: 29 Aralık 2026
 | `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor. Bu fazda `@supabase/ssr` ve bağımlılığı `cookie` eklendi |
 
 Kalan: 5.7. Gerçek Supabase'de kayıt, e-posta ve trigger henüz denenmedi; migration uygulanmadı.
+
+## Alt faz 5.7: Gerçek Supabase projesi (sürüyor)
+
+Tarih: 29 Aralık 2026
+
+- `20261228130000_create_profile_on_signup.sql`, kullanıcı onayıyla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama öncesi | yalnızca bu migration bekliyordu |
+| `migration list --remote` | dört migration yerelde ve uzakta aynı |
+| Uzak trigger sorgusu (salt okunur) | trigger etkin, `search_path` boş, `anon` ve `authenticated` fonksiyonu çalıştıramıyor |
+| `db advisors --remote` | sorun yok |
+| `npm run db:check` | 11 test geçti; projede henüz profil yok |
+
+Kalan (kullanıcı): panelde Site URL, Redirect URLs ve en kısa parola 10; `.env.local` içine `SITE_URL`. Ardından gerçek kayıt, onay, giriş ve parola sıfırlama denemesi.
