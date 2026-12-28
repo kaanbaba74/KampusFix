@@ -78,7 +78,7 @@ Kararlar:
 ## Faz 7: Öğrenci paneli ve profil
 Branch: `phase/07-ogrenci-paneli`. Yeni paket ve yeni migration gerekmiyor: gereken politika, yetki ve indeksler Faz 4 ve 6'da kuruldu.
 - [x] 7.1 Veri katmanı: yalnızca oturum sahibinin taleplerini okuyan sunucu sorguları, filtre ve sayfa parametresinin doğrulanması (29.12.2026)
-- [ ] 7.2 Öğrenci ana paneli: açık ve sonuçlanan talepler, yeni talep bağlantısı, panel menüsü, boş/yükleniyor/hata durumları
+- [x] 7.2 Öğrenci ana paneli: açık ve sonuçlanan talepler, yeni talep bağlantısı, panel menüsü, boş/yükleniyor/hata durumları (29.12.2026)
 - [ ] 7.3 `Taleplerim`: durum filtresi ve sayfalama
 - [ ] 7.4 Profil: bilgileri gösterme, yalnızca ad soyad düzenleme
 - [ ] 7.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler

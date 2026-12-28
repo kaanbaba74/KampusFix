@@ -566,3 +566,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 336 test geçti |
+
+## Alt faz 7.2: Öğrenci ana paneli
+
+Tarih: 29 Aralık 2026
+
+- `/panel`: açık talepler (son güncellenen 5 kayıt ve toplam sayı), son sonuçlananlar, "Yeni talep" ve bütün taleplere bağlantı. Personel ve admin kısa bir bilgi metni görür.
+- Panel sayfalarının ortak menüsü eklendi. Menü yetki vermez; her sayfa `requireRole()` çağırır.
+- Yükleniyor durumunda iskelet, boş durumda açıklama, hatada menü yerinde kalarak "Tekrar dene" gösterilir.
+- `/panel/talepler/yeni` yalnızca formun yakında açılacağını söyler; form Faz 8'de.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 337 test geçti |
