@@ -221,17 +221,17 @@ Branch: `phase/15-test-guvenlik`.
 - [x] 15.1 Eksik haritası (29.12.2026)
 - [x] 15.2 Tarayıcı testi altyapısı ve rol x sayfa/işlem/fotoğraf matrisi (29.12.2026)
 - [x] 15.3 Güvenlik denetimi, düzeltmeler ve regresyon testleri (29.12.2026)
-- [ ] 15.4 Hesap, öğrenci, personel ve yönetici akışları; menü, klavye, 320 px, koyu tema, erişilebilirlik
+- [x] 15.4 Hesap, öğrenci, personel ve yönetici akışları; menü, klavye, 320 px, koyu tema, erişilebilirlik (29.12.2026)
 - [ ] 15.5 Korumaları bozarak testlerin kanıtlanması, kararlılık
 - [ ] 15.6 Kapalı CI hazırlığı ve test belgesi
 - [ ] 15.7 `main`'e birleştirme, GitHub'a gönderme
 
 Eksik haritası:
-- [ ] Kalıcı tarayıcı testi yok; Faz 13-14 denemeleri elle yapılmıştı.
+- [x] Kalıcı tarayıcı testi yok; Faz 13-14 denemeleri elle yapılmıştı.
 - [x] Yetki testleri fonksiyonları çağırıyor; gerçek sunucuya doğrudan gelen istek sınanmıyor.
 - [x] Denetimi unutulmuş yeni bir sayfa veya işlemi yakalayan test yok.
 - [x] CSP, başlık, çerez, yabancı köken, açık yönlendirme ve XSS üretim derlemesinde otomatik sınanmıyor.
-- [ ] Menü, klavye, 320 px, koyu tema ve erişilebilirlik otomatik sınanmıyor.
+- [x] Menü, klavye, 320 px, koyu tema ve erişilebilirlik otomatik sınanmıyor.
 - [ ] CI yalnızca sır taraması yapıyor.
 
 Zaten yeterli olanlar (tekrar yazılmadı): RLS ve yetki listesi, doğrulama kuralları, çift gönderim, kesinti, istek sınırının ayrıntıları, fotoğraf temizleme.

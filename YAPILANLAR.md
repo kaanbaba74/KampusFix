@@ -1436,3 +1436,13 @@ Kritik, yüksek ve orta düzeyde bulgu yok.
 - `e2e/security.spec.ts` üretim derlemesinde sınar: başlıklar, nonce, HSTS, çerez, uydurma oturum, yabancı kökenden form, açık yönlendirme, XSS, zararlı dosya, giriş sınırı, hata ekranı, tarayıcıya giden dosyalar, kayıtlar.
 - CSP gevşetilmedi. Yetki, RLS ve sunucu denetimi değişmedi.
 - Sır taraması: bütün Git geçmişi (107 commit) 13 kalıpla arandı, gerçek anahtar yok; tek eşleşme maskeleme testindeki uydurma adres. Gitleaks bu bilgisayarda çalıştırılmadı, gönderimde GitHub üzerinde çalışır.
+
+## Alt faz 15.4: Ana akışlar ve arayüz
+
+Tarih: 29 Aralık 2026
+
+- `e2e/auth.spec.ts`: kayıt, e-posta onayı, giriş, çıkış, parola sıfırlama, form doldururken biten oturum.
+- `e2e/flows.spec.ts`: öğrenci (hatalı form, fotoğraflı talep, yorum, süzgeç, profil), personel (süzme, atama, öncelik, durum, kapatma, çakışma, öğrenciye bildirim), yönetici (rol, yanlış parola, denetim kaydı).
+- `e2e/ui.spec.ts`: 23 sayfa ziyareti 320 ve 1280 px, açık ve koyu temada axe-core (WCAG 2.2 AA) ve yatay taşma ile; telefon menüsü, yalnızca klavyeyle giriş, onay penceresi odağı, tema seçimi. Yeni sorun çıkmadı.
+- axe-core ayrıca eklenmedi; `eslint-config-next` ile gelen, lockfile'da sabit sürüm kullanılır.
+- Yalnızca Edge ile denendi; gerçek telefon, ekran okuyucu, Safari ve Firefox denenmedi.
