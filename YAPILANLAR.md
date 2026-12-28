@@ -719,3 +719,27 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 419 test geçti |
+
+## Alt faz 8.6: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, sahte sayaç servisi ve uydurma hesaplarla yapıldı; gerçek projeye bağlanılmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 419 test geçti; 59'u Faz 8'de eklendi |
+| 360 px: boş form, hatalı form, başarı bildirimi | yatay taşma ve 44 px'ten küçük alan yok |
+| 1280 px: talep formu | geçti |
+| Art arda üç tıklama; JavaScript'siz aynı anda iki gönderim | tek talep açıldı |
+| Gizli `status` ve `created_by` alanı ekleme | reddedildi, kayıt açılmadı |
+| Veritabanı hatası | genel mesaj göründü; yazılanlar korundu, aynı formla yeniden gönderim tek talep açtı |
+| HTML ve SQL metni | listede düz metin olarak göründü, çalışmadı |
+| Sık talep; sayaç servisi bozukken sık talep | altıncı istek kaydedilmedi |
+| Aynı hesaba art arda yanlış parola | on birinci deneme durduruldu |
+| Personel, oturumsuz ve başka siteden gönderim | kayıt açılmadı (404, girişe yönlendirme, 500) |
+| CSP | `unsafe-eval` ve `*` yok, formda ihlal oluşmadı |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` | yok |
+| Paket dosyaları | değişmedi |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |

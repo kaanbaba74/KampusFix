@@ -98,7 +98,7 @@ Branch: `phase/08-talep-olusturma`. Yeni paket gerekmiyor: sayaç servisine `fet
 - [x] 8.3 İstek sınırlama: ortak sayaç, servis yoksa yedek davranış; giriş, kayıt ve parola sıfırlamaya uygulama (29.12.2026)
 - [x] 8.4 Talep kaydı: sunucuda rol, alan ve sınır denetimi; çift gönderimde tek talep (29.12.2026)
 - [x] 8.5 Talep formu: istemci doğrulaması, erişilebilir hata ve başarı bildirimi (29.12.2026)
-- [ ] 8.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [x] 8.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
 - [ ] 8.7 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
 
 Kararlar:
