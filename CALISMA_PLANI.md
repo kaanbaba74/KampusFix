@@ -203,7 +203,7 @@ Branch: `phase/14-performans-log`.
 - [x] 14.2 Gereksiz JavaScript ve art arda bekleyen istekler (29.12.2026)
 - [x] 14.3 Supabase yanıt vermezse zaman aşımı (29.12.2026)
 - [x] 14.4 Tek biçimli, kişisel veri içermeyen kayıtlar ve hata kaydı (29.12.2026)
-- [ ] 14.5 Sağlık adresi
+- [x] 14.5 Sağlık adresi (29.12.2026)
 - [ ] 14.6 İki hesapla sızıntı testi, kesinti senaryoları, yerel kabul testi
 - [ ] 14.7 `main`'e birleştirme, GitHub'a gönderme
 

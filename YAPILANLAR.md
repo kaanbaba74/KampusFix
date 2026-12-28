@@ -1360,3 +1360,12 @@ Tarih: 29 Aralık 2026
 - Yakalanmayan her hatada `request.failed` satırı düşer. Kullanıcının ekranda gördüğü hata kodunu sayfanın yoluyla eşleştirir; adresteki kimlik, süzgeç ve çerez yazılmaz.
 - Yavaş (2 saniyeden uzun), zaman aşımına uğrayan ve başarısız Supabase çağrıları kısa adıyla yazılır.
 - Dış hata izleme hesabı açılmadı. Next.js'in açılışta yazdığı birkaç satır, düzenleyici devreye girmeden çıktığı için düz metindir.
+
+## Alt faz 14.5: Sağlık adresi
+
+Tarih: 29 Aralık 2026
+
+- `/saglik`: uygulama, Data API ve veritabanı çalışıyorsa 200, sorun varsa 503 döner. Neyin bozulduğunu, sürümü veya adresi söylemez; ayrıntı yalnızca kayıttadır.
+- Denetim veri okumaz: veritabanının oturumsuz sorguyu reddetmesi çalıştığını gösterir. Auth servisini ve fotoğraf deposunu ayrıca denetlemez.
+- Sonuç 10 saniye saklanır; aynı anda gelen 30 istek Supabase'e tek çağrı olarak gider.
+- Adresi düzenli yoklayacak uptime servisi yayından sonra (Faz 16) bağlanır; hesap gerektirir.

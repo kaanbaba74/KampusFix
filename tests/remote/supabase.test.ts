@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { describe, expect, it } from "vitest";
 import { getSupabaseAdminEnv } from "@/lib/env";
+import { isHealthy } from "@/lib/health";
 import { getPublicEnv } from "@/lib/public-env";
 
 const tables = ["profiles", "requests", "request_comments", "audit_log", "request_photos"];
@@ -16,6 +17,10 @@ function connect(kind: "anon" | "service") {
 
 // Hiçbir test veri yazmaz veya satır içeriği yazdırmaz.
 describe("uzak Supabase projesi", () => {
+  it("sağlık denetimi çalışan projeyi tanır", async () => {
+    expect(await isHealthy()).toBe(true);
+  });
+
   it.each(tables)("%s: tablo var ve service_role okuyabiliyor", async (table) => {
     const { error } = await connect("service").from(table).select("id").limit(1);
     expect(error?.code ?? "hata yok").toBe("hata yok");
