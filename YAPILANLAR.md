@@ -911,3 +911,18 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 586 test geçti |
+
+## Alt faz 10.4: Talep detayı ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/talepler/<id>`: talep bilgileri, fotoğraf, yorum formu, yorumlar ve durum geçmişi. Listedeki başlık buraya açılır; `RequestPhoto` listeden detaya taşındı.
+- Kapalı talepte form yerine açıklama görünür. Personele, yorumunu talep sahibinin de gördüğü ve personele özel not olmadığı yazılır.
+- Yorum ve geçmiş sayfaları birbirinden bağımsız ilerler; yorum formu ilk sayfadadır.
+- Yükleniyor iskeleti üst klasörlerden sayfaların kendi klasörlerine taşındı. Üstteyken bulunamayan talep 404 sayfasını 200 koduyla açıyordu; şimdi kod da 404. Bunun için özet ve liste sayfaları `(ozet)` ve `(liste)` klasörlerine girdi, adresleri değişmedi.
+- Bunun bedeli: listeden detaya geçerken iskelet görünmez, eski sayfa detay hazır olana kadar ekranda kalır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 589 test geçti |

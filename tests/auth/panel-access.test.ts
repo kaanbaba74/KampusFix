@@ -1,7 +1,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import PanelPage from "@/app/panel/page";
+import PanelPage from "@/app/panel/(ozet)/page";
 import ProfilePage from "@/app/panel/profil/page";
-import RequestsPage from "@/app/panel/talepler/page";
+import RequestsPage from "@/app/panel/talepler/(liste)/page";
+import RequestDetailPage from "@/app/panel/talepler/[id]/page";
 import NewRequestPage from "@/app/panel/talepler/yeni/page";
 import { signIn } from "@/features/auth/actions";
 import { startFakeSupabase, type FakeSupabase } from "./fake-supabase";
@@ -56,5 +57,19 @@ describe("panel sayfalarının erişimi", () => {
     for (const [, open] of studentPages) await expect(open()).rejects.toThrow(NotFoundError);
     expect(await PanelPage()).toBeTruthy();
     expect(await ProfilePage()).toBeTruthy();
+  });
+
+  it("talep detayı: sahibi, personel ve yönetici açar; başka öğrenci ve oturumsuz açamaz", async () => {
+    const open = (id: string) => RequestDetailPage({ params: Promise.resolve({ id }), searchParams });
+    const mine = fake.addRequest(me, 1).id;
+    const theirs = fake.addRequest("baskasi", 2).id;
+    await expect(open(mine)).rejects.toMatchObject({ to: "/giris?durum=giris-gerekli" });
+    await login("student");
+    expect(await open(mine)).toBeTruthy();
+    await expect(open(theirs)).rejects.toThrow(NotFoundError);
+    for (const role of ["staff", "admin"]) {
+      await login(role);
+      expect(await open(theirs)).toBeTruthy();
+    }
   });
 });

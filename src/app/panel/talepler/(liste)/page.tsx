@@ -7,6 +7,7 @@ import { textLinkClass } from "@/components/ui/text-link-class";
 import { statusLabels } from "@/features/requests/labels";
 import { requestMessages } from "@/features/requests/messages";
 import { getOwnRequestPage } from "@/features/requests/own-requests";
+import { Pager } from "@/features/requests/pager";
 import { parseRequestFilter, requestListHref, type RequestFilter } from "@/features/requests/request-filter";
 import { EmptyRequests, RequestList, RequestListSkeleton } from "@/features/requests/request-list";
 import { requireRole } from "@/lib/auth";
@@ -94,21 +95,7 @@ async function RequestPage({ filter }: { filter: RequestFilter }) {
         </h2>
         <RequestList requests={requests} />
       </section>
-      {(page > 1 || hasNext) && (
-        <nav aria-label="Sayfalar" className="flex flex-wrap items-center gap-3">
-          {page > 1 && (
-            <Link href={requestListHref({ status, page: page - 1 })} className={secondaryButtonClass}>
-              Önceki
-            </Link>
-          )}
-          <span>Sayfa {page}</span>
-          {hasNext && (
-            <Link href={requestListHref({ status, page: page + 1 })} className={secondaryButtonClass}>
-              Sonraki
-            </Link>
-          )}
-        </nav>
-      )}
+      <Pager label="Sayfalar" page={page} hasNext={hasNext} href={(next) => requestListHref({ status, page: next })} />
     </>
   );
 }
