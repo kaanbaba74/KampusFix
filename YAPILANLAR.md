@@ -647,3 +647,120 @@ Tarih: 29 Aralık 2026
 Açık: ilk admin henüz atanmadı, `npm audit` kullanıcı onayı bekliyor.
 
 Faz 7 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 8.1: Doğrulama kuralları
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/08-talep-olusturma` açıldı, Faz 8 alt fazlara bölündü.
+- `src/features/requests/schemas.ts`: kategori, konum, başlık, açıklama ve öncelik için tek Zod şeması. Tarayıcı ve sunucu aynı şemayı kullanacak.
+- Uzunluklar veritabanıyla aynı. Yalnızca boşluk, görünmez karakter veya noktalama içeren metin ile denetim ve yazı yönü karakterleri reddedilir.
+- Formda olmayan alan (`created_by`, `status`, `assigned_to` gibi) gelirse istek tümden reddedilir. HTML ve SQL metni değiştirilmez, düz veri olarak geçer.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 374 test geçti |
+
+## Alt faz 8.2: Gönderim numarası ve günlük sınır
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration: `20261229130000_request_submission_and_daily_limit.sql`. Eski migration'lar değişmedi, veri silinmiyor.
+- `requests.submission_id`: aynı kullanıcı aynı numarayla ikinci talep açamaz.
+- Günlük sınır: kullanıcı kendi oturumuyla 24 saatte en çok 20 talep açar. Uygulamayı atlayıp Supabase'e doğrudan yazan istek de bu sınıra takılır.
+- Testler: ikinci gönderim, başka öğrencinin aynı numarası, yirmi birinci talep, toplu ekleme, 24 saatten eski talepler, HTML ve SQL metni.
+- Test veritabanı tek bağlantılıdır; gerçekten aynı anda gelen iki eklemenin sıraya girmesi (kilit) yerelde sınanmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 381 test geçti |
+
+## Alt faz 8.3: İstek sınırlama
+
+Tarih: 29 Aralık 2026
+
+- `src/lib/rate-limit.ts`: 15 dakikalık ortak sayaç. Giriş, kayıt, parola sıfırlama isteği ve yeni parola kaydı sınırlı; talep sınırı 8.4'te bağlanacak. Sınırların tablosu `docs/SECURITY.md` içinde.
+- Yeni paket yok: Upstash'in HTTP arayüzüne `fetch` ile bağlanılır, en çok 1 saniye beklenir.
+- Servis yoksa, yanlış yanıt verirse veya geç kalırsa aynı sınırlar sunucu belleğinde sayılır ve loga 15 dakikada bir uyarı düşer. Gerekçesi `CALISMA_PLANI.md` Faz 8 kararlarında.
+- Sınıra takılan istek Supabase'e gitmez. Yanıt, hesap olsa da olmasa da aynıdır. Servise IP ve e-posta açık yazılmaz.
+- Testler sahte sayaç servisiyle yapıldı; gerçek Upstash hesabı henüz yok.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 399 test geçti |
+
+## Alt faz 8.4: Talep kaydı
+
+Tarih: 29 Aralık 2026
+
+- `src/features/requests/actions.ts`: `createRequest` önce öğrenci rolünü denetler, sonra formu doğrular, sonra isteği sayar ve kaydeder. Sahip, durum ve atama istekten okunmaz.
+- Formda olmayan alan (`created_by`, `status`, `assigned_to`, `role` gibi) gelirse istek reddedilir ve veritabanına ulaşmaz.
+- Aynı form aynı anda veya art arda gönderilirse tek talep açılır, hepsi başarı görür. Aynı numarayla farklı içerik gelirse kullanıcı uyarılır ve yeni numarayla yeniden gönderebilir.
+- 15 dakikada en çok 5 talep. Sınıra takılan, geçersiz veya hata alan gönderimde yazılanlar korunur. Loga talep içeriği yazılmaz.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 419 test geçti |
+
+## Alt faz 8.5: Talep formu
+
+Tarih: 29 Aralık 2026
+
+- `/panel/talepler/yeni` artık talep formu: kategori, konum, başlık, açıklama, öncelik. Yanlış alanlar göndermeden önce tarayıcıda gösterilir; asıl denetim sunucudadır. Form JavaScript kapalıyken de çalışır.
+- Hatada odak ilk hatalı alana, alana bağlı olmayan sorunda mesaja gider. Yazılanlar ve seçimler korunur. Gönderirken düğme kapanır.
+- Talep açılınca `Taleplerim` sayfasında bildirim görünür ve odak ona gider.
+- Etiketli çok satırlı alan ve seçim listesi `src/components/ui/text-field.tsx` dosyasına eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 419 test geçti |
+
+## Alt faz 8.6: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, sahte sayaç servisi ve uydurma hesaplarla yapıldı; gerçek projeye bağlanılmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 419 test geçti; 59'u Faz 8'de eklendi |
+| 360 px: boş form, hatalı form, başarı bildirimi | yatay taşma ve 44 px'ten küçük alan yok |
+| 1280 px: talep formu | geçti |
+| Art arda üç tıklama; JavaScript'siz aynı anda iki gönderim | tek talep açıldı |
+| Gizli `status` ve `created_by` alanı ekleme | reddedildi, kayıt açılmadı |
+| Veritabanı hatası | genel mesaj göründü; yazılanlar korundu, aynı formla yeniden gönderim tek talep açtı |
+| HTML ve SQL metni | listede düz metin olarak göründü, çalışmadı |
+| Sık talep; sayaç servisi bozukken sık talep | altıncı istek kaydedilmedi |
+| Aynı hesaba art arda yanlış parola | on birinci deneme durduruldu |
+| Personel, oturumsuz ve başka siteden gönderim | kayıt açılmadı (404, girişe yönlendirme, 500) |
+| CSP | `unsafe-eval` ve `*` yok, formda ihlal oluşmadı |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` | yok |
+| Paket dosyaları | değişmedi |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
+
+## Alt faz 8.7: Gerçek Supabase projesi, Faz 8 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama öncesi | yalnızca yeni migration bekliyordu |
+| `migration list --remote` | sekiz migration yerelde ve uzakta aynı |
+| `npm run db:check` | 14 test geçti (biri yeni kolon için) |
+| Uzak yetki sorgusu (salt okunur) | öğrenci yalnızca beş form alanını ve `submission_id` yazabilir; günlük sınır trigger'ı ve benzersiz indeks etkin, `anon` yetkisiz |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti (env değerleri boşken, 419 test) |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Gerçek hesapla talep açma | yapılmadı; form sahte sunucuyla, veritabanı kuralları yerel PostgreSQL'de test edildi |
+| Gerçek Upstash servisi | denenmedi; hesap yok, bellek sayacı devrede |
+
+Açık: Upstash hesabı (yayından önce gerekli), ilk admin ataması, `npm audit` onayı.
+
+Faz 8 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).

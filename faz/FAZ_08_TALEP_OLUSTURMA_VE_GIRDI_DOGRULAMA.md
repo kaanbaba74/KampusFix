@@ -4,21 +4,21 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Talep formu: kategori, konum, başlık, açıklama ve öncelik alanlarını ekle.
-- [ ] Zod şemasıyla hem istemcide hem sunucuda doğrula; sunucu doğrulaması esas olsun.
-- [ ] Metin uzunluğu, izinli enum değerleri ve boşluk kontrollerini tanımla.
-- [ ] Talep sahibini oturumdan al; `created_by`, `status`, `assigned_to` değerlerini istemciden kabul etme.
-- [ ] Tekrarlı gönderimi önlemek için idempotency veya gönderim kilidi uygula.
-- [ ] Uygun rate limit ekle; limit servisi erişilemezse güvenli davranışı belirle.
-- [ ] Başarı ve hata bildirimlerini erişilebilir şekilde göster.
+- [x] Talep formu: kategori, konum, başlık, açıklama ve öncelik alanlarını ekle.
+- [x] Zod şemasıyla hem istemcide hem sunucuda doğrula; sunucu doğrulaması esas olsun.
+- [x] Metin uzunluğu, izinli enum değerleri ve boşluk kontrollerini tanımla.
+- [x] Talep sahibini oturumdan al; `created_by`, `status`, `assigned_to` değerlerini istemciden kabul etme.
+- [x] Tekrarlı gönderimi önlemek için idempotency veya gönderim kilidi uygula.
+- [x] Uygun rate limit ekle; limit servisi erişilemezse güvenli davranışı belirle.
+- [x] Başarı ve hata bildirimlerini erişilebilir şekilde göster.
 
 ## Güvenlik kapısı
-- [ ] Yetkisiz alan gönderme denemeleri reddediliyor.
-- [ ] XSS ve SQL injection denemeleri veri olarak ele alınıyor.
-- [ ] Spam/çok sık istek testleri geçiyor.
+- [x] Yetkisiz alan gönderme denemeleri reddediliyor.
+- [x] XSS ve SQL injection denemeleri veri olarak ele alınıyor.
+- [x] Spam/çok sık istek testleri geçiyor.
 
 ## Kabul kriterleri
-- [ ] Geçerli talep kaydediliyor; geçersiz payload veritabanına ulaşmıyor.
+- [x] Geçerli talep kaydediliyor; geçersiz payload veritabanına ulaşmıyor.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSiteUrl } from "@/lib/env";
+import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseDetachedClient, createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSessionCookie, sessionCookieOptions } from "@/lib/supabase/session-cookie";
 import { failedForm, invalidForm, type AuthFormState } from "./form-state";
@@ -14,6 +15,7 @@ export async function signUp(_state: AuthFormState, formData: FormData): Promise
   // Yalnızca bu iki alan okunur; istekle gelen rol veya başka bir alan Supabase'e iletilmez.
   const input = signUpSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
   if (!input.success) return invalidForm(formData, input.error);
+  if (await isRateLimited("signUp", input.data.email)) return failedForm(formData, authMessages.tooManyRequests);
 
   const { data, error } = await createSupabaseDetachedClient().auth.signUp({
     ...input.data,
@@ -34,6 +36,7 @@ const wrongCredentials = ["invalid_credentials", "email_not_confirmed", "user_ba
 export async function signIn(_state: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const input = signInSchema.safeParse({ email: formData.get("email"), password: formData.get("password") });
   if (!input.success) return invalidForm(formData, input.error);
+  if (await isRateLimited("signIn", input.data.email)) return failedForm(formData, authMessages.tooManyRequests);
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword(input.data);
@@ -67,6 +70,7 @@ export async function signOut() {
 export async function requestPasswordReset(_state: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const input = passwordResetRequestSchema.safeParse({ email: formData.get("email") });
   if (!input.success) return invalidForm(formData, input.error);
+  if (await isRateLimited("requestPasswordReset", input.data.email)) return failedForm(formData, authMessages.tooManyRequests);
 
   const error = await requestResetEmail(input.data.email);
   if (error) {
@@ -81,6 +85,7 @@ export async function resetPassword(_state: AuthFormState, formData: FormData): 
   // Önce parola denetlenir; kural hatasında tek kullanımlık kod harcanmaz.
   const input = newPasswordSchema.safeParse({ password: formData.get("password") });
   if (!input.success) return invalidForm(formData, input.error);
+  if (await isRateLimited("resetPassword")) return failedForm(formData, authMessages.tooManyRequests);
 
   const result = await changePasswordWithCode(String(formData.get("code") ?? ""), input.data.password);
   if (result.error) logAuthError("resetPassword", result.error);

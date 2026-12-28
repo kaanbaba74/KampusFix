@@ -26,6 +26,11 @@ describe("uzak Supabase projesi", () => {
     expect(error?.code).toBe(permissionDenied);
   });
 
+  it("requests.submission_id kolonu var", async () => {
+    const { error } = await connect("service").from("requests").select("submission_id").limit(1);
+    expect(error?.code ?? "hata yok").toBe("hata yok");
+  });
+
   it("audit_log service_role ile bile değiştirilemiyor", async () => {
     // Eşleşen kayıt yok; yetki verilmiş olsa bile veri değişmez.
     const { error } = await connect("service").from("audit_log").update({ action: "a.b" }).eq("record_id", noId);

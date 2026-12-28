@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
+import { FocusedNotice } from "@/components/ui/focused-notice";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { statusLabels } from "@/features/requests/labels";
+import { requestMessages } from "@/features/requests/messages";
 import { getOwnRequestPage } from "@/features/requests/own-requests";
 import { parseRequestFilter, requestListHref, type RequestFilter } from "@/features/requests/request-filter";
 import { EmptyRequests, RequestList, RequestListSkeleton } from "@/features/requests/request-list";
@@ -18,7 +20,8 @@ export default async function RequestsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await requireRole("student");
-  const filter = parseRequestFilter(await searchParams);
+  const params = await searchParams;
+  const filter = parseRequestFilter(params);
 
   return (
     <div className="flex flex-col gap-6">
@@ -28,6 +31,7 @@ export default async function RequestsPage({
           Yeni talep
         </Link>
       </div>
+      {params.bildirim === "talep-acildi" && <FocusedNotice>{requestMessages.created}</FocusedNotice>}
       <nav aria-label="Duruma göre süz">
         <ul className="flex flex-wrap gap-2">
           {[undefined, ...requestStatuses].map((status) => {

@@ -29,6 +29,18 @@ Kullanıcı hesapları · talep içerikleri (konum, açıklama) · yüklenen fot
 
 **Girdi/Çıktı:** Her girdi Zod ile sunucuda doğrulanır (uzunluk, tür, enum) · çıktı kaçışlı · yükleme: yalnızca `image/jpeg|png|webp`, ≤ 3 MB, rastgele dosya adı.
 
+**İstek sınırları (15 dakikada en çok, `src/lib/rate-limit.ts`):**
+
+| İşlem | IP | E-posta veya kullanıcı | IP + e-posta |
+|---|---|---|---|
+| Giriş | 100 | 50 | 10 |
+| Kayıt | 60 | 5 | yok |
+| Parola sıfırlama isteği | 60 | 5 | yok |
+| Yeni parola kaydı | 60 | yok | yok |
+| Talep açma | yok | 5 (ayrıca veritabanında günde 20) | yok |
+
+Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; her sunucu kopyası ayrı sayar, bu yüzden toplam sınır gevşer. IP, `x-forwarded-for` başlığının son değeridir. Vercel bu başlığı kendisi yazar; başka bir barındırmada başlığı yazan güvenilir bir ara sunucu gerekir. Sınıra takılan form HTTP 429 değil, formdaki hata mesajıyla yanıt alır.
+
 **HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
 
 **Gizlilik (KVKK):** Gereksiz kişisel veri toplama · fotoğraf yalnızca yetkili kişiye · silme/anonimleştirme planı.

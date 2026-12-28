@@ -14,7 +14,9 @@ export type FakeRequest = {
   description: string;
   location: string;
   category: string;
+  priority: string;
   status: string;
+  submission_id: string | null;
   created_by: string;
   created_at: string;
   updated_at: string;
@@ -140,7 +142,22 @@ export async function startFakeSupabase(port = 0) {
     }
     // RLS bilerek taklit edilmez: uygulama sahip filtresini unutursa başkasının satırı döner ve test düşer.
     if (path === "/rest/v1/requests") {
-      if (!current()) return fail(401, "42501");
+      const session = current();
+      if (!session) return fail(401, "42501");
+      if (request.method === "POST") {
+        // Kolon yetkisinin, ekleme politikasının ve benzersiz indeksin taklidi
+        const { title, description, location, category, priority, submission_id = null, ...forbidden } = body;
+        if (Object.keys(forbidden).length > 0 || roles.get(session.userId) !== "student") return fail(403, "42501");
+        const created_by = session.userId;
+        if (submission_id && requests.some((row) => row.created_by === created_by && row.submission_id === submission_id)) {
+          return fail(409, "23505");
+        }
+        const time = new Date().toISOString();
+        const content = { title, description, location, category, priority, submission_id };
+        requests.push({ ...content, id: randomUUID(), status: "new", created_by, created_at: time, updated_at: time });
+        response.writeHead(201);
+        return response.end();
+      }
       const query = url.searchParams;
       const rows = requests.filter((row) =>
         Object.entries(row).every(([column, value]) => {
@@ -262,7 +279,9 @@ export async function startFakeSupabase(port = 0) {
         description: "Koridordaki lamba iki gündür yanmıyor.",
         location: "A Blok 2. kat",
         category: "electrical",
+        priority: "normal",
         status: "new",
+        submission_id: null,
         created_by,
         created_at: time,
         updated_at: time,

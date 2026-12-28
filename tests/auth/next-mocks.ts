@@ -3,8 +3,10 @@ import { vi } from "vitest";
 // Server Action'ları Next.js sunucusu olmadan çağırmak için çerez kavanozu ve redirect taklidi.
 type Cookie = { name: string; value: string; options?: { maxAge?: number; httpOnly?: boolean } };
 export const jar = new Map<string, Cookie>();
+export const requestHeaders = new Headers({ "x-forwarded-for": "203.0.113.1" });
 
 export const headersMock = () => ({
+  headers: async () => requestHeaders,
   cookies: async () => ({
     getAll: () => [...jar.values()].map(({ name, value }) => ({ name, value })),
     set(name: string, value: string, options?: Cookie["options"]) {
