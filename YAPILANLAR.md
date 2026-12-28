@@ -204,3 +204,11 @@ Tarih: 28 Aralık 2026
 - 404 sayfasındaki "Ana sayfaya dön" tam sayfa yenileyerek açılıyor. Faz 3 öncesi sürümde de aynı; CSP ile ilgisi yok.
 
 Kalan: 3.6, private GitHub deposu ve gönderim onayı bekliyor.
+
+## Alt faz 3.6: CI'da Gitleaks (hazır, henüz çalışmadı)
+
+Tarih: 28 Aralık 2026
+
+- `.github/workflows/secret-scan.yml`: her push ve pull request'te tüm Git geçmişini Gitleaks 8.30.1 ile tarar. İndirilen dosya SHA-256 ile doğrulanır, `actions/checkout` commit kimliğiyle sabittir, iş yalnızca okuma yetkisi alır.
+- GitHub'a gönderim yapılmadı. Depo oturumsuz istekte 200 döndü, yani public; private yapılması, e-posta tercihi ve gönderim onayı bekleniyor.
+- Dosya ancak ilk gönderimden sonra denenebilir; "Secret taraması temiz" kriteri o zamana kadar açık.
