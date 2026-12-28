@@ -1219,3 +1219,12 @@ Tarih: 29 Aralık 2026
 
 - 39 sayfa ve durum, beş hesap türüyle ölçüldü: 320, 360, 640, 768 ve 1280 px, açık ve koyu tema, iki kat büyük yazı. Ölçüm üretim derlemesi, sahte Supabase ve Edge ile yapıldı; erişilebilirlik denetimi için projede zaten kurulu olan axe-core kullanıldı, yeni paket eklenmedi.
 - Bulunan yedi sorun ve sorun çıkmayan konular `CALISMA_PLANI.md` dosyasında. Yalnızca bulunan sorunlar düzeltilir.
+
+## Alt faz 13.2: Telefonda sade menü
+
+Tarih: 29 Aralık 2026
+
+- 768 px'ten dar ekranda üst menü "Menü" düğmesine, panel menüsü "Panel menüsü: (bulunulan bölüm)" düğmesine toplandı. 360 px'te ikisinin yüksekliği 242 px'ten 105 px'e indi. Geniş ekranda menü eskisi gibi satır hâlinde.
+- Açılıp kapanmayı tarayıcının kendi `details` öğesi yapar; JavaScript kapalıyken de çalışır. JavaScript açıkken sayfa değişince, Esc ile, dışarı dokununca ve sekme tuşuyla çıkınca kapanır.
+- Alt sayfalarda da bölüm işaretlenir (örneğin talep detayında "Talepler"). Okunmamış sayısı kapalı menüde de görünür ve yine tek istekle yenilenir.
+- JavaScript kapalıyken listelerin neden gelmediği panelde yazar.
