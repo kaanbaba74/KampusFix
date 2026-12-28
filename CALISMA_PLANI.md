@@ -142,7 +142,24 @@ Kararlar:
 - **Personel notu:** Bu fazda yok. Her yorumu talebin sahibi görür; ekran bunu personele de yazar.
 - **Detay sayfası:** Talebin sahibi, personel ve yönetici açabilir. Personelin talep listesi Faz 11'dedir, o zamana kadar yalnızca adresle açılır.
 
-## Faz 11-16
+## Faz 11: Personel paneli, atama ve iş akışı
+Branch: `phase/11-personel-paneli`.
+- [x] 11.1 Veritabanı: personele özel liste ve atanan kişi okuma, süzgeç indeksleri (yeni migration) (29.12.2026)
+- [x] 11.2 Sunucu: süzgeçli personel listesi, öncelik ve atama değiştirme, çakışma kontrolü (29.12.2026)
+- [x] 11.3 Arayüz: personel listesi ve süzgeçler, personelin özet sayfası (29.12.2026)
+- [x] 11.4 Arayüz: detayda durum, öncelik ve atama işlemleri, kapatma onayı (29.12.2026)
+- [x] 11.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
+- [x] 11.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Kararlar:
+- **Görünüm:** Süzgeçli ve sayfalı liste; kanban yok. Faz dosyası ikisinden birini yeterli sayıyor, liste 360 px'e de uyuyor.
+- **Atanan kişi:** `assigned_to` kullanıcı oturumuna kapalı kalır. Personel onu, rolü kendi içinde denetleyen iki veritabanı fonksiyonundan alır; öğrenciye boş döner.
+- **Kim kime atar:** Personel ve yönetici, talebi kendine veya başka bir çalışana atar, atamayı kaldırır. Öğrenciye atama veritabanında da reddedilir.
+- **Çakışma:** Durum ve öncelik, ekranda görülen eski değer hâlâ geçerliyse değişir. Atamada eski değer oturumla sorgulanamadığı için talebin son güncelleme zamanı karşılaştırılır. Uymazsa hiçbir şey yazılmaz ve kullanıcıya söylenir.
+- **Kapalı talep:** Önceliği ve ataması değiştirilebilir; yorum yine kapalıdır.
+- **Geçmiş:** Öğrenci ve personel yalnızca durum değişikliklerini görür (Faz 10 kararı). Öncelik ve atama kayıtlarını yönetici görür.
+
+## Faz 12-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |

@@ -9,7 +9,13 @@ import { StatusBadge } from "./status-badge";
 const listClass = "flex flex-col gap-3";
 const cardClass = "rounded-card border border-border bg-card p-4 text-card-foreground";
 
-export function RequestList({ requests }: { requests: RequestSummary[] }) {
+type Props<Row> = {
+  requests: Row[];
+  /** Yalnızca personel listesinde: öncelik ve atanan kişi */
+  note?: (request: Row) => string;
+};
+
+export function RequestList<Row extends RequestSummary>({ requests, note }: Props<Row>) {
   return (
     <ul className={listClass}>
       {requests.map((request) => (
@@ -24,6 +30,7 @@ export function RequestList({ requests }: { requests: RequestSummary[] }) {
           <p className="max-w-full text-sm text-muted-foreground wrap-anywhere">
             {categoryLabels[request.category]} · {request.location}
           </p>
+          {note && <p className="max-w-full text-sm wrap-anywhere">{note(request)}</p>}
           <p className="text-sm text-muted-foreground">
             Açılış: <time dateTime={request.created_at}>{formatDate(request.created_at)}</time> · Son güncelleme:{" "}
             <time dateTime={request.updated_at}>{formatDate(request.updated_at)}</time>

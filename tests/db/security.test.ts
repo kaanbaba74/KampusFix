@@ -51,6 +51,8 @@ describe("tüm tablolar", () => {
         "profiles.full_name UPDATE",
         "execute public.get_request_comments",
         "execute public.get_request_history",
+        "execute public.get_team_requests",
+        "execute public.get_request_assignee",
         // assigned_to ve author_id bilerek yok: öğrenci personelin kimlik numarasını göremez.
         ...[
           "id", "title", "description", "location", "category", "priority", "status",

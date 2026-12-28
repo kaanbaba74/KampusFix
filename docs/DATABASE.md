@@ -125,7 +125,7 @@ Bütün tablolarda RLS açık. Burada yazmayan her işlem reddedilir. `anon` (gi
 - **Çift gönderim:** Bir kullanıcı aynı `submission_id` ile ikinci talep açamaz (benzersiz indeks, hata `23505`).
 - **Günlük sınır:** Bir kullanıcı kendi oturumuyla 24 saatte en çok 20 talep açar (trigger, hata `PT429`). Uygulamanın kısa süreli sınırı bundan ayrıdır; ayrıntısı `docs/SECURITY.md` içindedir. Sunucu anahtarı sınıra girmez.
 - **Yorum:** Aynı kişi aynı `submission_id` ile ikinci yorum ekleyemez (`23505`). Kapalı talebe kimse yorum yazamaz (`PT409`). Öğrenci 24 saatte en çok 100 yorum yazar (`PT429`).
-- **Kişi numarası:** `requests.assigned_to` ve `request_comments.author_id` kullanıcı oturumuyla okunamaz; öğrenci personeli ayırt edemesin diye. Kolon yetkisi role göre ayrılamadığı için bu personel ve admin oturumunda da geçerlidir. Atanan kişiyi personele göstermek için ayrı bir fonksiyon veya görünüm gerekir (Faz 11).
+- **Kişi numarası:** `requests.assigned_to` ve `request_comments.author_id` kullanıcı oturumuyla okunamaz; öğrenci personeli ayırt edemesin diye. Kolon yetkisi role göre ayrılamadığı için bu personel ve admin oturumunda da geçerlidir. Personel atanan kişiyi aşağıdaki iki fonksiyondan alır.
 - **Atama:** Talep yalnızca `staff` veya `admin` rolündeki kişiye atanabilir.
 - **Sunucu anahtarı (`service_role`):** RLS'yi atlar. Yine de `profiles` tablosuna yazamaz, `audit_log` kayıtlarını değiştiremez ve silemez.
 - Yetki veya politika eklenince `tests/db/security.test.ts` içindeki liste de değiştirilir.
@@ -151,6 +151,19 @@ Uygulama bunları tablolardan değil iki fonksiyondan okur. İkisi de talebi gö
 | `get_request_history` | yalnızca durum değişikliği, ad yok | `student` ile aynı, kendi işlemi "kendisi" | durum, öncelik ve atama, kişi adıyla |
 
 Hesabı silinen personel öğrenciye yine "ekip" görünür. Personele özel not yoktur: her yorumu talebin sahibi de görür.
+
+## Personelin talep okuması
+
+İki fonksiyon da rolü `profiles` tablosundan denetler; `staff` ve `admin` dışındakine boş döner, `anon` çağıramaz.
+
+| Fonksiyon | Verdiği |
+|---|---|
+| `get_team_requests` | Durum, kategori, öncelik ve atanan süzgeçli liste; yeniden eskiye, bir istekte en çok 51 satır. Talep sahibinin kimliği gelmez |
+| `get_request_assignee` | Talebin atandığı kişinin kimliği ve adı |
+
+Atanan kişi artık çalışan değilse adını yalnızca yönetici görür. `get_team_requests` her çağrıda yeniden planlanır (`force_custom_plan`), böylece boş süzgeçler plandan düşer ve dolu olanın indeksi kullanılabilir.
+
+**Çakışma:** Durum ve öncelik `where` koşulundaki eski değerle, atama `updated_at` ile karşılaştırılarak yazılır. Satır bulunamazsa talep bu arada değişmiştir ve hiçbir şey yazılmaz.
 
 ## Fotoğraflar
 
@@ -191,6 +204,9 @@ where id = (select id from auth.users where email = 'ADMİN_E_POSTASI');
 | `requests (created_at desc)` | Personel listesi |
 | `requests (status, created_at desc)` | Durum filtresi |
 | `requests (assigned_to, created_at desc)`, atanmış olanlar | Personele atananlar |
+| `requests (created_at desc)`, atanmamış olanlar | Atanmamış talepler |
+| `requests (category, created_at desc)` | Kategori filtresi |
+| `requests (priority, created_at desc)` | Öncelik filtresi |
 | `requests (photo_id)`, benzersiz | Bir fotoğraf, bir talep |
 | `request_photos (created_at)` | Temizlik |
 | `request_photos (owner_id)` | Hesap silinince kişi alanını boşaltma |

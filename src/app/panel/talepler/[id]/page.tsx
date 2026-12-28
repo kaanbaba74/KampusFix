@@ -11,6 +11,8 @@ import { requestListHref } from "@/features/requests/request-filter";
 import { RequestPhoto } from "@/features/requests/request-photo";
 import { CommentList, HistoryList, TimelineSkeleton } from "@/features/requests/request-timeline";
 import { StatusBadge } from "@/features/requests/status-badge";
+import { teamListHref } from "@/features/requests/team-filter";
+import { TeamPanel } from "@/features/requests/team-panel";
 import { formatDateTime } from "@/lib/format-date";
 
 // Talebin başlığı sekmeye yazılmaz; böylece yetkisiz istekte de aynı kalır.
@@ -36,8 +38,8 @@ export default async function RequestDetailPage({ params, searchParams }: Props)
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
-        <Link href={isStudent ? requestListHref() : "/panel"} className={textLinkClass}>
-          {isStudent ? "Taleplerime dön" : "Panele dön"}
+        <Link href={isStudent ? requestListHref() : teamListHref()} className={textLinkClass}>
+          {isStudent ? "Taleplerime dön" : "Taleplere dön"}
         </Link>
         <h1 className="max-w-full text-title wrap-anywhere">{request.title}</h1>
         <StatusBadge status={request.status} />
@@ -58,6 +60,12 @@ export default async function RequestDetailPage({ params, searchParams }: Props)
         </dl>
         {request.photo_id && <RequestPhoto requestId={request.id} title={request.title} />}
       </section>
+
+      {!isStudent && (
+        <Suspense fallback={<TimelineSkeleton label="İşlemler yükleniyor" />}>
+          <TeamPanel request={request} viewerId={viewer.id} />
+        </Suspense>
+      )}
 
       <section id="yorumlar" aria-labelledby="yorumlar-baslik" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="yorumlar-baslik" className="text-heading">

@@ -51,11 +51,17 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 - Fotoğraf `/panel/talepler/<id>/foto` adresinden açılır: rol ve sahiplik denetlenir, 60 saniyelik imzalı adrese yönlendirilir. Bu süre içinde imzalı adresi ele geçiren de fotoğrafı açabilir.
 - Talebe bağlanamayan fotoğraf hemen, kesilen işlemden kalan dosya bir saat sonraki ilk yüklemede silinir. Talep kapanınca fotoğraf kalır; saklama süresi yayından önce belirlenmeli.
 
-**Talep detayı, yorum ve geçmiş:** Kurallar `src/features/requests/` içindeki `request-detail.ts`, `comment-actions.ts` ve `change-request-status.ts` dosyalarında, veritabanı tarafı `docs/DATABASE.md` içindedir.
+**Talep detayı, yorum ve geçmiş:** Kurallar `src/features/requests/` içindeki `request-detail.ts`, `comment-actions.ts` ve `change-request.ts` dosyalarında, veritabanı tarafı `docs/DATABASE.md` içindedir.
 - Olmayan, başkasına ait ve kimliği bozuk talep aynı 404 yanıtını verir. Bu yüzden `loading.tsx` detay sayfasının üst klasörlerine konmaz; konursa kod 200 olur.
 - Yorumun yazarı formdan alınmaz. Yorum düz metin gösterilir; HTML çalışmaz.
 - Kapalı talebe yorum yazılamaz. Durumu yalnızca personel ve yönetici, yalnızca izinli geçişlerle değiştirir.
 - Öğrenciye personelin adı veya kimlik numarası gönderilmez. `audit_log` tablosunu yalnızca yönetici okur; diğerleri kısıtlı geçmişi görür.
+
+**Personel işlemleri:** Kurallar `src/features/requests/` içindeki `change-request.ts`, `team-actions.ts` ve `team-requests.ts` dosyalarındadır.
+- Liste ve işlemler yalnızca personel ve yöneticiye açıktır; rol hem sunucuda hem veritabanında denetlenir. Öğrenci `/panel/personel` adresinde 404 alır, bu yüzden o klasöre de `loading.tsx` konmaz.
+- Personel yalnızca durum, öncelik ve atanan kişiyi değiştirir. Formda başka alan varsa istek tümden reddedilir.
+- Öğrenciye atamayı ve izinsiz durum geçişini veritabanı da reddeder. Aynı anda gelen iki değişiklikten ikincisi yazılmaz.
+- Her değişiklik, işlemi yapanla birlikte `audit_log` tablosuna düşer.
 
 **HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
 

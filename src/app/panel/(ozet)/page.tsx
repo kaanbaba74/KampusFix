@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { buttonClass } from "@/components/ui/button-class";
+import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { getOwnRequestOverview } from "@/features/requests/own-requests";
 import { requestListHref } from "@/features/requests/request-filter";
 import { EmptyRequests, RequestList, RequestListSkeleton } from "@/features/requests/request-list";
+import { teamListHref } from "@/features/requests/team-filter";
 import { requireRole } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Panel" };
+
+const teamShortcuts = [
+  { label: "Bana atananlar", href: teamListHref({ assignee: "mine" }) },
+  { label: "Atanmamış yeni talepler", href: teamListHref({ status: "new", assignee: "none" }) },
+  { label: "Bütün talepler", href: teamListHref() },
+];
 
 export default async function PanelPage() {
   const { role } = await requireRole("student", "staff", "admin");
@@ -16,7 +23,16 @@ export default async function PanelPage() {
     return (
       <div className="flex max-w-2xl flex-col gap-3">
         <h1 className="text-title">Panel</h1>
-        <p className="text-muted-foreground">Personel ve yönetim ekranları yakında burada açılacak.</p>
+        <p className="text-muted-foreground">Hangi taleplerle başlamak istersin?</p>
+        <ul className="flex flex-wrap gap-3">
+          {teamShortcuts.map(({ label, href }) => (
+            <li key={label}>
+              <Link href={href} className={secondaryButtonClass}>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }

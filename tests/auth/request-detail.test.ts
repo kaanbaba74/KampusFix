@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { signIn } from "@/features/auth/actions";
-import { changeRequestStatus } from "@/features/requests/change-request-status";
 import { getRequestComments, getRequestDetail, getRequestHistory } from "@/features/requests/request-detail";
 import { startFakeSupabase, type FakeSupabase } from "./fake-supabase";
 import { form, jar, NotFoundError } from "./next-mocks";
@@ -16,7 +15,6 @@ const path = "/rest/v1/requests";
 let fake: FakeSupabase;
 let me: string;
 let other: string;
-let log: ReturnType<typeof vi.spyOn>;
 
 beforeAll(async () => {
   fake = await startFakeSupabase();
@@ -27,7 +25,7 @@ afterAll(() => fake.close());
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", fake.url);
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "sb_publishable_test");
-  log = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   fake.state.failNext = null;
   fake.requests.length = 0;
   fake.comments.length = 0;
@@ -118,57 +116,5 @@ describe("detay içeriği", () => {
     fake.state.failNext = { path: `/rest/v1/rpc/${name}`, status: 500, code: "XX000" };
     const read = name.endsWith("comments") ? getRequestComments : getRequestHistory;
     await expect(read(id, 1)).rejects.toThrow("okunamadı (XX000)");
-  });
-});
-
-describe("durum değiştirme", () => {
-  const change = (input: object = {}) =>
-    changeRequestStatus({ requestId: fake.requests[0].id, from: "new", to: "progress", ...input });
-  beforeEach(() => {
-    fake.addRequest(me, 1);
-  });
-
-  it("oturumsuz ve öğrenci (kendi talebinde bile) değiştiremez", async () => {
-    await expect(change()).rejects.toMatchObject({ to: "/giris?durum=giris-gerekli" });
-    await login();
-    await expect(change()).rejects.toThrow(NotFoundError);
-    expect(fake.requests[0].status).toBe("new");
-    expect(fake.state.calls.some((call) => call.path === path)).toBe(false);
-  });
-
-  it.each(["staff", "admin"])("%s izinli geçişi yapar, geçmişe kendi adıyla düşer", async (role) => {
-    await login(role);
-    expect(await change()).toBe("changed");
-    expect(fake.requests[0].status).toBe("progress");
-    expect(fake.history).toMatchObject([{ actor_id: me, from: "new", to: "progress" }]);
-  });
-
-  it.each([
-    ["izinsiz geçiş", { to: "resolved" }, "notAllowed"],
-    ["aynı durum", { to: "new" }, "notAllowed"],
-    ["tanınmayan durum", { to: "deleted" }, "invalid"],
-    ["bozuk talep kimliği", { requestId: "1" }, "invalid"],
-    ["uydurma işlem yapan", { actor_id: randomUUID() }, "invalid"],
-  ])("%s veritabanına gitmez", async (_name, input, expected) => {
-    await login("staff");
-    expect(await change(input)).toBe(expected);
-    expect(fake.state.calls.some((call) => call.path === path)).toBe(false);
-  });
-
-  it("durum bu arada değiştiyse üzerine yazmaz", async () => {
-    await login("staff");
-    fake.requests[0].status = "resolved";
-    expect(await change()).toBe("changedMeanwhile");
-    expect(fake.requests[0].status).toBe("resolved");
-  });
-
-  it.each([
-    ["23514", "notAllowed"],
-    ["XX000", "failed"],
-  ])("veritabanı hatası %s", async (code, expected) => {
-    await login("staff");
-    fake.state.failNext = { path, status: 400, code };
-    expect(await change()).toBe(expected);
-    expect(log).toHaveBeenCalledWith(`[requests] changeRequestStatus: ${code}`);
   });
 });

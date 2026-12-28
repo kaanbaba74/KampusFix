@@ -978,3 +978,112 @@ Tarih: 29 Aralık 2026
 Açık: durum düğmeleri ve personel talep listesi (Faz 11), gerçek hesapla deneme, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
 
 Faz 10 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 11.1: Personele özel okuma ve indeksler
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/11-personel-paneli` açıldı, Faz 11 alt fazlara bölündü.
+- Yeni migration: `20261229160000_team_requests.sql`. Eski migration'lar, yetkiler ve politikalar değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- `get_team_requests`: durum, kategori, öncelik ve atanan süzgeçli, sayfalı liste. `get_request_assignee`: talebin atandığı kişi. İkisi de rolü `profiles` tablosundan denetler, öğrenciye boş döner.
+- Kategori, öncelik ve atanmamış talepler için üç indeks. Test, fonksiyonun kendi sorgusunun her süzgeçte doğru indeksi kullanabildiğini denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 620 test geçti |
+
+## Alt faz 11.2: Personel listesi, öncelik ve atama değiştirme
+
+Tarih: 29 Aralık 2026
+
+- `team-requests.ts`: süzgeçli ve 20'şer kayıtlı liste, atanabilecek çalışanlar, talebin atandığı kişi. "Bana atananlar" kimliği adresten değil oturumdan alır.
+- `change-request-status.ts` dosyası `change-request.ts` oldu; öncelik ve atama değiştirme eklendi. Üçü de yalnızca personel ve yöneticiye açık, formda olmayan alanı reddeder.
+- Çakışma: durum ve öncelik eski değerle, atama talebin son güncelleme zamanıyla karşılaştırılır. Uymazsa yazılmaz, ekran yenilenir.
+- Durum değiştirme testleri yeni dosyaya taşındı ve üç alanı birden kapsar: yetkisiz çağrı, izinsiz geçiş, öğrenciye atama, sahte alan, aynı anda iki atama.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 651 test geçti |
+
+## Alt faz 11.3: Personel listesi ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/personel`: durum, kategori, öncelik ve atanan süzgeci, 20'şer kayıtlı sayfalar. Süzgeç adreste durur. Başlık talebin detayına açılır; satırda öncelik ve atanan kişi de yazar.
+- Öğrenci bu sayfada "bulunamadı" görür. Klasöre `loading.tsx` konmadı; konsaydı yanıt kodu 404 yerine 200 olurdu.
+- Menüye personel ve yönetici için "Talepler", özet sayfasına "Bana atananlar", "Atanmamış yeni talepler" ve "Bütün talepler" bağlantıları eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 656 test geçti |
+
+## Alt faz 11.4: Detayda personel işlemleri
+
+Tarih: 29 Aralık 2026
+
+- Talep detayına personel ve yönetici için "İşlemler" bölümü eklendi: durum düğmeleri, öncelik ve atama. Öğrencinin sayfası değişmedi.
+- Yalnızca izinli geçişlerin düğmesi görünür. Kapatmadan önce onay penceresi açılır.
+- Talep bu arada değiştiyse işlem yapılmaz, kullanıcıya söylenir ve ekran güncel hâli gösterir. Bağlantı hatasında seçim korunur.
+- Çalışanlıktan çıkmış kişiye atalı talepte bu durum listede yazar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 660 test geçti |
+
+## Alt faz 11.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: özet, liste, süzülmüş ve boş liste, detay, onay penceresi | yatay taşma ve 44 px'ten küçük alan yok |
+| Süzgeç, sayfalama, başlıktan detaya geçiş | çalıştı; süzgeç JavaScript kapalıyken de çalışır |
+| Atama, öncelik, işleme alma, kapatma | kaydedildi, dördü de geçmişe işlemi yapanla düştü |
+| Durum düğmeleri | dört durumda da yalnızca izinli geçişler |
+| Kapatmada "Vazgeç" ve Esc | talep açık kaldı |
+| İki personel aynı talepte | ikinci işlem yazılmadı, uyarı çıktı, ekran güncel değere döndü |
+| Öğrenci `/panel/personel` adresinde | HTTP 404; menüsünde ve detayında personel işlemi, ad veya kimlik yok |
+| Personelin isteğini öğrenci ve oturumsuz olarak yeniden gönderme | talep değişmedi; aynı istek personelle geçti |
+| Formda öğrenciye atama, izinsiz geçiş, ek alan | üçü de reddedildi |
+| Veritabanı hatası | uyarı çıktı, seçim korundu |
+| Art arda üç tıklama | tek kayıt |
+| Öğrencinin geçmişi | yalnızca durum değişiklikleri |
+| CSP | `unsafe-eval` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketinde gizli anahtar adı | yok |
+
+Denemede bulunup düzeltilen: 360 px'te onay penceresi ekran kenarına yapışıyordu.
+
+Belgeler: `docs/DATABASE.md` ve `docs/SECURITY.md`. `npm run db:check` yeni fonksiyonları da denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 660 test geçti |
+
+## Alt faz 11.6: Gerçek Supabase projesi, Faz 11 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Projede talep yoktu, veri silinmedi.
+- `db advisors --remote` 5 uyarı verdi: sızdırılmış parola koruması kapalı (Faz 6'dan beri) ve dört okuma fonksiyonu `security definer` (ikisi yeni). Bunlar bilerek bırakıldı: rolü ve talebi görme kuralını kendileri denetler, testleri `tests/db/` içinde.
+- Faz 11 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstash hesabı, `npm audit` onayı.
+
+| Uzak denetim | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 23 test geçti (1'i yeni) |
+| Uzak yetki sorgusu (salt okunur) | üç indeks var; yeni fonksiyonlar `anon` rolüne kapalı, `assigned_to` kullanıcıya kapalı |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 660 test geçti |
