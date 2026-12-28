@@ -131,7 +131,7 @@ Branch: `phase/10-talep-detayi`.
 - [x] 10.3 Yorum ekleme: doğrulama, istek sınırı, çift gönderim koruması (29.12.2026)
 - [x] 10.4 Arayüz: detay sayfası, yorumlar, geçmiş; fotoğraf listeden detaya taşınır (29.12.2026)
 - [x] 10.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
-- [ ] 10.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
+- [x] 10.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Kararlar:
 - **Durum geçişleri:** Yeni → Devam ediyor, Kapandı · Devam ediyor → Çözüldü, Kapandı · Çözüldü → Devam ediyor, Kapandı · Kapandı → Devam ediyor (yanlış kapatmayı düzeltmek için). Başka geçiş yok. Aynı liste veritabanında da denetlenir; öğrenci hiçbir geçişi yapamaz. Durum düğmeleri Faz 11'de.

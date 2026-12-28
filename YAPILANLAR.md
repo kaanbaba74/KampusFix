@@ -956,3 +956,25 @@ Belgeler: `docs/DATABASE.md` (geçişler, okuma fonksiyonları, kişi numarası 
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 589 test geçti |
+
+## Alt faz 10.6: Gerçek Supabase projesi, Faz 10 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Projede talep yoktu, veri silinmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 22 test geçti (3'ü yeni) |
+| Uzak yetki sorgusu (salt okunur) | 7 geçiş kayıtlı, iki yeni trigger etkin; `assigned_to` ve `author_id` kullanıcıya kapalı, okuma fonksiyonları `anon` rolüne kapalı |
+| `db advisors --remote` | 3 uyarı: sızdırılmış parola koruması kapalı (Faz 6'dan beri) ve iki okuma fonksiyonu `security definer` |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti (env değerleri boşken, 589 test) |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Gerçek hesapla yorum ve durum değişikliği | denenmedi; sahte sunucuyla ve kurallar yerel PostgreSQL'de sınandı |
+
+İki `security definer` uyarısı bilerek bırakıldı: fonksiyonlar RLS'yi atlayıp yazar bilgisini kısıtlayarak verir, talebi görme kuralını kendileri denetler. Testleri `tests/db/request-detail.test.ts` içinde.
+
+Açık: durum düğmeleri ve personel talep listesi (Faz 11), gerçek hesapla deneme, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
+
+Faz 10 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
