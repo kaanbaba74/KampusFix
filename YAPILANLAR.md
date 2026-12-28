@@ -402,3 +402,25 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 179 test geçti |
+
+## Alt faz 5.6: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+- `npm run db:check` artık Auth ayarlarını (e-postayla kayıt açık, onay zorunlu, anonim giriş kapalı) ve her kullanıcının profili olduğunu da denetler. Veri değiştirmez, kullanıcı bilgisi yazdırmaz.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 179 test geçti |
+| `npm run db:check`, gerçek proje (salt okunur) | 11 test geçti. Projede henüz kullanıcı yoksa profil denetimi bir şey kanıtlamaz |
+| Tarayıcı, üretim derlemesi, sahte Auth sunucusu: kayıt, onay, giriş, çıkış, parola sıfırlama | geçti, CSP ihlali ve konsol hatası yok |
+| Tarayıcı: oturumsuz `/panel` | girişe yönlendi; `curl` ile HTTP 307 |
+| 360 px: giriş, kayıt ve panelde yatay taşma | yok |
+| Oturum çerezi `document.cookie` içinde | görünmüyor |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` / Supabase adresi | yok |
+| Branch değişikliklerinde anahtar kalıbı araması | gerçek anahtar yok |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor. Bu fazda `@supabase/ssr` ve bağımlılığı `cookie` eklendi |
+
+Kalan: 5.7. Gerçek Supabase'de kayıt, e-posta ve trigger henüz denenmedi; migration uygulanmadı.

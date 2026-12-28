@@ -32,3 +32,27 @@ describe("uzak Supabase projesi", () => {
     expect(error?.code).toBe(permissionDenied);
   });
 });
+
+describe("uzak Supabase Auth", () => {
+  it("e-postayla kayıt açık, e-posta onayı zorunlu, anonim giriş kapalı", async () => {
+    const { NEXT_PUBLIC_SUPABASE_URL: url, NEXT_PUBLIC_SUPABASE_ANON_KEY: apikey } = getPublicEnv();
+    const response = await fetch(`${url}/auth/v1/settings`, { headers: { apikey } });
+    const settings = await response.json();
+    expect({
+      email: settings.external?.email,
+      anonymous: settings.external?.anonymous_users,
+      signupDisabled: settings.disable_signup,
+      autoconfirm: settings.mailer_autoconfirm,
+    }).toEqual({ email: true, anonymous: false, signupDisabled: false, autoconfirm: false });
+  });
+
+  it("her auth kullanıcısının profili var", async () => {
+    const supabase = connect("service");
+    // Geliştirme projesi içindir; ilk 1000 kullanıcıya bakar ve yalnızca sayı bildirir.
+    const users = await supabase.auth.admin.listUsers({ perPage: 1000 });
+    const profiles = await supabase.from("profiles").select("id").limit(1000);
+    expect(users.error?.code ?? profiles.error?.code ?? "hata yok").toBe("hata yok");
+    const ids = new Set(profiles.data?.map(({ id }) => id));
+    expect(users.data.users.filter(({ id }) => !ids.has(id)).length).toBe(0);
+  });
+});

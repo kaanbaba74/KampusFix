@@ -46,7 +46,7 @@ Branch: `phase/05-auth`. 5.1-5.6 Supabase panelinde işlem gerektirmez.
 - [x] 5.3 Kayıt ve e-posta onay sayfaları, form doğrulama, hesap varlığını belli etmeyen mesajlar (28.12.2026)
 - [x] 5.4 Giriş, çıkış, `requireUser()`, korumalı `/panel` sayfası, menü (28.12.2026)
 - [x] 5.5 Parola sıfırlama (29.12.2026)
-- [ ] 5.6 Uzak kontrol komutunun genişletilmesi ve yerel kabul testi
+- [x] 5.6 Uzak kontrol komutunun genişletilmesi ve yerel kabul testi (29.12.2026)
 - [ ] 5.7 **Kullanıcı:** Supabase panel ayarları, `.env.local` içine `SITE_URL`, migration onayı; ardından gerçek projede deneme
 
 Kararlar:
