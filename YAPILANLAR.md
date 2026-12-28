@@ -1419,3 +1419,20 @@ Tarih: 29 Aralık 2026
 - `e2e/access.spec.ts`: oturumsuz, öğrenci, personel, yönetici ve rolü bilinmeyen kişi için 19 adres ve 15 işlem. İşlemler arayüz olmadan, kimlikleriyle doğrudan çağrılır; yetkisiz çağrının veriyi değiştirmediği denetlenir.
 - Sayfa ve işlem listesi derlemeden okunur. Matrise yazılmayan yeni bir sayfa veya işlem testi düşürür.
 - Bilinen durum: personel ve yönetici `/panel/talepler` ve `/panel/talepler/yeni` adresinde "Sayfa bulunamadı" görür ama kod 200'dür, çünkü bu iki klasörde `loading.tsx` var. Veri veya form gelmez. Başkasının talebi ve yönetim adresleri 404 verir.
+
+## Alt faz 15.3: Güvenlik denetimi
+
+Tarih: 29 Aralık 2026
+
+Kritik, yüksek ve orta düzeyde bulgu yok.
+
+| Önem | Bulgu | Sonuç |
+|---|---|---|
+| Düşük | Kullanılmayan `/_next/image` ucu herkese açıktı. Oturumsuz istek, `proxy.ts` denetlemeden uygulamanın içine iletiliyor ve istenen adres talep kimliğiyle birlikte kayda düşüyordu. Çerez taşınmadığı için veri sızmıyordu. | kapatıldı, 404 |
+| Düşük | Başka sitenin pencereyi denetlemesini ve yanıtları gömmesini engelleyen iki başlık yoktu. | `Cross-Origin-Opener-Policy` ve `Cross-Origin-Resource-Policy` eklendi |
+| Bilgi | Profil, bildirim ve personel işlemlerinde istek sınırı yok. Yalnızca girişli kişi çağırabilir, yeni kayıt birikmez (personel değişikliği denetim kaydına düşer). | değiştirilmedi |
+| Bilgi | Site simgesi (`favicon.ico`) yok; tarayıcı her ziyarette 404 alır. | Faz 16 |
+
+- `e2e/security.spec.ts` üretim derlemesinde sınar: başlıklar, nonce, HSTS, çerez, uydurma oturum, yabancı kökenden form, açık yönlendirme, XSS, zararlı dosya, giriş sınırı, hata ekranı, tarayıcıya giden dosyalar, kayıtlar.
+- CSP gevşetilmedi. Yetki, RLS ve sunucu denetimi değişmedi.
+- Sır taraması: bütün Git geçmişi (107 commit) 13 kalıpla arandı, gerçek anahtar yok; tek eşleşme maskeleme testindeki uydurma adres. Gitleaks bu bilgisayarda çalıştırılmadı, gönderimde GitHub üzerinde çalışır.
