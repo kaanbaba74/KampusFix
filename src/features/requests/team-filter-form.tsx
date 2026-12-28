@@ -22,7 +22,7 @@ const options = <Value extends string>(values: readonly Value[], labels: Record<
   )),
 ];
 
-// GET formu: süzgeç adreste durur, JavaScript kapalıyken de çalışır. Sayfa numarası gönderilmez, ilk sayfaya dönülür.
+// GET formu: süzgeç adreste durur. Sayfa numarası gönderilmez, ilk sayfaya dönülür.
 export function TeamFilterForm({ filter, members, viewerId }: Props) {
   const { status, category, priority, assignee } = filter;
   const selected = assigneeParam(assignee);

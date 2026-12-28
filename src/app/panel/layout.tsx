@@ -26,7 +26,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       />
       <noscript>
         <p className="rounded-control border border-border bg-card p-3 text-card-foreground">
-          Tarayıcında JavaScript kapalı. Menü çalışır ama listeler ve işlemler için JavaScript’i açman gerekir.
+          Tarayıcında JavaScript kapalı. Menü çalışır ama sayfaların içeriğini görmek ve işlem yapmak için JavaScript’i açıp sayfayı yenile.
         </p>
       </noscript>
       {children}
