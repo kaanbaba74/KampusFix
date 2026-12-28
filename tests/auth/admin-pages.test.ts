@@ -1,8 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import AuditPage from "@/app/panel/yonetim/denetim/page";
 import UsersPage from "@/app/panel/yonetim/kullanicilar/page";
 import UserPage from "@/app/panel/yonetim/kullanicilar/[id]/page";
 import { changeRole } from "@/features/admin/actions";
+import { getAuditPage } from "@/features/admin/audit-log";
 import { roleMessages } from "@/features/admin/messages";
 import { getManagedUser, getUserPage } from "@/features/admin/users";
 import { signIn } from "@/features/auth/actions";
@@ -53,6 +55,8 @@ const roleForm = (extra = {}) => form({ userId: target, from: "student", to: "st
 describe("yönetim erişimi", () => {
   it.each<[string, () => Promise<unknown>]>([
     ["kullanıcı listesi sayfası", () => UsersPage({ searchParams })],
+    ["denetim kaydı sayfası", () => AuditPage({ searchParams })],
+    ["denetim kaydı", () => getAuditPage({ page: 1 })],
     ["kullanıcı sayfası", () => UserPage({ params: Promise.resolve({ id: target }) })],
     ["kullanıcı listesi", () => getUserPage({ page: 1 })],
     ["tek kullanıcı", () => getManagedUser(target)],
@@ -99,5 +103,32 @@ describe("kullanıcılar", () => {
     expect(await changeRole({}, roleForm())).toEqual({ message: roleMessages.changed, done: true });
     expect(await changeRole({}, roleForm({ to: "admin" }))).toEqual({ message: roleMessages.changedMeanwhile });
     expect(fake.roles.get(target)).toBe("staff");
+  });
+});
+
+describe("denetim kaydı", () => {
+  it("rol değişikliği kayda işlemi yapanla düşer; süzgeç ve sayfa veritabanına iletilir", async () => {
+    await login();
+    await changeRole({}, roleForm());
+    const { entries, hasNext } = await getAuditPage({ page: 1, action: "profile.role_changed", actor: me });
+    expect(hasNext).toBe(false);
+    expect(entries).toMatchObject([
+      { record_id: target, target_name: "Ekin Aday", old_value: "student", new_value: "staff", actor_id: me, actor_name: "Ada Yönetici" },
+    ]);
+    fake.state.calls.length = 0;
+    expect((await getAuditPage({ page: 2, from: "2026-12-01", to: "2026-12-02" })).entries).toEqual([]);
+    expect(fake.state.calls.at(-1)?.body).toEqual({
+      only_action: null, only_actor: null, from_day: "2026-12-01", to_day: "2026-12-02", skip_rows: 20, take_rows: 21,
+    });
+  });
+
+  it("20'şer gelir; okuma hatası boş liste gibi gösterilmez", async () => {
+    for (let n = 0; n < 21; n++) {
+      fake.history.push({ request_id: target, actor_id: null, action: "profile.role_changed", from: "student", to: "staff", created_at: "2026-12-01T09:00:00Z" });
+    }
+    await login();
+    expect(await getAuditPage({ page: 1 })).toMatchObject({ hasNext: true, entries: { length: 20 } });
+    fake.state.failNext = { path: "/rest/v1/rpc/get_audit_log", status: 500, code: "XX000" };
+    await expect(getAuditPage({ page: 1 })).rejects.toThrow("Denetim kaydı okunamadı (XX000)");
   });
 });

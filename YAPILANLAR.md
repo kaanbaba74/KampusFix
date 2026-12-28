@@ -1147,3 +1147,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 745 test geçti |
+
+## Alt faz 12.5: Denetim kaydı ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/yonetim/denetim`: yalnızca yöneticiye açık, salt okunur. İşlem, işlemi yapan ve gün aralığı süzgeci; 20'şer kayıtlı sayfalar. Günler Türkiye saatine göredir.
+- Her satırda ne değiştiği, zamanı, işlemi yapan ve ilgili talep veya kişi bağlantısı var. Silinmiş talep veya hesapta bu yazılır, bağlantı çıkmaz.
+- Talep başlığı ve kişi adı kayıtta tutulmaz, okunurken bulunur. Değiştirme ve silme işlemi uygulamada da veritabanında da yok.
+- Menüde yalnızca yönetici "Denetim kaydı" bağlantısını görür.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 751 test geçti |
