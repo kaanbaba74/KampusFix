@@ -170,3 +170,18 @@ Tarih: 28 Aralık 2026
 | Geçici deneme: sayfa hatası, yükleniyor iskeleti, "Tekrar dene" | geçti |
 | Geçici deneme: kök layout hatası | genel hata sayfası açıldı, koyu tema korundu |
 | Sayfaya sonradan eklenen satır içi ve dış kaynaklı betik | ikisi de engellendi |
+
+## Alt faz 3.4: Sunucu loglarında maskeleme
+
+Tarih: 28 Aralık 2026
+
+- Next.js yakalanmayan hatanın metnini olduğu gibi loga yazıyordu. `src/instrumentation.ts` üretimde sunucu başlarken `console` çıktısını `src/lib/redact.ts` üzerinden geçirir.
+- Gizlenenler: gizli env değerleri, parola/token/anahtar alanları, `Authorization`, çerez, JWT, adres içi parola, e-posta, cep telefonu, T.C. kimlik no. Hata türü, yığın izi ve hata kodu kalır.
+- Sınır: ad, öğrenci numarası ve serbest metin (talep açıklaması gibi) kalıpla tanınamaz; bunlar loga hiç verilmemeli. Geliştirme modunda maskeleme yok. `console` dışından yazılan çıktı kapsam dışı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 78 test geçti |
+| Geçici deneme, üretim sunucusu: hata metninde uydurma parola, e-posta ve env değeri | logda ve sayfada görünmedi |
+| Geçici deneme, üretim sunucusu: eksik Upstash değerleri | logda değişken adlarıyla anlaşılır hata, sayfada genel mesaj |

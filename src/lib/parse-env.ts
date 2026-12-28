@@ -16,7 +16,8 @@ export function parseEnv<Shape extends z.ZodRawShape>(
 
   const problems = result.error.issues.map((issue) => {
     const name = String(issue.path[0]);
-    return `- ${name}: ${cleaned[name] === undefined ? "eksik" : issue.message}`;
+    // İki nokta kullanılmaz: log maskeleyici "TOKEN: ..." biçimini gizli değer sayar.
+    return `- ${name} (${cleaned[name] === undefined ? "eksik" : issue.message})`;
   });
   throw new Error(
     `Ortam değişkenleri hatalı:\n${problems.join("\n")}\n` +

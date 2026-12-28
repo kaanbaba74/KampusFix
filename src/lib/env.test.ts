@@ -29,18 +29,18 @@ describe("ortam değişkenleri", () => {
 
   it("boş değişkenleri adıyla ve eksik diye bildirir", () => {
     const message = messageOf(getPublicEnv);
-    expect(message).toContain("NEXT_PUBLIC_SUPABASE_URL: eksik");
-    expect(message).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY: eksik");
+    expect(message).toContain("NEXT_PUBLIC_SUPABASE_URL (eksik)");
+    expect(message).toContain("NEXT_PUBLIC_SUPABASE_ANON_KEY (eksik)");
     expect(message).toContain(".env.local");
-    expect(messageOf(getSupabaseAdminEnv)).toContain("SUPABASE_SERVICE_ROLE_KEY: eksik");
-    expect(messageOf(getRateLimitEnv)).toContain("UPSTASH_REDIS_REST_TOKEN: eksik");
+    expect(messageOf(getSupabaseAdminEnv)).toContain("SUPABASE_SERVICE_ROLE_KEY (eksik)");
+    expect(messageOf(getRateLimitEnv)).toContain("UPSTASH_REDIS_REST_TOKEN (eksik)");
   });
 
   it("geçersiz değeri hata metnine yazmaz", () => {
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "http://sizmamali.example");
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "ornek-deger");
     const message = messageOf(getRateLimitEnv);
-    expect(message).toContain("UPSTASH_REDIS_REST_URL: https://");
+    expect(message).toContain("UPSTASH_REDIS_REST_URL (https://");
     expect(message).not.toContain("sizmamali");
     expect(message).not.toContain("ornek-deger");
   });
