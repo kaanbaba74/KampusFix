@@ -4,20 +4,20 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Uygulama içi bildirim tablosu ve okunma durumunu ekle.
-- [ ] Talep durumu/atama değişince ilgili kullanıcıya bildirim oluştur.
-- [ ] Bildirimleri kullanıcıya özel RLS ile koru.
-- [ ] Admin ekranında kullanıcı/rol yönetimini yalnızca gerekli alanlarla sınırla.
-- [ ] Audit log'a kritik işlemleri yaz: atama, durum değişimi, rol değişimi.
-- [ ] Audit log için update/delete izni verme; log içeriğinde gereksiz kişisel veri tutma.
+- [x] Uygulama içi bildirim tablosu ve okunma durumunu ekle.
+- [x] Talep durumu/atama değişince ilgili kullanıcıya bildirim oluştur.
+- [x] Bildirimleri kullanıcıya özel RLS ile koru.
+- [x] Admin ekranında kullanıcı/rol yönetimini yalnızca gerekli alanlarla sınırla.
+- [x] Audit log'a kritik işlemleri yaz: atama, durum değişimi, rol değişimi.
+- [x] Audit log için update/delete izni verme; log içeriğinde gereksiz kişisel veri tutma.
 
 ## Güvenlik kapısı
-- [ ] Kullanıcı başka kullanıcının bildirimini okuyamıyor.
-- [ ] Audit kayıtları normal kullanıcı tarafından değiştirilemiyor.
-- [ ] Admin işlemleri yeniden kimlik doğrulama veya ek koruma gerektiriyorsa uygulanmış.
+- [x] Kullanıcı başka kullanıcının bildirimini okuyamıyor.
+- [x] Audit kayıtları normal kullanıcı tarafından değiştirilemiyor.
+- [x] Admin işlemleri yeniden kimlik doğrulama veya ek koruma gerektiriyorsa uygulanmış.
 
 ## Kabul kriterleri
-- [ ] Bildirim ve admin işlemleri rol testleriyle doğrulanmış.
+- [x] Bildirim ve admin işlemleri rol testleriyle doğrulanmış.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

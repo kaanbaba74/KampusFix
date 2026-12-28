@@ -1087,3 +1087,128 @@ Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstas
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 660 test geçti |
+
+## Alt faz 12.1: Bildirim tablosu ve kuralları
+
+Tarih: 29 Aralık 2026
+
+- `main` GitHub ile aynıydı; `phase/12-bildirim-yonetim` açıldı, Faz 12 alt fazlara bölündü.
+- Yeni migration: `20261229170000_notifications.sql`. Yalnızca ekler; eski migration'lar, yetkiler ve politikalar değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- Bildirimi trigger yazar: durum değişince talebin sahibine, atama değişince yeni atanan kişiye. Kişi kendi işlemi için bildirim almaz. Alıcı istekten değil talepten alınır; istemci ve sunucu anahtarı bildirim ekleyemez.
+- Bildirimde işlemi yapan kişi, öncelik veya atama bilgisi yok. Herkes yalnızca kendi bildirimini okur ve yalnızca okundu bilgisini değiştirir.
+- Personellikten çıkan kişi eski atama bildirimlerini görmez.
+- `Pager` bileşeni, bildirimler de kullanacağı için `src/components/ui/` klasörüne taşındı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 697 test geçti |
+
+## Alt faz 12.2: Bildirim ekranı ve menü sayacı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/bildirimler`: yeniden eskiye, 20'şer bildirim. "Talebi aç" bildirimi okundu yapıp talebe götürür; tek tek veya topluca okundu sayılabilir.
+- "Tümünü okundu say" yalnızca ekrandaki en yeni bildirime kadar olanları kapsar; o sırada gelen bildirim okunmamış kalır.
+- Menüde okunmamış sayısı görünür. Menü gezinirken sunucuda yeniden çizilmediği için sayı, sayfa değiştikçe `/panel/bildirimler/sayi` adresinden yenilenir. Sayı okunamazsa sayfa bozulmaz.
+- Formda bildirim numarası dışında alan varsa istek reddedilir. Gidilecek talep formdan değil bildirimden alınır.
+- Personel formlarındaki ortak parçalar (`ChangeForm`, onay penceresinin biçimi, form alanı okuma) `src/components/ui/` ve `src/lib/` altına taşındı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 709 test geçti |
+
+## Alt faz 12.3: Yönetici okuması ve korumalı rol değiştirme
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration: `20261229180000_admin_users_and_audit.sql`. Eski migration'lar, tablo yetkileri ve öğrencinin gördüğü geçmiş değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- `get_users`: ad, e-posta, e-posta onayı, rol ve kayıt tarihi; yalnızca yöneticiye. `get_audit_log`: işlem, kişi ve gün süzgeçli kayıt; talep başlığı ve kişi adı kayda yazılmaz, okunurken bulunur.
+- `change_user_role()` artık yöneticinin gördüğü rolü de alır; rol bu arada değiştiyse üzerine yazmaz. E-postası onaylanmamış hesaba yetki vermez. Korumasız eski sürüm kaldırıldı.
+- `changeUserRole` yöneticinin parolasını yeniden ister. Bunun için açılan geçici oturum hemen kapanır; 15 dakikada en çok 10 deneme yapılır.
+- Listeler ve süzgeçler için beş indeks.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 735 test geçti |
+
+## Alt faz 12.4: Kullanıcı listesi ve rol değiştirme ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/yonetim/kullanicilar`: rol süzgeçli, 20'şer kayıtlı liste. Kişinin sayfasında ad, e-posta, rol ve kayıt tarihi var; başka bilgi gösterilmez. Menüde yalnızca yönetici "Kullanıcılar" bağlantısını görür.
+- Rol değişmeden önce onay penceresi açılır: kişi, yeni rolün ne yapabileceği ve yöneticinin kendi parolası. Parola yanıtta geri gönderilmez.
+- Yönetici kendi sayfasında düğme görmez. E-postası onaylanmamış kişi için yetki verme düğmesi çıkmaz; ikisini de veritabanı ayrıca reddeder.
+- Öğrenci, personel ve oturumsuz istek bu adreslerde 404 veya girişe yönlendirme alır. Klasörlere `loading.tsx` konmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 745 test geçti |
+
+## Alt faz 12.5: Denetim kaydı ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/yonetim/denetim`: yalnızca yöneticiye açık, salt okunur. İşlem, işlemi yapan ve gün aralığı süzgeci; 20'şer kayıtlı sayfalar. Günler Türkiye saatine göredir.
+- Her satırda ne değiştiği, zamanı, işlemi yapan ve ilgili talep veya kişi bağlantısı var. Silinmiş talep veya hesapta bu yazılır, bağlantı çıkmaz.
+- Talep başlığı ve kişi adı kayıtta tutulmaz, okunurken bulunur. Değiştirme ve silme işlemi uygulamada da veritabanında da yok.
+- Menüde yalnızca yönetici "Denetim kaydı" bağlantısını görür.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 751 test geçti |
+
+## Alt faz 12.6: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: bildirimler, kullanıcılar, kullanıcı sayfası, denetim kaydı; onay penceresi 360 px | yatay taşma ve 44 px'ten küçük alan yok |
+| Durum ve atama değişince | bildirim talebin sahibine ve atanana gitti; işlemi yapana ve öncelik değişince kimseye gitmedi |
+| Öğrencinin bildirim sayfası | personel adı, kimlik, öncelik veya atama yok |
+| Menüdeki sayı | sayfa yenilenmeden güncellendi; okununca azaldı; okunamayınca sayfa yine açıldı |
+| "Tümünü okundu say" | o sırada gelen bildirim okunmamış kaldı |
+| Rol değiştirme: "Vazgeç", Esc, boş ve yanlış parola | rol değişmedi |
+| Rol bu arada değişince | yazılmadı, uyarı çıktı |
+| Yöneticinin rol isteğini oturumsuz, öğrenci ve personel olarak yeniden gönderme | rol değişmedi; aynı istek yöneticiyle geçti |
+| Yönetim adresleri | öğrenci ve personel HTTP 404, oturumsuz girişe yönlendirme |
+| Yöneticinin kendi sayfası, e-postası onaylanmamış kişi | yetki düğmesi yok |
+| Denetim kaydı süzgeci | JavaScript kapalıyken de çalıştı; değiştirme veya silme düğmesi yok |
+| CSP | `unsafe` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketi ve sunucu kaydı | gizli anahtar adı, parola veya e-posta yok |
+
+Belgeler: `docs/DATABASE.md` ve `docs/SECURITY.md`. `npm run db:check` yeni tabloyu ve fonksiyonları da denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 751 test geçti |
+
+## Alt faz 12.7: Gerçek Supabase projesi, Faz 12 tamam
+
+Tarih: 29 Aralık 2026
+
+- İki yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Veri silinmedi.
+- `db advisors --remote` 6 uyarı verdi: sızdırılmış parola koruması kapalı (Faz 6'dan beri) ve beş okuma fonksiyonu `security definer` (biri yeni: `get_users`). Bunlar bilerek bırakıldı: rolü kendileri denetler, testleri `tests/db/` içinde.
+- Faz 12 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstash hesabı, `npm audit` onayı, eski bildirimlerin saklama süresi, kullanıcı listesinde arama yok.
+
+| Uzak denetim | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca iki yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 25 test geçti (2'si yeni) |
+| Uzak yetki sorgusu (salt okunur) | yedi indeks ve bildirim trigger'ı var; kullanıcı bildirim ekleyemez, silemez, alıcısını değiştiremez; `assigned_to` ve `author_id` kapalı |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 751 test geçti |

@@ -15,7 +15,7 @@ export const personLabel = (kind: PersonKind, name: string | null) =>
 
 const assignee = (name: string) => name || "adı bilinmeyen kişi";
 
-export function describeChange({ action, old_value: from, new_value: to }: RequestChange) {
+export function describeChange({ action, old_value: from, new_value: to }: Pick<RequestChange, "action" | "old_value" | "new_value">) {
   switch (action) {
     case "request.status_changed":
       return `Durum “${statusLabels[from as RequestStatus]}” iken “${statusLabels[to as RequestStatus]}” oldu.`;

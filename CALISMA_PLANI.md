@@ -159,7 +159,24 @@ Kararlar:
 - **Kapalı talep:** Önceliği ve ataması değiştirilebilir; yorum yine kapalıdır.
 - **Geçmiş:** Öğrenci ve personel yalnızca durum değişikliklerini görür (Faz 10 kararı). Öncelik ve atama kayıtlarını yönetici görür.
 
-## Faz 12-16
+## Faz 12: Bildirimler, yönetim ve denetim kaydı
+Branch: `phase/12-bildirim-yonetim`.
+- [x] 12.1 Veritabanı: bildirim tablosu, bildirimi yazan trigger, erişim kuralları (yeni migration) (29.12.2026)
+- [x] 12.2 Bildirim ekranı, okundu işaretleme, menüde okunmamış sayısı (29.12.2026)
+- [x] 12.3 Veritabanı: yönetici için kullanıcı listesi, çakışma korumalı rol değiştirme, denetim kaydı okuma (yeni migration) (29.12.2026)
+- [x] 12.4 Kullanıcı listesi ve onaylı, parola isteyen rol değiştirme ekranı (29.12.2026)
+- [x] 12.5 Denetim kaydı ekranı: salt okunur, süzgeçli, sayfalı (29.12.2026)
+- [x] 12.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
+- [x] 12.7 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Kararlar:
+- **Bildirim:** Yalnızca veritabanı yazar. Durum değişince talebin sahibine, atama değişince yeni atanan kişiye gider; kişi kendi işlemi için bildirim almaz. Bildirimde işlemi yapan kişi yazmaz.
+- **Okundu bilgisi:** Kullanıcının değiştirebildiği tek alandır. "Tümünü okundu say" yalnızca ekrandaki en yeni bildirime kadar olanları kapsar; o sırada gelen bildirim okunmamış kalır.
+- **Kullanıcı listesinde e-posta:** Gösterilir, çünkü adı kişi kendisi yazar ve istediği adı yazabilir. Yetki verilecek kişiyi ayıran doğrulanmış bilgi e-postadır.
+- **Yeniden kimlik doğrulama:** Rol değiştirirken yöneticinin parolası yeniden istenir. Açık bırakılmış veya çalınmış bir oturum aksi hâlde kalıcı yönetici hesabı açabilirdi. Durum ve atama değişikliği geri alınabildiği için parola istemez.
+- **Ek koruma:** Yönetici kendi rolünü değiştiremez; e-postası onaylanmamış hesaba personel veya yönetici yetkisi verilmez; rol bu arada değiştiyse üzerine yazılmaz.
+
+## Faz 13-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { getOwnProfile } from "@/features/profile/own-profile";
 import { ProfileForm } from "@/features/profile/profile-form";
-import type { UserRole } from "@/lib/db-enums";
 import { formatDate } from "@/lib/format-date";
+import { roleLabels } from "@/lib/role-labels";
 
 export const metadata: Metadata = { title: "Profil" };
-
-const roleLabels: Record<UserRole, string> = { student: "Öğrenci", staff: "Personel", admin: "Yönetici" };
 
 export default async function ProfilePage() {
   const profile = await getOwnProfile();

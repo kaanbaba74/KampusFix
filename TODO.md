@@ -13,7 +13,7 @@
 - [x] [FAZ 09 — Fotoğraf Yükleme ve Storage](faz/FAZ_09_DOSYA_YUKLEME_VE_STORAGE.md)
 - [x] [FAZ 10 — Talep Detayı, Yorumlar ve Durum Geçmişi](faz/FAZ_10_TALEP_DETAY_YORUM_VE_DURUM_GECMISI.md)
 - [x] [FAZ 11 — Personel Paneli, Atama ve İş Akışı](faz/FAZ_11_PERSONEL_PANELI_ATAMA_VE_IS_AKISI.md)
-- [ ] [FAZ 12 — Bildirimler, Yönetim ve Audit](faz/FAZ_12_BILDIRIMLER_VE_ADMIN_AUDIT.md)
+- [x] [FAZ 12 — Bildirimler, Yönetim ve Audit](faz/FAZ_12_BILDIRIMLER_VE_ADMIN_AUDIT.md)
 - [ ] [FAZ 13 — UI/UX, Erişilebilirlik ve Responsive Kalite](faz/FAZ_13_UI_UX_ERISILEBILIRLIK_RESPONSIVE.md)
 - [ ] [FAZ 14 — Performans, Loglama ve Gözlemlenebilirlik](faz/FAZ_14_PERFORMANS_LOG_VE_GOZLEMLENEBILIRLIK.md)
 - [ ] [FAZ 15 — Otomatik Test, Güvenlik ve Regresyon](faz/FAZ_15_OTOMATIK_TEST_GUVENLIK_REGRESYON.md)
