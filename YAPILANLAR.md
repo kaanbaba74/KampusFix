@@ -136,3 +136,18 @@ Tarih: 28 Aralık 2026
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
 | `npm test` | 59 test geçti |
 | Geçici deneme: `env.ts` Client Component'te | build beklendiği gibi durdu |
+
+## Alt faz 3.2: Sabit güvenlik başlıkları ve HTTPS
+
+Tarih: 28 Aralık 2026
+
+- `src/lib/security-headers.ts` ve `next.config.ts`: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` tüm yanıtlarda. `poweredByHeader` kapalı.
+- HSTS (1 yıl) yalnızca `x-forwarded-proto: https` olan isteklere eklenir. Alt alan adları ve preload, alan adı belli olunca Faz 16'da değerlendirilmeli.
+- `src/proxy.ts`: üretimde HTTP ile gelen sayfa istekleri HTTPS'e 308 ile yönlenir; `localhost` ve `127.0.0.1` hariç. Uygulamanın önündeki sunucunun (Vercel) `x-forwarded-proto` göndermesi gerekir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 62 test geçti |
+| Üretim sunucusu, `curl`: ana sayfa, 404 ve `theme-init.js` | başlıklar var, `X-Powered-By` yok |
+| `x-forwarded-proto` başlığı elle verilerek HSTS ve yönlendirme | geçti (gerçek HTTPS sunucusu Faz 16'da) |
