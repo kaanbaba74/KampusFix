@@ -1,0 +1,49 @@
+# 🔒 Güvenlik Planı (EN YÜKSEK ÖNCELİK)
+
+Çelişki durumunda **güvenlik > doğruluk > UX > hız > hız/token tasarrufu**.
+
+## 1. Korunan varlıklar
+Kullanıcı hesapları · talep içerikleri (konum, açıklama) · yüklenen fotoğraflar · rol/yetki bilgisi · denetim kayıtları.
+
+## 2. Tehdit modeli (özet)
+| Tehdit | Önlem | Faz |
+|---|---|---|
+| Başkasının talebini görme/değiştirme (IDOR) | RLS + sahiplik kontrolü sunucuda | 2-3 |
+| Yetki yükseltme (student→admin) | Rol sadece admin tarafından; DB trigger ile `role` kolonu korunur | 2 |
+| SQL enjeksiyonu | Supabase istemcisi/parametreli sorgu, ham SQL yok | 2-3 |
+| XSS | React kaçışlaması, `dangerouslySetInnerHTML` yasak, CSP | 1 |
+| CSRF | Server Actions origin kontrolü, `SameSite` çerezler | 1-2 |
+| Brute-force / spam | Rate limit (giriş, talep, yorum, yükleme) | 3 |
+| Zararlı dosya yükleme | Tür + boyut + magic-byte kontrolü, özel bucket, imzalı URL | 3 |
+| Sır sızıntısı | `.env.local` Git dışı, gitleaks, `service_role` yalnızca sunucuda ve minimum kullanım | 1-2 |
+| Bilgi sızıntısı (hata mesajı) | Genel hata mesajı, ayrıntı yalnızca güvenli log | 2-3 |
+| Zafiyetli bağımlılık | `npm audit`, minimum paket | 6 |
+| İnkâr (kim ne yaptı?) | `audit_log` tablosu | 4 |
+
+## 3. Zorunlu kontroller
+**Kimlik doğrulama:** Supabase Auth · güçlü parola politikası · e-posta doğrulama · `httpOnly`+`secure` çerez · oturum süresi dolunca güvenli yönlendirme · giriş denemesinde rate limit · hesap varlığını belli etmeyen hata mesajı.
+
+**Yetkilendirme:** Her Server Action ve Route Handler başında `requireRole()` · `middleware`/proxy yalnızca ilk filtre, asıl koruma sunucu + RLS · istemciden gelen `user_id`/`role`/`status` **asla** güvenilmez; kimlik `auth.getUser()` ile sunucuda alınır.
+
+**Veritabanı:** Tüm tablolarda RLS **açık** · varsayılan reddet · en az ayrıcalık · `security definer` fonksiyonlarda `search_path` sabit · FK, `CHECK`, `NOT NULL`, enum kısıtları.
+
+**Girdi/Çıktı:** Her girdi Zod ile sunucuda doğrulanır (uzunluk, tür, enum) · çıktı kaçışlı · yükleme: yalnızca `image/jpeg|png|webp`, ≤ 3 MB, rastgele dosya adı.
+
+**HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
+
+**Gizlilik (KVKK):** Gereksiz kişisel veri toplama · fotoğraf yalnızca yetkili kişiye · silme/anonimleştirme planı.
+
+## 4. OWASP Top 10 eşlemesi
+A01 Erişim kontrolü → RLS + `requireRole` · A02 Kriptografi → HTTPS/HSTS, Supabase Auth · A03 Enjeksiyon → Zod + parametreli sorgu · A04 Güvensiz tasarım → bu tehdit modeli · A05 Yanlış yapılandırma → başlıklar, env kontrolü · A06 Eski bileşenler → `npm audit` · A07 Kimlik hataları → rate limit, oturum kuralları · A08 Bütünlük → lockfile, gitleaks · A09 Loglama → `audit_log` · A10 SSRF → kullanıcıdan URL alıp sunucuda çekme **yok**.
+
+## 5. Teslim öncesi güvenlik kontrol listesi (Faz 6)
+- [ ] `npm audit` yüksek/kritik açık yok
+- [ ] gitleaks temiz; repoda gerçek anahtar yok
+- [ ] `service_role` hiçbir `"use client"` dosyasında/pakette yok
+- [ ] Tüm tablolarda RLS açık; student başkasının talebini okuyamıyor/değiştiremiyor (test var)
+- [ ] student kendi rolünü/durumunu değiştiremiyor (test var)
+- [ ] Giriş yapmadan `/panel`, `/taleplerim` erişilemiyor
+- [ ] Güvenlik başlıkları dönüyor (tarayıcı DevTools ile kontrol)
+- [ ] Rate limit çalışıyor (tekrarlı istek 429)
+- [ ] Zararlı dosya (örn. `.exe`/`.svg` adı değiştirilmiş) reddediliyor
+- [ ] Hata ekranlarında yığın izi / SQL / anahtar görünmüyor

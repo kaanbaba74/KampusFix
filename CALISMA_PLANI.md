@@ -1,0 +1,30 @@
+# Çalışma Planı: alt fazlar
+
+Kural: Her alt fazdan sonra durulur, özet geçilir, kullanıcı "devam et" demeden sonrakine geçilmez.
+Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLAR.md` dosyasındadır.
+
+## Hazırlık
+- [x] 0.1 Zip incelendi, proje kopyalandı, bu plan yazıldı (28.12.2026)
+- [x] 0.2 Node.js 24.22.3 + npm 11.19.1 kuruldu, `npm ci` ve Faz 1 kontrolleri geçti (28.12.2026)
+
+## Faz 2: Mimari, klasörler ve tasarım temeli
+- [ ] 2.1 Klasör yapısı (`components`, `features`, `types`, `supabase/migrations`) ve `server-only` koruması
+- [ ] 2.2 Tasarım belirteçleri: renk, boşluk, tipografi, odak; açık/koyu tema
+- [ ] 2.3 Ortak layout, mobil öncelikli navigasyon, ana sayfa
+- [ ] 2.4 Hata, yükleniyor ve 404 sayfaları
+- [ ] 2.5 Kabul testi: 360 px ve masaüstünde taşma, klavye kullanımı, lint, typecheck, test, build
+
+## Faz 3-16
+Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
+
+| Faz | Kullanıcıdan gereken |
+|---|---|
+| 3 | Secret taramasının CI'da çalışması için private GitHub deposu |
+| 4-6 | Supabase hesabı ve projesi; anahtarları kullanıcı `.env.local` dosyasına kendisi yazar |
+| 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor) |
+| 16 | Vercel hesabı, gerekirse alan adı, danışman onayı |
+
+## İncelemede bulunan tutarsızlıklar (henüz düzeltilmedi)
+- `YAPILANLAR.md` Node 24.22.3 kuruldu diyor; 28.12.2026'da bu bilgisayarda Node bulunamadı. Aynı gün kuruldu ve Faz 1 yeniden doğrulandı (çözüldü).
+- `CURSOR_START_PROMPT.md`, var olmayan `faz/FAZ_1_KURULUM_GUVENLIK_TEMELI.md` dosyasını gösteriyor.
+- `docs/SECURITY.md` ve `README.md` eski 6 fazlı planın numaralarını kullanıyor. Örneğin güvenlik başlıkları "Faz 1" yazıyor, yeni planda Faz 3.

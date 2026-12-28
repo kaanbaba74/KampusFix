@@ -1,0 +1,16 @@
+---
+description: Hız ve performans kuralları (Next.js/React kodu)
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+# ⚡ Performans
+- **Server Components varsayılan.** `"use client"` yalnızca etkileşim gereken küçük yapraklarda.
+- Veriyi sunucuda çek; bağımsız sorguları `Promise.all` ile paralelle; istemcide gereksiz `useEffect` fetch yok.
+- Tüm listelerde **sayfalama** (varsayılan 20 kayıt); `select('*')` yerine yalnızca gereken kolonlar.
+- Sık filtrelenen kolonlara (`status`, `created_by`, `assigned_to`, `created_at`) indeks.
+- Arama kutusunda debounce (~300 ms).
+- Görseller `next/image` ile; yüklemeden önce istemcide küçült (maks ~1600 px). Fontları `next/font` ile yükle.
+- Ağır kütüphane ekleme; ihtiyaç halinde `dynamic import`. Grafik için hafif çözüm veya CSS çubukları.
+- Uzun/yavaş bölümlerde `Suspense` + iskelet (skeleton).
+- Optimizasyonu **ölçülebilir** soruna dayandır (Lighthouse/Web Vitals); hedef: LCP < 2.5 sn, CLS < 0.1, INP < 200 ms.
+- Güvenlik kontrolünü hız için **atlama**.

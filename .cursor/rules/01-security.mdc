@@ -1,0 +1,39 @@
+---
+description: Güvenlik kuralları — EN YÜKSEK ÖNCELİK, her zaman uygula
+alwaysApply: true
+---
+# 🔒 Güvenlik Kuralları (en yüksek öncelik)
+Ayrıntı: `docs/SECURITY.md`. Güvenlik ile başka bir kural çelişirse **güvenlik kazanır**.
+
+## Sırlar
+- Anahtar, token, parola **asla** kaynak koda, loglara, commit'e veya Cursor sohbetine yazılmaz.
+- Sırlar yalnızca `.env.local` içinde; repoda sadece boş değerli `.env.example`.
+- `SUPABASE_SERVICE_ROLE_KEY` yalnızca sunucuda, yalnızca zorunlu işlemde kullanılır; `NEXT_PUBLIC_` önekiyle **asla** tanımlanmaz, `"use client"` dosyasına import edilmez.
+- `.env*` dosyalarını okuma/yazdırma.
+
+## Kimlik ve yetki
+- Kimlik her zaman sunucuda `supabase.auth.getUser()` ile alınır. İstemciden gelen `user_id`, `role`, `status`, `owner` değerlerine **güvenme**.
+- Her Server Action / Route Handler ilk satırlarında oturum + rol kontrolü yapar (`requireUser()`, `requireRole()`).
+- Authentication (kim?) ile authorization (ne yapabilir?) ayrı ele alınır.
+- Middleware tek koruma değildir; sunucu kontrolü + RLS zorunludur.
+
+## Veritabanı
+- Her tabloda RLS **açık**, varsayılan reddet, en az ayrıcalık. RLS kapalı tablo oluşturma.
+- Ham SQL string birleştirme yasak; Supabase istemcisi/parametreli sorgu kullan.
+- `security definer` fonksiyonlarda `set search_path = ''` kullan.
+- Değişiklikler `supabase/migrations/` altında migration olarak yapılır.
+
+## Girdi / çıktı
+- Her kullanıcı girdisi sunucuda **Zod** ile doğrulanır (tip, uzunluk, enum). İstemci doğrulaması yalnızca UX içindir.
+- `dangerouslySetInnerHTML`, `eval`, `new Function` yasak.
+- Dosya yükleme: yalnızca jpeg/png/webp, ≤ 3 MB, magic-byte kontrolü, rastgele ad, özel bucket + imzalı URL.
+- Kullanıcıdan alınan URL'yi sunucudan çekme (SSRF).
+- Giriş, talep, yorum ve yükleme uçlarında rate limit uygula.
+
+## Hata ve log
+- Kullanıcıya genel mesaj göster; SQL, yığın izi, anahtar, e-posta varlığı gibi ayrıntıyı sızdırma.
+- Parola, token, kişisel veriyi loglama.
+- Kritik işlemleri (rol değişimi, durum/atama değişimi, silme) `audit_log`'a yaz.
+
+## Bağımlılık
+- Yeni paket eklemeden önce gerekçe belirt; bakımsız/gereksiz paket ekleme. Faz sonunda `npm audit` çalıştır.

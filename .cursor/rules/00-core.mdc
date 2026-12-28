@@ -1,0 +1,25 @@
+---
+description: Çalışma düzeni ve token tasarrufu — her zaman uygula
+alwaysApply: true
+---
+# Çekirdek Kurallar
+
+## Öncelik sırası
+Güvenlik > Doğruluk > Kullanıcı deneyimi > Performans > Token tasarrufu.
+
+## Çalışma düzeni
+- Yalnızca **aktif faz** dosyasını (`faz/FAZ_N_*.md`) uygula; fazın dışına çıkma, ek özellik ekleme.
+- Koddan önce en fazla 5 maddelik plan yaz; belirsizlik varsa **tek** net soru sor.
+- Çalışan kodu sebepsiz yeniden yazma. Küçük, hedefli düzenlemeler yap.
+- Her değişiklikten sonra `lint`, `typecheck` ve ilgili testi çalıştır. Başarısız testi geçmiş gösterme.
+- Bir fazın "Güvenlik kapısı" ve "Kabul kriterleri" tamamlanmadan sonraki faza geçme.
+
+## Token dostu davranış
+- Yalnızca gerekli dosyaları oku; `node_modules`, `.next`, lockfile ve büyük çıktıları okuma.
+- Aynı şeyi tekrar açıklama; yanıtlar kısa ve somut olsun.
+- Gereksiz bağımlılık, soyutlama ve yorum satırı ekleme.
+- Faz sonunda ilerlemeyi `TODO.md` içinde işaretle (tüm dosyayı yeniden yazma).
+- Faz bitince kullanıcıya yeni sohbet açmasını öner.
+
+## Tamamlanma raporu (kısa)
+1. Yapılanlar 2. Değişen dosyalar 3. Test sonuçları 4. Kalan iş / bilinen sorun

@@ -1,0 +1,16 @@
+---
+description: UI ve kullanıcı deneyimi kuralları
+globs: src/**/*.tsx
+alwaysApply: false
+---
+# 🎨 UI / UX
+- Tailwind + shadcn/ui + Lucide. Renk, boşluk, yarıçap tasarım belirteçlerinden (CSS değişkenleri) gelsin; rastgele hex yok.
+- **Mobil öncelikli**, 360 px'den büyük ekranlara uyumlu; dokunma hedefi ≥ 44 px.
+- Açık + koyu tema (`prefers-color-scheme` ve elle geçiş).
+- Her veri ekranında 4 durum: **yükleniyor (skeleton)**, **boş**, **hata**, **başarı (toast)**.
+- Formlar: görünür etiket, satır içi doğrulama mesajı, gönderirken buton devre dışı + yükleniyor göstergesi, hatada giriş korunur.
+- Yıkıcı işlemde onay penceresi; mümkünse geri alma.
+- Erişilebilirlik: klavye ile tam kullanım, görünür odak halkası, WCAG AA kontrast, ikonlara `aria-label`, durum yalnızca renkle anlatılmaz.
+- Durum rozetleri: Yeni · Devam ediyor · Çözüldü · Kapandı (renk + metin/ikon).
+- Arayüz metinleri sade Türkçe; hata mesajları ne olduğunu ve ne yapılacağını söyler (ama teknik ayrıntı sızdırmaz).
+- Animasyon az ve işlevsel; `prefers-reduced-motion` saygı gör.

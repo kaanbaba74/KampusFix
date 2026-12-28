@@ -1,0 +1,53 @@
+# KampüsFix — yapılanlar
+
+## Faz 01 — tamam
+
+Tarih: 15 Aralık 2026
+
+- Node makinede yoktu. Winget ile Node.js 24.22.3 ve npm 11.19.1 kuruldu. Hedef 24.24.0 yayında olmadığı için `docs/TECH_STACK.md` bu sürüme çekildi.
+- Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Supabase JS 2.120.0, Zod 4.6.7, Vitest 5.1.2, Playwright 1.66.0 kuruldu. `package.json` tam sürüm; `^`, `~`, `*` yok.
+- `src/app` iskeleti açılıyor. shadcn bileşeni eklenmedi.
+- `.env.local` yok. `.env.example` boş.
+
+### Komut sonuçları
+
+| Komut | Sonuç |
+|---|---|
+| `node -v` / `npm -v` | v24.22.3 / 11.19.1 |
+| `npm run lint` | geçti |
+| `npm run typecheck` | geçti |
+| `npm test` | 1 test geçti |
+| `npm run build` | geçti (Next.js 16.5.1) |
+| `npm audit` | 0 açık |
+| `http://127.0.0.1:3456` | 200, sayfada KampüsFix |
+| `npm ci` | geçti, `package-lock.json` değişmedi |
+
+### Açık
+
+- Git kuruldu (2.56.1). Dosyalar stage edildi. Commit yapılmadı: `user.name` / `user.email` yok ve git config değiştirilmedi.
+- Playwright tarayıcıları indirilmedi (`PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`). E2E Faz 15.
+- `eslint@9.39.5` npm tarafından deprecated uyarısı veriyor; audit temiz.
+- Vitest, `vitest.config.ts` için ESM uyarısı yazıyor; test geçiyor.
+
+Sonraki faz: onay olmadan başlanmadı.
+
+## Alt faz 0.2: Faz 1 yeniden doğrulandı
+
+Tarih: 28 Aralık 2026
+
+Node.js bu bilgisayarda yoktu. Winget ile `OpenJS.NodeJS.24` paketinden 24.22.3 kuruldu.
+
+| Komut | Sonuç |
+|---|---|
+| `node -v` / `npm -v` | v24.22.3 / 11.19.1 |
+| `npm ci` | geçti, `package-lock.json` değişmedi |
+| `npm run lint` | geçti |
+| `npm test` | 1 test geçti |
+| `npm run build` | geçti |
+| `npm run typecheck` | geçti (build sonrası) |
+| `npm audit` | 0 açık |
+| `http://127.0.0.1:3456` | 200, sayfada KampüsFix |
+
+Uygulama kodu değişmedi. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor. Git deposu bu kopyada yok, commit yapılmadı.
+
+Faz 2 kullanıcı onayı bekliyor.

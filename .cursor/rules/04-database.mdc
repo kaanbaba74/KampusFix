@@ -1,0 +1,13 @@
+---
+description: SQL, migration ve RLS kuralları
+globs: supabase/**/*.sql
+alwaysApply: false
+---
+# 🗄️ Veritabanı
+- Her `create table` ile aynı migration'da `alter table … enable row level security;` ve politikalar yazılır.
+- Politika adları açık: `requests_select_own`, `requests_update_staff`.
+- `auth.uid()` kullan; politikalarda `(select auth.uid())` biçimi tercih edilir (performans).
+- `role`, `created_by`, `status` gibi hassas kolonları öğrencinin güncellemesini **engelle** (trigger veya politika `with check`).
+- Enum/`CHECK` ile geçerli değerleri sınırla; FK ve `on delete` davranışını bilinçli seç.
+- Geri alınabilir, küçük migration'lar; mevcut migration'ı düzenleme, yenisini ekle.
+- RLS testi: student, staff, admin, anonim için en az birer okuma/yazma denemesi.
