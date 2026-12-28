@@ -1245,3 +1245,32 @@ Tarih: 29 Aralık 2026
 - Bildirimler sayfasına `loading.tsx` eklendi: her role açık olduğu için 404 kodunu etkilemez.
 - Ana sayfadaki "talep oluşturma yakında açılacak" yazısı kalktı; yerine kayıt, giriş veya panel düğmesi geldi.
 - Tekrarlanan bildirim formları artık ekran okuyucuda ayrı bölge sayılmıyor. Kısa adlı bağlantıların dokunma alanı en az 44 px.
+
+## Alt faz 13.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 39 sayfa ve durum; 320-1280 px, açık ve koyu tema | yatay taşma, 44 px'ten küçük alan ve bozuk başlık sırası yok |
+| 1280 px'te %200 yakınlaştırmanın karşılığı (640 px) ve 360 px'te iki kat büyük yazı | yatay taşma yok; onay penceresi sığıyor ve kayıyor |
+| axe-core (WCAG 2.2 A ve AA, iyi uygulamalar) | ihlal yok; yalnızca menüdeki süs oku elle bakılacak diye işaretlendi, ekran okuyucudan gizli |
+| Yalnızca klavye: menüler, giriş, talep açma, yorum, kapatma ve rol penceresi | tamamlandı; pencere kapanınca odak düğmeye döndü |
+| Hatalı alan | mesaj alana bağlı, odak alanda |
+| JavaScript kapalı | iki menü de açılıp kapandı, bağlantılar çalıştı |
+| Yavaş bağlantı | her geçişte işaret veya iskelet göründü |
+| Veritabanı hatası (10 ayrı istek) | genel hata ekranı; tablo adı veya hata kodu sızmadı, "Tekrar dene" çalıştı |
+| Yetkisiz adresler ve başkasının talebi | HTTP 404 |
+| Hareket azaltma | animasyon çalışmadı |
+| CSP | değişmedi, ihlal oluşmadı |
+
+Sınır: Denemeler Edge ile yapıldı. Gerçek telefonda ve gerçek ekran okuyucuyla denenmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 760 test geçti (9'u yeni) |
+
+13.2, 13.3 ve 13.4 aynı çalışmada yazıldı; kontroller üçünün birleşik hâlinde çalıştırıldı, her commit'te ayrıca tekrarlanmadı.
