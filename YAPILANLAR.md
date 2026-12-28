@@ -1302,3 +1302,22 @@ Tarih: 29 Aralık 2026
 Açık: gerçek telefon, gerçek ekran okuyucu, Safari ve Firefox denenmedi.
 
 `npm audit` (29 Aralık 2026, kullanıcı onayıyla): geliştirme paketleri dahil bilinen güvenlik açığı yok.
+
+## Alt faz 14.1: Ölçüm
+
+Tarih: 29 Aralık 2026
+
+Üretim derlemesi, sahte Supabase (istek başına 40 ms gecikme) ve Edge ile 13 sayfa ölçüldü. Tarayıcıda yavaş ağ (1,6 Mbit/sn, 150 ms) ve 4 kat yavaş işlemci taklit edildi. Yerel ölçümdür; gerçek sunucu ve gerçek telefon değildir.
+
+| Ölçüm | Sonuç | Hedef |
+|---|---|---|
+| LCP | en çok 0,81 sn | 2,5 sn |
+| CLS | 0 | 0,1 |
+| INP | en çok 48 ms | 200 ms |
+| Sunucu süresi | 155-208 ms | |
+| Sayfa başına Supabase isteği | 3-8, satır sayısıyla artmıyor (N+1 yok) | |
+| JavaScript (sıkıştırılmış) | açık sayfalar 145 KB, panel 179-183 KB | |
+
+Sorgu planları: 5.000 kişi, 50.000 talep, 100.000'den fazla yorum ve denetim kaydı, 2.000 talebi olan bir öğrenci. 21 sorgunun hepsi 10 ms'nin altında; en yavaşı listenin 500. sayfası (9,8 ms) ve 2.000 bildirimli kişinin bildirim sayfası (7,2 ms). Yeni indeks ve migration gerekmedi.
+
+Bulunan beş sorun `CALISMA_PLANI.md` dosyasında.

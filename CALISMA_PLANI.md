@@ -197,7 +197,26 @@ Branch: `phase/13-arayuz-kalite`.
 
 Sorun çıkmayanlar: yatay taşma, renk kontrastı, başlık sırası, etiketler, onay penceresinde odağın dönmesi, hata ekranında teknik bilgi.
 
-## Faz 14-16
+## Faz 14: Performans, kayıtlar ve izleme
+Branch: `phase/14-performans-log`.
+- [x] 14.1 Ölçüm: sayfa JavaScript'i, hız değerleri, Supabase istekleri, sorgu planları, kesinti (29.12.2026)
+- [ ] 14.2 Gereksiz JavaScript ve art arda bekleyen istekler
+- [ ] 14.3 Supabase yanıt vermezse zaman aşımı
+- [ ] 14.4 Tek biçimli, kişisel veri içermeyen kayıtlar ve hata kaydı
+- [ ] 14.5 Sağlık adresi
+- [ ] 14.6 İki hesapla sızıntı testi, kesinti senaryoları, yerel kabul testi
+- [ ] 14.7 `main`'e birleştirme, GitHub'a gönderme
+
+Ölçümde çıkan sorunlar:
+- [ ] Zod (30 KB) yalnızca iki formda gerekirken her panel sayfasına yükleniyor.
+- [ ] Personel listesi ve denetim kaydı, çalışan listesini beklemeden asıl listeyi istemiyor.
+- [ ] Supabase yanıt vermezse oturumlu sayfa hiç açılmıyor (45 saniyede kesildi).
+- [ ] Supabase'e ulaşılamazken süresi dolmuş oturumla ana sayfa 25,6 saniyede açılıyor.
+- [ ] Kayıtlar düz metin; hatanın hangi sayfada oluştuğu yazmıyor.
+
+Sorun çıkmayanlar: LCP, CLS, INP; 50.000 talepte sorgu planları (yeni indeks gerekmedi); N+1 sorgu; ortak önbellek.
+
+## Faz 15-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |
