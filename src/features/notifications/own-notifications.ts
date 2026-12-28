@@ -1,6 +1,7 @@
 import "server-only";
 import { requireRole } from "@/lib/auth";
 import type { NotificationKind, RequestStatus } from "@/lib/db-enums";
+import { errorCode, logEvent } from "@/lib/log";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type Notification = {
@@ -42,6 +43,6 @@ export async function getUnreadCount(): Promise<number | null> {
     .select("id", { count: "exact", head: true })
     .eq("recipient_id", user.id)
     .eq("is_read", false);
-  if (error) console.error(`[notifications] getUnreadCount: ${error.code || "bağlantı"}`);
+  if (error) logEvent("error", "notifications.getUnreadCount", { code: errorCode(error) });
   return error ? null : count;
 }

@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { userRoles } from "@/lib/db-enums";
+import { errorCode, logEvent } from "@/lib/log";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { confirmPassword } from "./confirm-password";
 
@@ -47,6 +48,6 @@ export async function changeUserRole(input: unknown): Promise<RoleChangeResult> 
   // Çakışmada da yenilenir: ekran kişinin güncel rolünü gösterir.
   revalidatePath("/panel", "layout");
   if (!error) return "changed";
-  console.error(`[admin] changeUserRole: ${error.code || "bağlantı"}`);
+  logEvent("error", "admin.changeUserRole", { code: errorCode(error) });
   return problems[error.code as keyof typeof problems] ?? "failed";
 }

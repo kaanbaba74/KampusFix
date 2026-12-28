@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { requestPriorities, requestStatuses } from "@/lib/db-enums";
+import { errorCode, logEvent } from "@/lib/log";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { statusTransitions } from "./status-transitions";
 
@@ -42,7 +43,7 @@ async function update(name: string, requestId: string, change: Change, column: s
     .eq(column, expected)
     .select("id");
   if (error) {
-    console.error(`[requests] ${name}: ${error.code || "bağlantı"}`);
+    logEvent("error", `requests.${name}`, { code: errorCode(error) });
     return error.code === "23514" ? "notAllowed" : "failed";
   }
   // Çakışmada da yenilenir: ekran talebin güncel hâlini gösterir.

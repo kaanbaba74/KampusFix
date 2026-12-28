@@ -168,8 +168,11 @@ describe("sık istek ve hata", () => {
     fake.state.failNext = { path, status: 500, code: "XX000" };
     const state = await send();
     expect(state).toEqual({ submissionId, values: valid, message: requestMessages.unavailable });
-    const lines = log.mock.calls.flat().map(String);
-    expect(lines.filter((line: string) => !line.startsWith("[rate-limit]"))).toEqual(["[requests] createRequest: XX000"]);
+    const lines = log.mock.calls.flat().map((line: unknown) => JSON.parse(String(line)));
+    expect(lines.map(({ event, code, call }: Record<string, string>) => [event, code ?? call])).toEqual([
+      ["supabase.failed", "rest/requests"],
+      ["requests.createRequest", "XX000"],
+    ]);
     await expect(send()).rejects.toMatchObject(created);
     expect(fake.requests).toHaveLength(1);
   });

@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { getRateLimitEnv } from "./env";
+import { logEvent } from "./log";
 import { countInMemory } from "./rate-limit-memory";
 
 const windowSeconds = 15 * 60;
@@ -66,7 +67,7 @@ export async function isRateLimited(action: RateLimitedAction, account = "") {
     // Servis yoksa istek ne sınırsız kalır ne de reddedilir; aynı sınırlar bellekte sayılır.
     if (loggedPeriod !== period) {
       loggedPeriod = period;
-      console.error(`[rate-limit] sayaç servisi kullanılamıyor, bellek sayacı devrede: ${reason(error)}`);
+      logEvent("warn", "rateLimit.memoryFallback", { reason: reason(error) });
     }
     counts = keys.map((key) => countInMemory(key, period));
   }
@@ -74,6 +75,6 @@ export async function isRateLimited(action: RateLimitedAction, account = "") {
 }
 
 function reason(error: unknown) {
-  if (!(error instanceof Error)) return "bilinmeyen hata";
-  return error.message.startsWith("Ortam değişkenleri") ? "ayar eksik veya hatalı" : `${error.name} ${error.message}`;
+  if (!(error instanceof Error)) return "unknown";
+  return error.message.startsWith("Ortam değişkenleri") ? "not_configured" : `${error.name} ${error.message}`;
 }

@@ -63,8 +63,8 @@ describe("kayıt", () => {
   ])("hesaba bağlı olabilecek hata (%i %s) başarıdan ayırt edilemez, loga yalnızca kod yazılır", async (status, code) => {
     fake.state.failNext = { path: "/signup", status, code };
     expect(await submit({ email: "gizli@example.test", password })).toEqual({ done: authMessages.signUpDone });
-    expect(log).toHaveBeenCalledOnce();
-    expect(String(log.mock.calls[0])).not.toMatch(/gizli|uzun-bir/);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('"event":"auth.signUp"'));
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/gizli|uzun-bir/);
   });
 
   it("hesaptan bağımsız hataları söyler; parolayı geri göndermez", async () => {

@@ -7,6 +7,7 @@ import type { ChangeFormState } from "@/components/ui/change-form";
 import { requestDetailHref } from "@/features/requests/detail-pages";
 import { requireRole } from "@/lib/auth";
 import { fieldsOf } from "@/lib/form-fields";
+import { errorCode, logEvent } from "@/lib/log";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { notificationMessages } from "./messages";
 
@@ -14,7 +15,7 @@ const oneSchema = z.strictObject({ notificationId: z.uuid() });
 const allSchema = z.strictObject({ upTo: z.iso.datetime({ offset: true }) });
 
 function logProblem(name: string, error: { code: string }): ChangeFormState {
-  console.error(`[notifications] ${name}: ${error.code || "bağlantı"}`);
+  logEvent("error", `notifications.${name}`, { code: errorCode(error) });
   return { message: notificationMessages.failed };
 }
 

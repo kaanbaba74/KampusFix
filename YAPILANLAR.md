@@ -1350,3 +1350,13 @@ Tarih: 29 Aralık 2026
 | Bağlantı yok, süresi dolmuş oturum, ana sayfa | 25,6 sn | 5,1 sn, sayfa açılır |
 | Bağlantı yok, süresi dolmuş oturum, `/panel` | 45 sn'den uzun | 10 sn, hata ekranı |
 | Servis düzelince aynı oturum | | çıkış olmadan sürüyor |
+
+## Alt faz 14.4: Kayıtlar ve hata kaydı
+
+Tarih: 29 Aralık 2026
+
+- Uygulama kayıtlarının her satırı bir JSON nesnesi: zaman, düzey, olay adı ve kod. Tek yol `src/lib/log.ts`; başka dosyada `console` kullanılırsa test düşer.
+- Next.js'in ve kütüphanelerin yazdığı satırlar da aynı biçime çevrilir. Nesnelerin içeriği değil yalnızca alan adları yazılır.
+- Yakalanmayan her hatada `request.failed` satırı düşer. Kullanıcının ekranda gördüğü hata kodunu sayfanın yoluyla eşleştirir; adresteki kimlik, süzgeç ve çerez yazılmaz.
+- Yavaş (2 saniyeden uzun), zaman aşımına uğrayan ve başarısız Supabase çağrıları kısa adıyla yazılır.
+- Dış hata izleme hesabı açılmadı. Next.js'in açılışta yazdığı birkaç satır, düzenleyici devreye girmeden çıktığı için düz metindir.

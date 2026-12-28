@@ -2,6 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
+import { logEvent } from "@/lib/log";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { photoBucket, photoFileName } from "./photo-storage";
 
@@ -22,7 +23,7 @@ export async function getRequestPhotoUrl(requestId: string) {
   // Kullanıcının oturumuyla imzalanır; Storage RLS aynı kuralı ayrıca uygular.
   const signed = await supabase.storage.from(photoBucket).createSignedUrl(photoFileName(photoId), lifetimeSeconds);
   if (signed.error) {
-    console.error(`[photos] imzalama: ${signed.error.name}`);
+    logEvent("error", "photos.sign", { code: signed.error.name });
     notFound();
   }
   return signed.data.signedUrl;
