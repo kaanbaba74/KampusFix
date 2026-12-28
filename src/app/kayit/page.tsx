@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { signUp } from "@/features/auth/actions";
 import { AuthForm } from "@/features/auth/auth-form";
-import { AuthPage, textLinkClass } from "@/features/auth/auth-page";
+import { textLinkClass } from "@/components/ui/text-link-class";
+import { AuthPage } from "@/features/auth/auth-page";
 import { minPasswordLength } from "@/features/auth/schemas";
 
 export const metadata: Metadata = { title: "Kayıt ol" };

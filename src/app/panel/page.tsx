@@ -1,17 +1,70 @@
 import type { Metadata } from "next";
-import { requireUser } from "@/lib/auth";
+import Link from "next/link";
+import { Suspense } from "react";
+import { buttonClass } from "@/components/ui/button-class";
+import { textLinkClass } from "@/components/ui/text-link-class";
+import { getOwnRequestOverview } from "@/features/requests/own-requests";
+import { requestListHref } from "@/features/requests/request-filter";
+import { EmptyRequests, RequestList, RequestListSkeleton } from "@/features/requests/request-list";
+import { requireRole } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Panel" };
 
 export default async function PanelPage() {
-  const user = await requireUser();
+  const { role } = await requireRole("student", "staff", "admin");
+  if (role !== "student") {
+    return (
+      <div className="flex max-w-2xl flex-col gap-3">
+        <h1 className="text-title">Panel</h1>
+        <p className="text-muted-foreground">Personel ve yönetim ekranları yakında burada açılacak.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex max-w-2xl flex-col gap-3">
-      <h1 className="text-title">Panel</h1>
-      <p className="break-words">
-        <strong>{user.email}</strong> hesabıyla giriş yaptın.
-      </p>
-      <p className="text-muted-foreground">Taleplerin yakında burada görünecek.</p>
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-title">Panel</h1>
+        <Link href="/panel/talepler/yeni" className={buttonClass}>
+          Yeni talep
+        </Link>
+      </div>
+      <Suspense fallback={<RequestListSkeleton />}>
+        <Overview />
+      </Suspense>
     </div>
+  );
+}
+
+async function Overview() {
+  const { open, openCount, finished } = await getOwnRequestOverview();
+  return (
+    <>
+      <section aria-labelledby="acik-talepler" className="flex flex-col gap-3">
+        <h2 id="acik-talepler" className="text-heading">
+          Açık taleplerin ({openCount})
+        </h2>
+        {open.length > 0 ? (
+          <RequestList requests={open} />
+        ) : (
+          <EmptyRequests>
+            <p>Açık talebin yok. Kampüste bir arıza görürsen yeni talep açabilirsin.</p>
+          </EmptyRequests>
+        )}
+      </section>
+      {finished.length > 0 && (
+        <section aria-labelledby="sonuclananlar" className="flex flex-col gap-3">
+          <h2 id="sonuclananlar" className="text-heading">
+            Son sonuçlananlar
+          </h2>
+          <RequestList requests={finished} />
+        </section>
+      )}
+      <p>
+        <Link href={requestListHref()} className={textLinkClass}>
+          Bütün taleplerimi gör
+        </Link>
+      </p>
+    </>
   );
 }

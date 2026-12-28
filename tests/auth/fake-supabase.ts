@@ -8,6 +8,21 @@ type User = { id: string; email: string; password: string; confirmed: boolean };
 type Session = { userId: string; id: string };
 type Mail = { kind: "signup" | "recovery"; email: string; link: string };
 
+export type FakeRequest = {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+  category: string;
+  status: string;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+};
+
+const pick = (row: object, columns: string | null) =>
+  Object.fromEntries(Object.entries(row).filter(([name]) => columns?.split(",").includes(name)));
+
 const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
 const kid = "test";
 const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
@@ -25,6 +40,8 @@ export async function startFakeSupabase(port = 0) {
   const links = new Map<string, { kind: Mail["kind"]; userId: string; challenge?: string; redirectTo: string }>();
   const codes = new Map<string, { userId: string; challenge?: string }>();
   const roles = new Map<string, string>();
+  const names = new Map<string, string | null>();
+  const requests: FakeRequest[] = [];
   const state = {
     tokenLifetime: 3600,
     /** Dolu ise bir sonraki eşleşen istek bu hatayı alır. */
@@ -107,11 +124,42 @@ export async function startFakeSupabase(port = 0) {
       }
     };
 
-    // RLS'nin taklidi: yalnızca oturum sahibinin profil satırı döner.
+    // RLS'nin ve kolon yetkisinin taklidi: yalnızca oturum sahibinin satırı, yalnızca full_name yazılabilir.
     if (path === "/rest/v1/profiles") {
       const id = current()?.userId;
       const role = id && url.searchParams.get("id") === `eq.${id}` ? roles.get(id) : undefined;
-      return send(200, role ? [{ role }] : []);
+      if (request.method === "PATCH") {
+        if (Object.keys(body).some((column) => column !== "full_name")) return fail(403, "42501");
+        if (id && role) names.set(id, body.full_name);
+      }
+      const row = { id, role, full_name: names.get(id ?? "") ?? null, created_at: "2026-09-14T09:00:00Z" };
+      const rows = role ? [pick(row, url.searchParams.get("select"))] : [];
+      // single() dizi değil tek nesne ister; satır yoksa hata alır.
+      if (!request.headers.accept?.includes("vnd.pgrst.object")) return send(200, rows);
+      return rows[0] ? send(200, rows[0]) : fail(406, "PGRST116");
+    }
+    // RLS bilerek taklit edilmez: uygulama sahip filtresini unutursa başkasının satırı döner ve test düşer.
+    if (path === "/rest/v1/requests") {
+      if (!current()) return fail(401, "42501");
+      const query = url.searchParams;
+      const rows = requests.filter((row) =>
+        Object.entries(row).every(([column, value]) => {
+          const [, operator, wanted] = /^(eq|in)\.\(?(.*?)\)?$/.exec(query.get(column) ?? "") ?? [];
+          return !operator || (operator === "in" ? wanted.split(",").includes(String(value)) : wanted === value);
+        }),
+      );
+      const order = (query.get("order") ?? "").split(",").map((part) => part.split("."));
+      rows.sort((a, b) => {
+        for (const [column, direction] of order) {
+          const [x, y] = [String(a[column as keyof FakeRequest]), String(b[column as keyof FakeRequest])];
+          if (x !== y) return (x < y ? -1 : 1) * (direction === "desc" ? -1 : 1);
+        }
+        return 0;
+      });
+      const offset = Number(query.get("offset") ?? 0);
+      const page = rows.slice(offset, offset + Number(query.get("limit") ?? 1000));
+      response.setHeader("content-range", `${offset}-${offset + page.length}/${rows.length}`);
+      return send(200, page.map((row) => pick(row, query.get("select"))));
     }
     if (path.startsWith("/rest/v1/rpc/")) {
       state.rpcCalls.push({ path, body, apikey: request.headers.apikey });
@@ -202,6 +250,27 @@ export async function startFakeSupabase(port = 0) {
     sessions,
     /** Kullanıcı kimliği -> profiles.role */
     roles,
+    /** Kullanıcı kimliği -> profiles.full_name */
+    names,
+    requests,
+    /** n arttıkça talep yenileşir. */
+    addRequest(created_by: string, n: number, fields: Partial<FakeRequest> = {}) {
+      const time = new Date(Date.UTC(2026, 9, 1) + n * 3_600_000).toISOString();
+      const row = {
+        id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
+        title: `Talep ${n}`,
+        description: "Koridordaki lamba iki gündür yanmıyor.",
+        location: "A Blok 2. kat",
+        category: "electrical",
+        status: "new",
+        created_by,
+        created_at: time,
+        updated_at: time,
+        ...fields,
+      };
+      requests.push(row);
+      return row;
+    },
     addUser(email: string, password: string, confirmed = true) {
       const user = { id: randomUUID(), email, password, confirmed };
       users.set(email, user);

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signIn } from "@/features/auth/actions";
 import { AuthForm } from "@/features/auth/auth-form";
-import { AuthPage, textLinkClass } from "@/features/auth/auth-page";
+import { textLinkClass } from "@/components/ui/text-link-class";
+import { AuthPage } from "@/features/auth/auth-page";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Giriş yap" };

@@ -75,7 +75,23 @@ Kararlar:
 - Denetim kaydını trigger yazar. Personelin yazma yetkisi bu fazda açıldığı için kayıt Faz 11-12'ye bırakılmadı.
 - Durum geçiş kuralları Faz 10'da, çakışma kontrolü Faz 11'de kalır.
 
-## Faz 7-16
+## Faz 7: Öğrenci paneli ve profil
+Branch: `phase/07-ogrenci-paneli`. Yeni paket ve yeni migration gerekmiyor: gereken politika, yetki ve indeksler Faz 4 ve 6'da kuruldu.
+- [x] 7.1 Veri katmanı: yalnızca oturum sahibinin taleplerini okuyan sunucu sorguları, filtre ve sayfa parametresinin doğrulanması (29.12.2026)
+- [x] 7.2 Öğrenci ana paneli: açık ve sonuçlanan talepler, yeni talep bağlantısı, panel menüsü, boş/yükleniyor/hata durumları (29.12.2026)
+- [x] 7.3 `Taleplerim`: durum filtresi ve sayfalama (29.12.2026)
+- [x] 7.4 Profil: bilgileri gösterme, yalnızca ad soyad düzenleme (29.12.2026)
+- [x] 7.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
+- [x] 7.6 Gerçek geliştirme projesinde denetim, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Kararlar:
+- Sorgular kullanıcı kimliğini parametre olarak almaz, oturumdan kendileri okur. Sahiplik hem sorguda hem RLS'de denetlenir.
+- `/panel` ve `/panel/profil` her role açık, `Taleplerim` yalnızca öğrenciye. Personel paneli Faz 11'de gelene kadar personel kısa bir bilgi görür.
+- Talep formu Faz 8'de, talep detayı Faz 10'da. "Yeni talep" bağlantısı şimdilik bunu söyleyen bir sayfaya gider; listedeki talepler tıklanmaz.
+- Sayfalama toplam sayıyı hesaplamaz; bir kayıt fazla okuyup sonraki sayfanın olup olmadığına bakar.
+- Ad soyad isteğe bağlıdır; kullanıcı sonradan silebilir.
+
+## Faz 8-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |

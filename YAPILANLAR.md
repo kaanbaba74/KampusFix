@@ -552,3 +552,98 @@ Tarih: 29 Aralık 2026
 Açık: ilk admin henüz atanmadı (adımı `docs/DATABASE.md` içinde), `npm audit` kullanıcı onayı bekliyor.
 
 Faz 6, kullanıcı onayıyla `main`'e birleştirildi ve GitHub'a gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Kullanıcı kararı (29.12.2026): sonraki fazlarda `kampusfix-dev` projesine migration uygulamak ve `main`'e birleştirip göndermek için ayrıca onay sorulmaz; testler ve private kontrolü önce geçmelidir.
+
+## Alt faz 7.1: Öğrencinin talep sorguları
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/07-ogrenci-paneli` açıldı, Faz 7 alt fazlara bölündü. Yeni paket ve migration yok.
+- `src/features/requests/own-requests.ts`: öğrencinin talep listesi (20'şerli) ve özeti. Fonksiyonlar kullanıcı kimliği almaz; `requireRole("student")` ile oturumdan okur ve sorguya sahip filtresi ekler.
+- `request-filter.ts`: adresten yalnızca `durum` ve `sayfa` okunur, Zod ile denetlenir; geçersiz değer varsayılana döner.
+- Sahte sunucu talep tablosunda RLS'yi bilerek taklit etmez. Uygulama sahip filtresini unutursa başkasının talebi döner ve test düşer. RLS'nin kendisi `tests/db` altında test edilir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 336 test geçti |
+
+## Alt faz 7.2: Öğrenci ana paneli
+
+Tarih: 29 Aralık 2026
+
+- `/panel`: açık talepler (son güncellenen 5 kayıt ve toplam sayı), son sonuçlananlar, "Yeni talep" ve bütün taleplere bağlantı. Personel ve admin kısa bir bilgi metni görür.
+- Panel sayfalarının ortak menüsü eklendi. Menü yetki vermez; her sayfa `requireRole()` çağırır.
+- Yükleniyor durumunda iskelet, boş durumda açıklama, hatada menü yerinde kalarak "Tekrar dene" gösterilir.
+- `/panel/talepler/yeni` yalnızca formun yakında açılacağını söyler; form Faz 8'de.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 337 test geçti |
+
+## Alt faz 7.3: Taleplerim
+
+Tarih: 29 Aralık 2026
+
+- `/panel/talepler`: durum süzgeci (Tümü, Yeni, Devam ediyor, Çözüldü, Kapandı) ve 20'şerli sayfalar. İkisi de adreste durur; bağlantılar JavaScript olmadan da çalışır.
+- Süzgeç değişince birinci sayfaya dönülür. Boş liste, sonuçsuz süzgeç ve boş sayfa için ayrı metin var.
+- `tests/auth/panel-access.test.ts`: panel sayfaları oturumsuz açılmaz; öğrenci sayfaları personele ve admine "bulunamadı" verir, adresteki rol bilgisi sonucu değiştirmez.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 345 test geçti |
+
+## Alt faz 7.4: Profil
+
+Tarih: 29 Aralık 2026
+
+- `/panel/profil`: e-posta, hesap türü ve kayıt tarihi gösterilir; yalnızca ad soyad düzenlenir. Ad boş kaydedilirse silinir.
+- `updateProfile` istekten tek alan okur. İstekle gelen rol, kimlik ve diğer alanlar veritabanına iletilmez; kolon yetkisi de aynı kuralı uygular (`tests/db/rls-profiles.test.ts`).
+- Ad 2-100 karakterdir; satır sonu, görünmez ve yazı yönünü değiştiren karakterler reddedilir. Veritabanı hatasında genel mesaj gösterilir, loga yalnızca hata kodu yazılır.
+- Etiketli giriş alanı `src/components/ui/text-field.tsx` dosyasına taşındı; giriş ve profil formları ortak kullanır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 360 test geçti |
+
+## Alt faz 7.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Tarayıcı denemesi üretim derlemesi, sahte sunucu ve uydurma hesaplarla yapıldı; gerçek projeye bağlanılmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 360 test geçti; 45'i Faz 7'de eklendi |
+| 360 px: özet, liste, profil | yatay taşma ve 44 px'ten küçük düğme yok (liste sayfasında ölçüldü); 120 harflik boşluksuz başlık satıra bölünüyor |
+| 1280 px: liste ve yeni talep sayfası | geçti |
+| Süzgeç, sonraki sayfa, boş hesap, sonuçsuz süzgeç, olmayan sayfa | geçti |
+| Adrese başka kullanıcı kimliği ve rol yazma | sonuç değişmedi, başkasının talebi görünmedi |
+| Profil formuna gizli `role` ve `id` alanı ekleme | yalnızca ad değişti |
+| Personel hesabıyla `/panel/talepler` | "Sayfa bulunamadı" |
+| Talep okuması bozukken `/panel` | hata ekranı açıldı, menü yerinde kaldı, teknik ayrıntı görünmedi |
+| Oturumsuz `/panel/profil` | girişe yönlendi (HTTP 307) |
+| CSP başlığı | `unsafe-eval` ve `*` yok |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` / `change_user_role` | yok |
+| Migration ve paket dosyaları | değişmedi |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
+
+## Alt faz 7.6: Gerçek proje denetimi, Faz 7 tamam
+
+Tarih: 29 Aralık 2026
+
+- Faz 7 yeni migration içermediği için gerçek projeye bir şey uygulanmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | `kampusfix-dev` güncel, bekleyen migration yok |
+| `npm run db:check` | 13 test geçti |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Yeni ekranların gerçek hesapla denenmesi | yapılmadı; ekranlar sahte sunucuyla, erişim kuralları yerel PostgreSQL'de test edildi |
+
+Açık: ilk admin henüz atanmadı, `npm audit` kullanıcı onayı bekliyor.
+
+Faz 7 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
