@@ -4,20 +4,20 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Supabase Storage bucket'ını private oluştur.
-- [ ] İzin verilen dosya türü ve maksimum boyut sınırını tanımla.
-- [ ] Dosya uzantısına tek başına güvenme; MIME ve dosya imzasını doğrula.
-- [ ] Dosya adını sunucuda rastgele üret; kullanıcı dosya adını path olarak kullanma.
-- [ ] Yükleme ve görüntüleme için sahiplik/rol kontrolleri ve kısa ömürlü signed URL kullan.
-- [ ] Dosya silme ve talep silme/kapama politikalarını belirle.
+- [x] Supabase Storage bucket'ını private oluştur.
+- [x] İzin verilen dosya türü ve maksimum boyut sınırını tanımla.
+- [x] Dosya uzantısına tek başına güvenme; MIME ve dosya imzasını doğrula.
+- [x] Dosya adını sunucuda rastgele üret; kullanıcı dosya adını path olarak kullanma.
+- [x] Yükleme ve görüntüleme için sahiplik/rol kontrolleri ve kısa ömürlü signed URL kullan.
+- [x] Dosya silme ve talep silme/kapama politikalarını belirle.
 
 ## Güvenlik kapısı
-- [ ] Başka kullanıcının dosyası doğrudan URL ile erişilemiyor.
-- [ ] Büyük, yanlış türde ve bozuk dosyalar reddediliyor.
-- [ ] SVG ve çalıştırılabilir dosya yükleme varsayılan olarak engelli.
+- [x] Başka kullanıcının dosyası doğrudan URL ile erişilemiyor.
+- [x] Büyük, yanlış türde ve bozuk dosyalar reddediliyor.
+- [x] SVG ve çalıştırılabilir dosya yükleme varsayılan olarak engelli.
 
 ## Kabul kriterleri
-- [ ] İzinli fotoğraf güvenli biçimde yüklenip yetkili kullanıcıya gösteriliyor.
+- [x] İzinli fotoğraf güvenli biçimde yüklenip yetkili kullanıcıya gösteriliyor.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

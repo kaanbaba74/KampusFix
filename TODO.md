@@ -10,7 +10,7 @@
 - [x] [FAZ 06 — Rol Yetkilendirme ve Row Level Security](faz/FAZ_06_ROL_YETKILENDIRME_RLS.md)
 - [x] [FAZ 07 — Öğrenci Paneli ve Profil](faz/FAZ_07_OGRENCI_PANELI_VE_PROFIL.md)
 - [x] [FAZ 08 — Talep Oluşturma ve Girdi Doğrulama](faz/FAZ_08_TALEP_OLUSTURMA_VE_GIRDI_DOGRULAMA.md)
-- [ ] [FAZ 09 — Fotoğraf Yükleme ve Storage](faz/FAZ_09_DOSYA_YUKLEME_VE_STORAGE.md)
+- [x] [FAZ 09 — Fotoğraf Yükleme ve Storage](faz/FAZ_09_DOSYA_YUKLEME_VE_STORAGE.md)
 - [ ] [FAZ 10 — Talep Detayı, Yorumlar ve Durum Geçmişi](faz/FAZ_10_TALEP_DETAY_YORUM_VE_DURUM_GECMISI.md)
 - [ ] [FAZ 11 — Personel Paneli, Atama ve İş Akışı](faz/FAZ_11_PERSONEL_PANELI_ATAMA_VE_IS_AKISI.md)
 - [ ] [FAZ 12 — Bildirimler, Yönetim ve Audit](faz/FAZ_12_BILDIRIMLER_VE_ADMIN_AUDIT.md)

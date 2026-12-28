@@ -848,3 +848,23 @@ JavaScript tamamen kapalıysa panel sayfaları yükleniyor iskeletinde kalır (`
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 490 test geçti |
+
+## Alt faz 9.6: Gerçek Supabase projesi, Faz 9 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Öncesinde depo ve talep tablosu boştu.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 19 test geçti (5'i yeni) |
+| Uzak yetki sorgusu (salt okunur) | depo özel, 3 MB, yalnızca WebP; depoda tek kural okuma, kullanıcıya yazma kuralı yok; fotoğraf kayıtları `anon` ve kullanıcıya kapalı |
+| `db advisors --remote` | 1 uyarı: sızdırılmış parola koruması kapalı (Faz 6'dan beri biliniyor) |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti (env değerleri boşken, 490 test) |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Gerçek depoya dosya yükleme, silme ve imzalı adres | denenmedi; sahte sunucuyla ve kurallar yerel PostgreSQL'de sınandı |
+
+Açık: gerçek hesapla fotoğraf denemesi, fotoğraf saklama süresi, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
+
+Faz 9 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
