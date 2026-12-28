@@ -10,7 +10,7 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 ## Faz 2: Mimari, klasörler ve tasarım temeli
 - [x] 2.1 Klasör yapısı (`components`, `features`, `types`, `supabase/migrations`) ve `server-only` koruması (28.12.2026)
 - [x] 2.2 Tasarım belirteçleri: renk, boşluk, tipografi, odak; açık/koyu tema (28.12.2026)
-- [ ] 2.3 Ortak layout, mobil öncelikli navigasyon, ana sayfa
+- [x] 2.3 Ortak layout, mobil öncelikli navigasyon, ana sayfa (28.12.2026)
 - [ ] 2.4 Hata, yükleniyor ve 404 sayfaları
 - [ ] 2.5 Kabul testi: 360 px ve masaüstünde taşma, klavye kullanımı, lint, typecheck, test, build
 
