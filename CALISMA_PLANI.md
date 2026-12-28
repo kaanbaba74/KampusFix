@@ -43,7 +43,7 @@ Araç gerekçeleri:
 Branch: `phase/05-auth`. 5.1-5.6 Supabase panelinde işlem gerektirmez.
 - [x] 5.1 `@supabase/ssr` ile sunucu istemcisi, çerez ayarları, `proxy.ts` içinde oturum yenileme (28.12.2026)
 - [x] 5.2 Migration: yeni auth kullanıcısına daima `student` rolüyle profil açan trigger (28.12.2026)
-- [ ] 5.3 Kayıt ve e-posta onay sayfaları, form doğrulama, hesap varlığını belli etmeyen mesajlar
+- [x] 5.3 Kayıt ve e-posta onay sayfaları, form doğrulama, hesap varlığını belli etmeyen mesajlar (28.12.2026)
 - [ ] 5.4 Giriş, çıkış, `requireUser()`, korumalı `/panel` sayfası, menü
 - [ ] 5.5 Parola sıfırlama
 - [ ] 5.6 Uzak kontrol komutunun genişletilmesi ve yerel kabul testi

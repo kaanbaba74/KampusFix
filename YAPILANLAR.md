@@ -357,3 +357,18 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 139 test geçti |
+
+## Alt faz 5.3: Kayıt
+
+Tarih: 28 Aralık 2026
+
+- `/kayit` ve `/kayit/onay`. Yalnızca e-posta ve parola istenir; istekteki başka alanlar (rol dahil) Supabase'e iletilmez.
+- Parola 10 karakter ile 72 bayt arasında (üst sınır bcrypt'ten gelir). Doğrulama Zod ile sunucuda yapılır.
+- Kayıtlı ve kayıtsız e-posta aynı yanıtı alır. "Hesap var", "e-posta gönderilemedi" ve "e-posta sınırı doldu" hataları da aynı yanıtı verir, çünkü bunlar hesabın varlığını belli edebilir. Loga yalnızca hata kodu yazılır.
+- Onay bağlantısı oturum açmaz, giriş yapmaya yönlendirir. Böylece başkasının e-postasıyla açılan hesaba, e-posta sahibi farkında olmadan girmez.
+- Sınır: Yanıt metni aynıdır, yanıt süresi eşitlenmedi. Süre farkından tahmin etmeyi rate limit (Faz 8) zorlaştıracak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 155 test geçti |
