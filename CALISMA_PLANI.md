@@ -91,14 +91,30 @@ Kararlar:
 - Sayfalama toplam sayıyı hesaplamaz; bir kayıt fazla okuyup sonraki sayfanın olup olmadığına bakar.
 - Ad soyad isteğe bağlıdır; kullanıcı sonradan silebilir.
 
-## Faz 8-16
+## Faz 8: Talep oluşturma ve girdi doğrulama
+Branch: `phase/08-talep-olusturma`. Yeni paket gerekmiyor: sayaç servisine `fetch` ile bağlanılır.
+- [x] 8.1 Doğrulama kuralları: form alanlarının tek Zod şeması ve testleri (29.12.2026)
+- [ ] 8.2 Veritabanı: çift gönderimi engelleyen gönderim numarası ve günlük talep sınırı (yeni migration)
+- [ ] 8.3 İstek sınırlama: ortak sayaç, servis yoksa yedek davranış; giriş, kayıt ve parola sıfırlamaya uygulama
+- [ ] 8.4 Talep kaydı: sunucuda rol, alan ve sınır denetimi; çift gönderimde tek talep
+- [ ] 8.5 Talep formu: istemci doğrulaması, erişilebilir hata ve başarı bildirimi
+- [ ] 8.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [ ] 8.7 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
+
+Kararlar:
+- Sayaç servisi (Upstash) yoksa veya yanıt vermezse istekler ne sınırsız kalır ne de tümden durur: aynı sınırlar sunucunun belleğinde sayılır. Tümden durdurmak küçük bir arızada herkesi dışarıda bırakırdı. Bellek sayacı her sunucu kopyasında ayrıdır; talepte asıl güvence veritabanındaki günlük sınırdır, girişte Supabase'in kendi sınırlarıdır.
+- Günlük sınır veritabanındadır, çünkü öğrenci kendi oturumuyla uygulamayı atlayıp Supabase'e doğrudan istek atabilir.
+- Aynı form iki kez gönderilirse ikinci istek yeni kayıt açmaz ve başarı sayılır. Aynı numarayla farklı içerik gelirse kullanıcıya sorulur.
+- Formda olmayan bir alan gönderilirse istek tümden reddedilir.
+
+## Faz 9-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |
 |---|---|
 | 3 | Secret taramasının CI'da çalışması için private GitHub deposu |
 | 4-6 | Supabase hesabı ve projesi; anahtarları kullanıcı `.env.local` dosyasına kendisi yazar |
-| 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor) |
+| 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor); hesap açılana kadar yedek sayaç çalışır |
 | 16 | E-posta göndermek için SMTP hesabı, Vercel hesabı, gerekirse alan adı, danışman onayı |
 
 ## İncelemede bulunan tutarsızlıklar (henüz düzeltilmedi)

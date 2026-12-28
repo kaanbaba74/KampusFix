@@ -647,3 +647,17 @@ Tarih: 29 Aralık 2026
 Açık: ilk admin henüz atanmadı, `npm audit` kullanıcı onayı bekliyor.
 
 Faz 7 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 8.1: Doğrulama kuralları
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/08-talep-olusturma` açıldı, Faz 8 alt fazlara bölündü.
+- `src/features/requests/schemas.ts`: kategori, konum, başlık, açıklama ve öncelik için tek Zod şeması. Tarayıcı ve sunucu aynı şemayı kullanacak.
+- Uzunluklar veritabanıyla aynı. Yalnızca boşluk, görünmez karakter veya noktalama içeren metin ile denetim ve yazı yönü karakterleri reddedilir.
+- Formda olmayan alan (`created_by`, `status`, `assigned_to` gibi) gelirse istek tümden reddedilir. HTML ve SQL metni değiştirilmez, düz veri olarak geçer.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 374 test geçti |

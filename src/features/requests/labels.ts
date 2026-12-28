@@ -1,4 +1,4 @@
-import type { RequestCategory, RequestStatus } from "@/lib/db-enums";
+import type { RequestCategory, RequestPriority, RequestStatus } from "@/lib/db-enums";
 
 export const statusLabels: Record<RequestStatus, string> = {
   new: "Yeni",
@@ -15,3 +15,5 @@ export const categoryLabels: Record<RequestCategory, string> = {
   cleaning: "Temizlik",
   other: "Diğer",
 };
+
+export const priorityLabels: Record<RequestPriority, string> = { low: "Düşük", normal: "Normal", high: "Yüksek" };
