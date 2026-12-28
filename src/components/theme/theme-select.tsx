@@ -1,28 +1,9 @@
 "use client";
 
 import { useId, useSyncExternalStore } from "react";
-
-type Theme = "system" | "light" | "dark";
+import { applyTheme, saveTheme, toTheme, type Theme } from "./theme";
 
 const labels: Record<Theme, string> = { system: "Sistem", light: "Açık", dark: "Koyu" };
-
-function toTheme(value: string | null | undefined): Theme {
-  return value === "light" || value === "dark" ? value : "system";
-}
-
-function applyTheme(theme: Theme) {
-  if (theme === "system") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
-}
-
-function saveTheme(theme: Theme) {
-  try {
-    if (theme === "system") localStorage.removeItem("theme");
-    else localStorage.setItem("theme", theme);
-  } catch {
-    // Depolama kapalıysa seçim yalnızca bu sayfada geçerli olur.
-  }
-}
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
