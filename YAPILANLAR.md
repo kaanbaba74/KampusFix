@@ -779,3 +779,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 438 test geçti |
+
+## Alt faz 9.2: Fotoğraf denetimi
+
+Tarih: 29 Aralık 2026
+
+- `src/features/requests/photo-rules.ts`: izinli türler (JPEG, PNG, WebP), 3 MB sınırı ve dosya imzası. Tarayıcı ve sunucu ortak kullanır.
+- `src/features/requests/process-photo.ts`: bildirilen tür ile imza aynı olmalı. Görüntü açılıp en çok 1600 px WebP olarak yeniden yazılır; EXIF (konum, cihaz) ve dosyanın sonuna eklenmiş içerik kalmaz.
+- `sharp` 0.35.6 doğrudan bağımlılık oldu. Next.js ile zaten kuruluydu; aynı sürüm sabitlendi. Gerekçesi `CALISMA_PLANI.md` Faz 9 kararlarında.
+- Testler: SVG, uzantısı değişmiş program ve HTML, GIF, boş, yarım, bozuk, 3 MB'ı bir bayt aşan ve açılınca aşırı büyüyen dosya reddedilir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 457 test geçti |

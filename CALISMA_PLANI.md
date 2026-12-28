@@ -110,7 +110,7 @@ Kararlar:
 ## Faz 9: Fotoğraf yükleme ve depolama
 Branch: `phase/09-fotograf-yukleme`.
 - [x] 9.1 Veritabanı ve depolama: private bucket, fotoğraf kaydı, erişim kuralları (yeni migration) (29.12.2026)
-- [ ] 9.2 Fotoğraf denetimi: boyut, tür, dosya imzası, bozuk dosya, EXIF temizliği
+- [x] 9.2 Fotoğraf denetimi: boyut, tür, dosya imzası, bozuk dosya, EXIF temizliği (29.12.2026)
 - [ ] 9.3 Sunucu akışı: yükleme, istek sınırı, yarım kalan yüklemenin temizliği, imzalı URL
 - [ ] 9.4 Arayüz: formda fotoğraf seçimi, listede gösterim, CSP ve istek boyutu sınırı
 - [ ] 9.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
