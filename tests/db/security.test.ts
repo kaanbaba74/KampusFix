@@ -25,29 +25,59 @@ describe("tüm tablolar", () => {
     expect(rows.filter((row) => !row.rls)).toEqual([]);
   });
 
-  it.each(["anon", "authenticated"])("%s rolünün hiçbir tablo, sıra veya fonksiyon yetkisi yok", async (role) => {
-    const { rows } = await db.query(
-      `select c.relname, p.privilege
+  // Yeni bir yetki verildiğinde bu liste bilerek değiştirilmelidir.
+  it.each([
+    ["anon", []],
+    [
+      "authenticated",
+      ["execute private.current_user_role", "profiles SELECT", "profiles.full_name UPDATE"],
+    ],
+  ])("%s rolünün yetkileri tam olarak beklenenler", async (role, expected) => {
+    const { rows } = await db.query<{ item: string }>(
+      `select c.relname || ' ' || p.privilege as item
        from pg_class c
        cross join unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER','MAINTAIN']) as p(privilege)
-       where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p', 'v', 'm')
+       where c.relnamespace in ('public'::regnamespace, 'private'::regnamespace) and c.relkind in ('r', 'p', 'v', 'm')
          and has_table_privilege($1, c.oid, p.privilege)
        union all
-       select c.relname, p.privilege
+       select c.relname || '.' || a.attname || ' ' || p.privilege
+       from pg_class c join pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+       cross join unnest(array['SELECT','INSERT','UPDATE','REFERENCES']) as p(privilege)
+       where c.relnamespace in ('public'::regnamespace, 'private'::regnamespace) and c.relkind in ('r', 'p', 'v', 'm')
+         and has_column_privilege($1, c.oid, a.attnum, p.privilege) and not has_table_privilege($1, c.oid, p.privilege)
+       union all
+       select c.relname || ' ' || p.privilege
        from pg_class c cross join unnest(array['USAGE','SELECT','UPDATE']) as p(privilege)
-       where c.relnamespace = 'public'::regnamespace and c.relkind = 'S'
+       where c.relnamespace in ('public'::regnamespace, 'private'::regnamespace) and c.relkind = 'S'
          and has_sequence_privilege($1, c.oid, p.privilege)
        union all
-       select f.proname, 'EXECUTE' from pg_proc f
-       where f.pronamespace = 'public'::regnamespace and has_function_privilege($1, f.oid, 'EXECUTE')`,
+       select 'execute ' || f.pronamespace::regnamespace || '.' || f.proname from pg_proc f
+       where f.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
+         and has_function_privilege($1, f.oid, 'EXECUTE')`,
       [role],
     );
-    expect(rows).toEqual([]);
+    expect(rows.map(({ item }) => item).sort()).toEqual([...expected].sort());
+  });
+
+  it("anon private şemasına giremez", async () => {
+    const { rows } = await db.query("select has_schema_privilege('anon', 'private', 'USAGE') as allowed");
+    expect(rows).toEqual([{ allowed: false }]);
+  });
+
+  it("politikalar tam olarak beklenenler ve yalnızca giriş yapmış kullanıcı için", async () => {
+    const { rows } = await db.query<{ item: string }>(
+      `select tablename || ' ' || cmd || ' ' || policyname || ' ' || array_to_string(roles, ',') as item
+       from pg_policies where schemaname in ('public', 'private')`,
+    );
+    expect(rows.map(({ item }) => item).sort()).toEqual([
+      "profiles SELECT profiles_select_own_or_by_role authenticated",
+      "profiles UPDATE profiles_update_own authenticated",
+    ]);
   });
 
   it("fonksiyonların search_path değeri sabit", async () => {
     const { rows } = await db.query(
-      `select proname from pg_proc where pronamespace = 'public'::regnamespace
+      `select proname from pg_proc where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
        and not coalesce('search_path=""' = any (proconfig), false)`,
     );
     expect(rows).toEqual([]);

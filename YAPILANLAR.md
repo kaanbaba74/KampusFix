@@ -461,3 +461,19 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 188 test geçti |
+
+## Alt faz 6.2: `profiles` politikaları
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration `20261229100000_profiles_access.sql`. Eski migration'lar değişmedi.
+- Öğrenci yalnızca kendi profilini, personel ayrıca çalışanları (atama için), admin herkesi görür. Personel öğrenci adlarını göremez; gerekirse Faz 11'de bilinçli olarak açılır.
+- Herkes yalnızca kendi `full_name` alanını değiştirebilir. Rol alanına hiçbir kullanıcının yazma yetkisi yok; sunucu anahtarı (`service_role`) da profile doğrudan yazamaz.
+- Rolü okuyan `private.current_user_role()`, Data API'ye kapalı `private` şemasındadır ve token'daki rol bilgisine bakmaz.
+- `tests/db/security.test.ts` artık yetkilerin ve politikaların tam listesini denetler; fazladan verilen bir yetki testi düşürür.
+- **Uzak projeye uygulanmadı**; 6.6'da kullanıcı onayıyla uygulanacak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 223 test geçti |
