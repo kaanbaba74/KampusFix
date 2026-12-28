@@ -31,7 +31,7 @@ Branch: `phase/04-supabase-sema`. 4.1-4.6 Supabase hesabı gerektirmez.
 - [x] 4.4 `request_comments` ve `audit_log` tabloları (28.12.2026)
 - [x] 4.5 `docs/DATABASE.md`: tablo açıklaması, şema diyagramı, silme davranışları (28.12.2026)
 - [x] 4.6 Uzak veritabanı kontrol komutu ve yerel kabul testi (28.12.2026)
-- [ ] 4.7 **Kullanıcı:** Supabase projesi, `.env.local`, migration'ların uygulanması; ardından uzak kontrol
+- [x] 4.7 **Kullanıcı:** Supabase projesi, `.env.local`, migration'ların uygulanması; ardından uzak kontrol (28.12.2026)
 
 Kapsam: Bu fazda RLS açık ve politika yok, yani `anon` ve `authenticated` hiçbir satıra erişemez. İzin veren politikalar Faz 6'da, profil oluşturan trigger Faz 5'te yazılır.
 

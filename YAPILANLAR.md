@@ -302,3 +302,24 @@ Tarih: 28 Aralık 2026
 | `npm audit` | çalıştırılmadı: paket listesini npm sunucusuna gönderir, kullanıcı onayı bekliyor. Bu fazda bir geliştirme paketi eklendi |
 
 Kalan: 4.7. Gerçek Supabase projesine henüz bağlanılmadı.
+
+## Alt faz 4.7: Supabase projesi, Faz 4 tamam
+
+Tarih: 28 Aralık 2026
+
+- Kullanıcının izniyle Supabase'de `KampusFix` organizasyonu açıldı; `kampusfix-dev` geliştirme projesi (Frankfurt, PostgreSQL 17) oluşturuldu. Veritabanı parolasını ve `.env.local` değerlerini kullanıcı girdi.
+- Üç migration, kullanıcı onayıyla Supabase CLI 3.8.0 ile uygulandı. Bu sürümde `db push` varsayılan olarak yerel veritabanını hedefler; uzak proje için `--remote` gerekir.
+- CLI, projeyi "production" diye etiketliyor; bu bizim geliştirme projemiz. Üretim projesi Faz 16'da ayrı açılacak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama sonrası | uygulanacak migration kalmadı |
+| `migration list --remote` | üç migration yerelde ve uzakta aynı |
+| `npm run db:check`, gerçek proje | 9 test geçti |
+| Uzak yetki sorgusu (salt okunur) | `anon` ve `authenticated` yetkisiz; `service_role` için `audit_log` yalnızca okuma ve ekleme; RLS dört tabloda açık |
+| `db advisors --remote` | uyarı veya hata yok, 12 bilgi notu |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti, 128 test |
+
+Bilgi notları: 4 tabloda politika yok (bilerek, Faz 6'ya kadar), 6 indeks henüz kullanılmadı (tablolar boş), `request_comments.author_id` ve `audit_log.actor_id` indekssiz. Son ikisi yalnızca hesap silinirken aranıyor; gerekirse Faz 14'te ölçülüp eklenir.
+
+Açık: `npm audit` kullanıcı onayı bekliyor. Branch GitHub'a gönderilmedi ve `main`'e birleştirilmedi. Faz 5 kullanıcı onayını bekliyor.
