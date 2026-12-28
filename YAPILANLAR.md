@@ -992,3 +992,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 620 test geçti |
+
+## Alt faz 11.2: Personel listesi, öncelik ve atama değiştirme
+
+Tarih: 29 Aralık 2026
+
+- `team-requests.ts`: süzgeçli ve 20'şer kayıtlı liste, atanabilecek çalışanlar, talebin atandığı kişi. "Bana atananlar" kimliği adresten değil oturumdan alır.
+- `change-request-status.ts` dosyası `change-request.ts` oldu; öncelik ve atama değiştirme eklendi. Üçü de yalnızca personel ve yöneticiye açık, formda olmayan alanı reddeder.
+- Çakışma: durum ve öncelik eski değerle, atama talebin son güncelleme zamanıyla karşılaştırılır. Uymazsa yazılmaz, ekran yenilenir.
+- Durum değiştirme testleri yeni dosyaya taşındı ve üç alanı birden kapsar: yetkisiz çağrı, izinsiz geçiş, öğrenciye atama, sahte alan, aynı anda iki atama.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 651 test geçti |

@@ -18,6 +18,7 @@ export type FakeRequest = {
   status: string;
   submission_id: string | null;
   photo_id: string | null;
+  assigned_to: string | null;
   created_by: string;
   created_at: string;
   updated_at: string;
@@ -78,6 +79,7 @@ export async function startFakeSupabase(port = 0) {
     rpcCalls: [] as { path: string; body: Record<string, unknown>; apikey: unknown }[],
   };
   const byId = (id: string) => [...users.values()].find((user) => user.id === id)!;
+  const isTeam = (role?: string) => role === "staff" || role === "admin";
   const publicUser = (user: User) => ({
     id: user.id,
     aud: "authenticated",
@@ -152,6 +154,11 @@ export async function startFakeSupabase(port = 0) {
     };
 
     // RLS'nin ve kolon yetkisinin taklidi: yalnızca oturum sahibinin satırı, yalnızca full_name yazılabilir.
+    if (path === "/rest/v1/profiles" && url.searchParams.has("role")) {
+      const role = roles.get(current()?.userId ?? "");
+      const team = [...roles].filter(([, other]) => isTeam(role) && isTeam(other));
+      return send(200, team.map(([id]) => ({ id, full_name: names.get(id) ?? null })));
+    }
     if (path === "/rest/v1/profiles") {
       const id = current()?.userId;
       const role = id && url.searchParams.get("id") === `eq.${id}` ? roles.get(id) : undefined;
@@ -180,7 +187,7 @@ export async function startFakeSupabase(port = 0) {
         }
         const time = new Date().toISOString();
         const content = { title, description, location, category, priority, submission_id, photo_id };
-        requests.push({ ...content, id: randomUUID(), status: "new", created_by, created_at: time, updated_at: time });
+        requests.push({ ...content, id: randomUUID(), status: "new", assigned_to: null, created_by, created_at: time, updated_at: time });
         if (state.loseNextInsertReply) {
           state.loseNextInsertReply = false;
           return response.destroy();
@@ -190,6 +197,7 @@ export async function startFakeSupabase(port = 0) {
       }
       if (request.method === "PATCH" && (!session || roles.get(session.userId) === "student")) return send(200, []);
       const query = url.searchParams;
+      if (query.has("assigned_to") || query.get("select")?.includes("assigned_to")) return fail(403, "42501");
       const rows = requests.filter((row) =>
         Object.entries(row).every(([column, value]) => {
           const [, operator, wanted] = /^(eq|in)\.\(?(.*?)\)?$/.exec(query.get(column) ?? "") ?? [];
@@ -198,11 +206,15 @@ export async function startFakeSupabase(port = 0) {
       );
       if (request.method === "PATCH") {
         if (Object.keys(body).some((column) => !["status", "priority", "assigned_to"].includes(column))) return fail(403, "42501");
+        if (body.assigned_to && !isTeam(roles.get(body.assigned_to))) return fail(400, "23514");
         for (const row of rows) {
           const time = new Date().toISOString();
-          if (body.status && body.status !== row.status) {
-            const change = { from: row.status, to: body.status, created_at: time };
-            history.push({ request_id: row.id, actor_id: session!.userId, action: "request.status_changed", ...change });
+          const shown = (column: string, value: string | null) => (column === "assigned_to" && value ? (names.get(value) ?? "") : value);
+          for (const column of ["status", "priority", "assigned_to"] as const) {
+            if (!(column in body) || body[column] === row[column]) continue;
+            const action = `request.${column === "assigned_to" ? "assignee" : column}_changed`;
+            const change = { from: shown(column, row[column]), to: shown(column, body[column]), created_at: time };
+            history.push({ request_id: row.id, actor_id: session!.userId, action, ...change });
           }
           Object.assign(row, body, { updated_at: time });
         }
@@ -279,6 +291,29 @@ export async function startFakeSupabase(port = 0) {
         actor_kind: kind(actor_id),
         actor_name: name(actor_id, role === "admin"),
       }));
+      return send(200, rows);
+    }
+    if (path === "/rest/v1/rpc/get_team_requests" || path === "/rest/v1/rpc/get_request_assignee") {
+      const viewer = current()?.userId;
+      if (!viewer) return fail(401, "42501");
+      const role = roles.get(viewer);
+      if (!isTeam(role)) return send(200, []);
+      const name = (id: string | null) => (id && (role === "admin" || isTeam(roles.get(id))) ? (names.get(id) ?? null) : null);
+      if (path.endsWith("assignee")) {
+        const found = requests.filter(({ id }) => id === body.for_request);
+        return send(200, found.map(({ assigned_to }) => ({ assignee_id: assigned_to, assignee_name: name(assigned_to) })));
+      }
+      const wanted = { status: body.only_status, category: body.only_category, priority: body.only_priority, assigned_to: body.only_assignee };
+      const rows = requests
+        .filter((row) => Object.entries(wanted).every(([column, value]) => value === null || row[column as keyof FakeRequest] === value))
+        .filter((row) => !body.only_unassigned || !row.assigned_to)
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .slice(body.skip_rows, body.skip_rows + body.take_rows)
+        .map((row) => ({
+          ...pick(row, "id,title,location,category,priority,status,created_at,updated_at"),
+          assignee_kind: row.assigned_to && (row.assigned_to === viewer ? "self" : "team"),
+          assignee_name: name(row.assigned_to),
+        }));
       return send(200, rows);
     }
     if (path === "/rest/v1/request_photos") {
@@ -440,6 +475,7 @@ export async function startFakeSupabase(port = 0) {
         status: "new",
         submission_id: null,
         photo_id: null,
+        assigned_to: null,
         created_by,
         created_at: time,
         updated_at: time,

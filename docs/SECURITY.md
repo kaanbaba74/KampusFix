@@ -51,7 +51,7 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 - Fotoğraf `/panel/talepler/<id>/foto` adresinden açılır: rol ve sahiplik denetlenir, 60 saniyelik imzalı adrese yönlendirilir. Bu süre içinde imzalı adresi ele geçiren de fotoğrafı açabilir.
 - Talebe bağlanamayan fotoğraf hemen, kesilen işlemden kalan dosya bir saat sonraki ilk yüklemede silinir. Talep kapanınca fotoğraf kalır; saklama süresi yayından önce belirlenmeli.
 
-**Talep detayı, yorum ve geçmiş:** Kurallar `src/features/requests/` içindeki `request-detail.ts`, `comment-actions.ts` ve `change-request-status.ts` dosyalarında, veritabanı tarafı `docs/DATABASE.md` içindedir.
+**Talep detayı, yorum ve geçmiş:** Kurallar `src/features/requests/` içindeki `request-detail.ts`, `comment-actions.ts` ve `change-request.ts` dosyalarında, veritabanı tarafı `docs/DATABASE.md` içindedir.
 - Olmayan, başkasına ait ve kimliği bozuk talep aynı 404 yanıtını verir. Bu yüzden `loading.tsx` detay sayfasının üst klasörlerine konmaz; konursa kod 200 olur.
 - Yorumun yazarı formdan alınmaz. Yorum düz metin gösterilir; HTML çalışmaz.
 - Kapalı talebe yorum yazılamaz. Durumu yalnızca personel ve yönetici, yalnızca izinli geçişlerle değiştirir.
