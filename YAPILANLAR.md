@@ -1321,3 +1321,16 @@ Tarih: 29 Aralık 2026
 Sorgu planları: 5.000 kişi, 50.000 talep, 100.000'den fazla yorum ve denetim kaydı, 2.000 talebi olan bir öğrenci. 21 sorgunun hepsi 10 ms'nin altında; en yavaşı listenin 500. sayfası (9,8 ms) ve 2.000 bildirimli kişinin bildirim sayfası (7,2 ms). Yeni indeks ve migration gerekmedi.
 
 Bulunan beş sorun `CALISMA_PLANI.md` dosyasında.
+
+## Alt faz 14.2: Gereksiz JavaScript ve art arda bekleyen istekler
+
+Tarih: 29 Aralık 2026
+
+- Menüdeki bildirim sayacı, sayfa adresini Zod kullanan bir dosyadan aldığı için 30 KB'lık kütüphane her panel sayfasına gidiyordu. Adres ayrı dosyaya taşındı. Zod artık yalnızca yeni talep ve yorum formunda yükleniyor; `src/lib/client-bundle.test.ts` bunu korur.
+- Personel listesi ve denetim kaydında asıl liste, süzgeçteki çalışan listesini beklemeden istenir. İstek sayısı ve rol denetimi değişmedi.
+
+| Ölçüm | Önce | Sonra |
+|---|---|---|
+| Panel sayfalarının JavaScript'i | 179-181 KB | 148-151 KB |
+| Personel listesi, sunucu süresi | 207 ms | 156 ms |
+| Denetim kaydı, sunucu süresi | 201 ms | 157 ms |

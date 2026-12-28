@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { notificationsPath } from "./notification-pages";
+import { notificationsPath } from "./notifications-path";
 
 // Menü gezinirken sunucuda yeniden çizilmez; bu yüzden sayı her sayfa değişiminde küçük bir istekle yenilenir.
 export type UnreadCount = { count: number | null };
