@@ -201,7 +201,7 @@ Sorun çıkmayanlar: yatay taşma, renk kontrastı, başlık sırası, etiketler
 Branch: `phase/14-performans-log`.
 - [x] 14.1 Ölçüm: sayfa JavaScript'i, hız değerleri, Supabase istekleri, sorgu planları, kesinti (29.12.2026)
 - [x] 14.2 Gereksiz JavaScript ve art arda bekleyen istekler (29.12.2026)
-- [ ] 14.3 Supabase yanıt vermezse zaman aşımı
+- [x] 14.3 Supabase yanıt vermezse zaman aşımı (29.12.2026)
 - [ ] 14.4 Tek biçimli, kişisel veri içermeyen kayıtlar ve hata kaydı
 - [ ] 14.5 Sağlık adresi
 - [ ] 14.6 İki hesapla sızıntı testi, kesinti senaryoları, yerel kabul testi
@@ -210,8 +210,8 @@ Branch: `phase/14-performans-log`.
 Ölçümde çıkan sorunlar:
 - [x] Zod (30 KB) yalnızca iki formda gerekirken her panel sayfasına yükleniyor.
 - [x] Personel listesi ve denetim kaydı, çalışan listesini beklemeden asıl listeyi istemiyor.
-- [ ] Supabase yanıt vermezse oturumlu sayfa hiç açılmıyor (45 saniyede kesildi).
-- [ ] Supabase'e ulaşılamazken süresi dolmuş oturumla ana sayfa 25,6 saniyede açılıyor.
+- [x] Supabase yanıt vermezse oturumlu sayfa hiç açılmıyor (45 saniyede kesildi).
+- [x] Supabase'e ulaşılamazken süresi dolmuş oturumla ana sayfa 25,6 saniyede açılıyor.
 - [ ] Kayıtlar düz metin; hatanın hangi sayfada oluştuğu yazmıyor.
 
 Sorun çıkmayanlar: LCP, CLS, INP; 50.000 talepte sorgu planları (yeni indeks gerekmedi); N+1 sorgu; ortak önbellek.

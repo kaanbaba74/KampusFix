@@ -1334,3 +1334,19 @@ Tarih: 29 Aralık 2026
 | Panel sayfalarının JavaScript'i | 179-181 KB | 148-151 KB |
 | Personel listesi, sunucu süresi | 207 ms | 156 ms |
 | Denetim kaydı, sunucu süresi | 201 ms | 157 ms |
+
+## Alt faz 14.3: Zaman aşımı
+
+Tarih: 29 Aralık 2026
+
+- Supabase'e giden her çağrı en çok 5 saniye bekler, fotoğraf yükleme 20 saniye. Süreler `src/lib/supabase/time-limits.ts` içinde.
+- Oturum denetiminin bütün denemeleri birlikte 5 saniyeyle sınırlı. Kütüphane, süresi dolmuş oturumu 30 saniye boyunca yeniden deniyordu.
+- Kesintide kullanıcı çıkış yapmış sayılmaz ve yetki verilmez; genel hata ekranı veya form mesajı çıkar. Formda yazılanlar durur, aynı numarayla tekrar gönderilebilir.
+- Bütün Supabase çağrıları `no-store` ile gider; kullanıcı verisi ortak önbelleğe giremez.
+
+| Üretim derlemesinde ölçüm | Önce | Sonra |
+|---|---|---|
+| Supabase yanıt vermiyor, `/panel` | açılmadı (45 sn'de kesildi) | 5,1 sn, hata ekranı |
+| Bağlantı yok, süresi dolmuş oturum, ana sayfa | 25,6 sn | 5,1 sn, sayfa açılır |
+| Bağlantı yok, süresi dolmuş oturum, `/panel` | 45 sn'den uzun | 10 sn, hata ekranı |
+| Servis düzelince aynı oturum | | çıkış olmadan sürüyor |

@@ -82,6 +82,8 @@ export async function startFakeSupabase(port = 0) {
     tokenLifetime: 3600,
     /** Dolu ise bir sonraki eşleşen istek bu hatayı alır. */
     failNext: null as null | { path: string; status: number; code: string },
+    /** Dolu ise bu yolla başlayan istekler hiç yanıt almaz. */
+    hang: null as null | string,
     /** true ise sonraki talep kaydedilir ama yanıtı kaybolur. */
     loseNextInsertReply: false,
     signedLifetimes: [] as number[],
@@ -142,6 +144,7 @@ export async function startFakeSupabase(port = 0) {
     const { body, content } = await readBody(request);
     const isServer = request.headers.apikey === fakeSecretKey;
     state.calls.push({ path, body });
+    if (state.hang && path.startsWith(state.hang)) return;
 
     if (state.failNext && path.startsWith(state.failNext.path)) {
       const { status, code } = state.failNext;

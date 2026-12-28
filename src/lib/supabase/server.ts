@@ -3,13 +3,15 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupportedStorage } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getPublicEnv } from "@/lib/public-env";
+import { createTimedFetch } from "./timed-fetch";
 import { limitLifetime, sessionCookieOptions } from "./session-cookie";
 
 // Kullanıcının oturumuyla çalışır; RLS geçerlidir. Her istekte yeniden oluşturulmalı.
-export async function createSupabaseServerClient() {
+export async function createSupabaseServerClient(fetch = createTimedFetch()) {
   const env = getPublicEnv();
   const store = await cookies();
   return createServerClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    global: { fetch },
     cookieOptions: sessionCookieOptions,
     cookies: {
       getAll: () => store.getAll(),
@@ -29,6 +31,7 @@ export async function createSupabaseServerClient() {
 export function createSupabaseDetachedClient(auth: { storage?: SupportedStorage; storageKey?: string } = {}) {
   const env = getPublicEnv();
   return createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+    global: { fetch: createTimedFetch() },
     auth: {
       ...auth,
       flowType: "pkce",
