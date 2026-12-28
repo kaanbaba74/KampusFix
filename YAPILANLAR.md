@@ -978,3 +978,17 @@ Tarih: 29 Aralık 2026
 Açık: durum düğmeleri ve personel talep listesi (Faz 11), gerçek hesapla deneme, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
 
 Faz 10 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 11.1: Personele özel okuma ve indeksler
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/11-personel-paneli` açıldı, Faz 11 alt fazlara bölündü.
+- Yeni migration: `20261229160000_team_requests.sql`. Eski migration'lar, yetkiler ve politikalar değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- `get_team_requests`: durum, kategori, öncelik ve atanan süzgeçli, sayfalı liste. `get_request_assignee`: talebin atandığı kişi. İkisi de rolü `profiles` tablosundan denetler, öğrenciye boş döner.
+- Kategori, öncelik ve atanmamış talepler için üç indeks. Test, fonksiyonun kendi sorgusunun her süzgeçte doğru indeksi kullanabildiğini denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 620 test geçti |
