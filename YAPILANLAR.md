@@ -1006,3 +1006,16 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 651 test geçti |
+
+## Alt faz 11.3: Personel listesi ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/personel`: durum, kategori, öncelik ve atanan süzgeci, 20'şer kayıtlı sayfalar. Süzgeç adreste durur. Başlık talebin detayına açılır; satırda öncelik ve atanan kişi de yazar.
+- Öğrenci bu sayfada "bulunamadı" görür. Klasöre `loading.tsx` konmadı; konsaydı yanıt kodu 404 yerine 200 olurdu.
+- Menüye personel ve yönetici için "Talepler", özet sayfasına "Bana atananlar", "Atanmamış yeni talepler" ve "Bütün talepler" bağlantıları eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 656 test geçti |

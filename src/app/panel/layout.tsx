@@ -1,4 +1,6 @@
 import { PanelNav } from "@/components/layout/panel-nav";
+import { requestListHref } from "@/features/requests/request-filter";
+import { teamListHref } from "@/features/requests/team-filter";
 import { requireRole } from "@/lib/auth";
 
 // Yalnızca menüyü seçer. Gezinirken yeniden çalışmaz; bu yüzden her sayfa kendi rol kontrolünü yapar.
@@ -9,7 +11,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <PanelNav
         links={[
           { href: "/panel", label: "Özet" },
-          ...(role === "student" ? [{ href: "/panel/talepler", label: "Taleplerim" }] : []),
+          role === "student" ? { href: requestListHref(), label: "Taleplerim" } : { href: teamListHref(), label: "Talepler" },
           { href: "/panel/profil", label: "Profil" },
         ]}
       />
