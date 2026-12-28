@@ -8,7 +8,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr">
+    // theme-init.js, hydration öncesinde data-theme ekleyebilir.
+    <html lang="tr" suppressHydrationWarning>
+      <head>
+        {/* Tema ilk boyamadan önce uygulanmalı; bu yüzden bilerek senkron. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme-init.js" />
+      </head>
       <body>{children}</body>
     </html>
   );

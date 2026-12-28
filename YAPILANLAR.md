@@ -73,4 +73,26 @@ Tarih: 28 Aralık 2026
 
 Deneme dosyaları silindi. Henüz gizli env okuyan modül yok; koruma Faz 3'teki `env.ts` ile fiilen kullanılacak. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor.
 
-Alt faz 2.2 kullanıcı onayı bekliyor.
+## Alt faz 2.2: Tasarım belirteçleri ve açık/koyu tema
+
+Tarih: 28 Aralık 2026
+
+- `src/app/globals.css`: renk (durum rozetleri dahil), boşluk, tipografi, yarıçap ve odak belirteçleri. Her renk `light-dark(açık, koyu)` ile tek satırda. Hazır Tailwind paleti kapatıldı; `text-neutral-600` gibi sınıflar artık renk üretmez.
+- Yazı tipi: sistem fontu; indirilen font yok. `prefers-reduced-motion` destekleniyor.
+- Tema varsayılan olarak sistemi izler. `ThemeSelect` ile Sistem / Açık / Koyu seçilir, `localStorage` içinde saklanır. 2.3'te navigasyona taşınacak.
+- `public/theme-init.js` kayıtlı temayı ilk boyamadan önce uygular. Satır içi betik değil, Faz 3'teki CSP'de `'self'` yeterli olmalı.
+- `src/app/design-tokens.test.ts`: iki temada metin (4.5) ve odak/kontrol kenarlığı (3) kontrastını denetler.
+- Yeni paket eklenmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` | geçti |
+| `npm run typecheck` | geçti |
+| `npm test` | 54 test geçti |
+| `npm run build` | geçti |
+| `npm audit` | 0 açık |
+| Tarayıcı, 360 px: sistem açık/koyu, elle seçim, yenileme sonrası kalıcılık | geçti |
+| Tarayıcı, 360 px: taşma yok, seçim kutusu 44 px, klavye odağı görünür, konsol temiz | geçti |
+
+`npm ci` tekrarlanmadı (bağımlılıklar değişmedi). Masaüstü genişliği 2.5'te denetlenecek.
+

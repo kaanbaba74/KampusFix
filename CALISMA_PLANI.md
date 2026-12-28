@@ -1,6 +1,6 @@
 # Çalışma Planı: alt fazlar
 
-Kural: Her alt fazdan sonra durulur, özet geçilir, kullanıcı "devam et" demeden sonrakine geçilmez.
+Kural: Alt fazlar arasında sorulmadan devam edilir ve her alt faz ayrı commit edilir. Yeni bir ana faza gelince durulur ve kullanıcıya haber verilir (28.12.2026 kullanıcı kararı).
 Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLAR.md` dosyasındadır.
 
 ## Hazırlık
@@ -9,7 +9,7 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 
 ## Faz 2: Mimari, klasörler ve tasarım temeli
 - [x] 2.1 Klasör yapısı (`components`, `features`, `types`, `supabase/migrations`) ve `server-only` koruması (28.12.2026)
-- [ ] 2.2 Tasarım belirteçleri: renk, boşluk, tipografi, odak; açık/koyu tema
+- [x] 2.2 Tasarım belirteçleri: renk, boşluk, tipografi, odak; açık/koyu tema (28.12.2026)
 - [ ] 2.3 Ortak layout, mobil öncelikli navigasyon, ana sayfa
 - [ ] 2.4 Hata, yükleniyor ve 404 sayfaları
 - [ ] 2.5 Kabul testi: 360 px ve masaüstünde taşma, klavye kullanımı, lint, typecheck, test, build
