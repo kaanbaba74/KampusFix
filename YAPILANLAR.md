@@ -510,3 +510,24 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 315 test geçti |
+
+## Alt faz 6.5: Belgeler ve yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+- `docs/DATABASE.md`: rol ve işlem bazında yetki tablosu, denetim kaydı, rol değiştirme ve ilk adminin atanması.
+- `npm run db:check` artık sunucu anahtarının profile doğrudan yazamadığını ve rol değiştirme işleminin yetkisiz çağrılamadığını da denetler. Yeni denetimler, migration'lar uygulanana kadar gerçek projede kalır; henüz çalıştırılmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 315 test geçti; bunların 136'sı Faz 6'da eklendi. `anon`, `student`, `staff` ve `admin` için ret denemeleri var |
+| Üretim derlemesi, env değerleri boşken | ana sayfa 200, oturumsuz `/panel` girişe yönlendi (HTTP 307) |
+| CSP başlığı | `unsafe-eval` ve `*` yok |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` / `change_user_role` | yok |
+| Branch değişikliklerinde anahtar kalıbı araması | eşleşme yok |
+| Eski dört migration ve paket dosyaları | değişmedi |
+| `npm ci` | çalıştırılmadı; paketler değişmedi |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
+
+Kalan: 6.6. Üç yeni migration gerçek Supabase projesine uygulanmadı, branch GitHub'a gönderilmedi.

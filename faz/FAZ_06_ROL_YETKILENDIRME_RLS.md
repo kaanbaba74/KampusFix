@@ -4,21 +4,21 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] `student`, `staff`, `admin` rollerini sunucu tarafında doğrula.
-- [ ] `requireRole()` yardımcı fonksiyonunu ekle; yalnızca arayüzde buton gizlemeye güvenme.
-- [ ] RLS'yi tüm tablolarda aç ve her tablo için SELECT/INSERT/UPDATE/DELETE politikalarını ayrı tanımla.
-- [ ] Öğrenci yalnızca kendi taleplerini ve yetkili olduğu yorumları görebilsin.
-- [ ] Personel talepleri iş ihtiyacı kadar görebilsin ve yalnızca izinli alanları güncelleyebilsin.
-- [ ] Admin yetkilerini açıkça sınırla; rol değişikliği yalnızca güvenilir sunucu işlemiyle.
-- [ ] Audit kayıtlarında istemcinin keyfi alan göndermesini engelle.
+- [x] `student`, `staff`, `admin` rollerini sunucu tarafında doğrula.
+- [x] `requireRole()` yardımcı fonksiyonunu ekle; yalnızca arayüzde buton gizlemeye güvenme.
+- [x] RLS'yi tüm tablolarda aç ve her tablo için SELECT/INSERT/UPDATE/DELETE politikalarını ayrı tanımla.
+- [x] Öğrenci yalnızca kendi taleplerini ve yetkili olduğu yorumları görebilsin.
+- [x] Personel talepleri iş ihtiyacı kadar görebilsin ve yalnızca izinli alanları güncelleyebilsin.
+- [x] Admin yetkilerini açıkça sınırla; rol değişikliği yalnızca güvenilir sunucu işlemiyle.
+- [x] Audit kayıtlarında istemcinin keyfi alan göndermesini engelle.
 
 ## Güvenlik kapısı
-- [ ] Öğrenci başka öğrencinin kaydını okuyamıyor/değiştiremiyor.
-- [ ] Öğrenci kendi rolünü yükseltemiyor.
-- [ ] RLS kapalı tablo kalmamış; negatif yetki testleri geçiyor.
+- [x] Öğrenci başka öğrencinin kaydını okuyamıyor/değiştiremiyor.
+- [x] Öğrenci kendi rolünü yükseltemiyor.
+- [x] RLS kapalı tablo kalmamış; negatif yetki testleri geçiyor.
 
 ## Kabul kriterleri
-- [ ] En az 10 RLS/rol senaryosu otomatik test edilmiş.
+- [x] En az 10 RLS/rol senaryosu otomatik test edilmiş.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

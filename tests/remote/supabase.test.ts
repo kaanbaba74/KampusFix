@@ -31,6 +31,21 @@ describe("uzak Supabase projesi", () => {
     const { error } = await connect("service").from("audit_log").update({ action: "a.b" }).eq("record_id", noId);
     expect(error?.code).toBe(permissionDenied);
   });
+
+  it("profiles, service_role ile doğrudan değiştirilemiyor", async () => {
+    const { error } = await connect("service").from("profiles").update({ role: "student" }).eq("id", noId);
+    expect(error?.code).toBe(permissionDenied);
+  });
+
+  it("rol değiştirme: anon çağıramıyor, admin olmayan adına çalışmıyor", async () => {
+    // Bu kimlikte kimse yok; fonksiyon yazmadan önce hata verir.
+    const args = { actor_id: noId, target_id: noId, new_role: "student" };
+    const asAnon = await connect("anon").rpc("change_user_role", args);
+    expect(asAnon.error?.code).toBe(permissionDenied);
+    expect(asAnon.error?.message).toContain("permission denied");
+    const asServer = await connect("service").rpc("change_user_role", args);
+    expect(asServer.error?.message).toBe("rolü yalnızca admin değiştirebilir");
+  });
 });
 
 describe("uzak Supabase Auth", () => {

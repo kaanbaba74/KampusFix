@@ -64,7 +64,7 @@ Branch: `phase/06-rol-rls`. 6.1-6.5 Supabase'e dokunmaz; her şey yerel PostgreS
 - [x] 6.2 Migration: rol okuyan veritabanı fonksiyonu, `profiles` politikaları (29.12.2026)
 - [x] 6.3 Migration: `requests` ve `request_comments` politikaları (29.12.2026)
 - [x] 6.4 Migration: `audit_log` politikası, otomatik denetim kaydı, rol değiştirme işlemi (29.12.2026)
-- [ ] 6.5 `docs/DATABASE.md` yetki tablosu, uzak kontrol komutunun genişletilmesi, yerel kabul testi
+- [x] 6.5 `docs/DATABASE.md` yetki tablosu, uzak kontrol komutunun genişletilmesi, yerel kabul testi (29.12.2026)
 - [ ] 6.6 **Kullanıcı:** migration onayı; ardından gerçek projede denetim ve GitHub'a gönderme onayı
 
 Kararlar:

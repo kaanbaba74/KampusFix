@@ -89,8 +89,48 @@ Hesap silmek serbest metindeki kişisel veriyi temizlemez. Açıklama veya yorum
 
 ## Erişim
 
-- Dört tabloda da RLS açık ve politika yok: `anon` ve `authenticated` hiçbir satıra erişemez. İzin veren politikalar ve gereken tablo yetkileri Faz 6'da eklenir.
-- Tablo yetkileri de ayrıca geri alınmıştır. Yalnızca `service_role` erişir; `audit_log` için onun da yetkisi okuma ve eklemedir.
+Dört tabloda da RLS açık. Burada yazmayan her işlem reddedilir. `anon` (giriş yapmamış) hiçbir tabloya erişemez.
+
+| Tablo | İşlem | `student` | `staff` | `admin` |
+|---|---|---|---|---|
+| `profiles` | Okuma | kendisi | kendisi ve çalışanlar | herkes |
+| | Güncelleme | kendi `full_name` alanı | kendi `full_name` alanı | kendi `full_name` alanı |
+| | Ekleme, silme | yok | yok | yok |
+| `requests` | Okuma | kendi talepleri | hepsi | hepsi |
+| | Ekleme | kendi adına | yok | yok |
+| | Güncelleme | yok | `status`, `priority`, `assigned_to` | `status`, `priority`, `assigned_to` |
+| | Silme | yok | yok | yok |
+| `request_comments` | Okuma | kendi taleplerindekiler | hepsi | hepsi |
+| | Ekleme | kendi talebine, kendi adıyla | her talebe, kendi adıyla | her talebe, kendi adıyla |
+| | Güncelleme, silme | yok | yok | yok |
+| `audit_log` | Okuma | yok | yok | hepsi |
+| | Ekleme, güncelleme, silme | yok | yok | yok |
+
+- **Satır:** Hangi satıra erişileceğine RLS politikası karar verir. Rol, token'dan değil `profiles` tablosundan okunur (`private.current_user_role()`).
+- **Alan:** Hangi alanın yazılacağına kolon yetkisi karar verir. `created_by` ve `author_id` istekte gönderilirse istek reddedilir; değerleri oturumdan yazılır.
+- **Atama:** Talep yalnızca `staff` veya `admin` rolündeki kişiye atanabilir.
+- **Sunucu anahtarı (`service_role`):** RLS'yi atlar. Yine de `profiles` tablosuna yazamaz, `audit_log` kayıtlarını değiştiremez ve silemez.
+- Yetki veya politika eklenince `tests/db/security.test.ts` içindeki liste de değiştirilir.
+
+## Denetim kaydı
+
+Kayıtları trigger yazar. `details`, eski ve yeni değeri `from` ve `to` olarak taşır.
+
+| `action` | `record_id` |
+|---|---|
+| `request.status_changed`, `request.priority_changed`, `request.assignee_changed` | Talep |
+| `profile.role_changed` | Rolü değişen kişi |
+
+## Rol değiştirme
+
+Uygulamada tek yol `public.change_user_role()` fonksiyonudur ve onu yalnızca sunucu çağırabilir. İşlemi yapanın admin olduğunu veritabanı da denetler; admin kendi rolünü değiştiremez.
+
+İlk admini proje sahibi Supabase panelindeki SQL Editor'den bir kez atar. Bu değişiklik de denetim kaydına düşer, kişi alanı boş kalır:
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'ADMİN_E_POSTASI');
+```
 
 ## İndeksler
 
