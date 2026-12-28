@@ -219,3 +219,14 @@ Tarih: 28 Aralık 2026
 | `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti, 78 test |
 
 Faz 3 henüz `main`'e birleştirilmedi. Faz 4 kullanıcı onayını bekliyor.
+
+## Alt faz 4.1: Veritabanı test altyapısı
+
+Tarih: 28 Aralık 2026
+
+- `phase/04-supabase-sema` branch'i `main`'den açıldı; çalışma alanı temizdi ve `main` GitHub ile aynıydı.
+- `@electric-sql/pglite` 0.3.16 geliştirme bağımlılığı olarak kuruldu (gerekçe `CALISMA_PLANI.md` içinde). Daha yeni sürümler PostgreSQL 19 içeriyor; Supabase'e yakın olması için PostgreSQL 17.5 içeren son sürüm seçildi.
+- `tests/db/test-db.ts`: boş veritabanı açar, Supabase'in hazır rollerini ve geniş varsayılan yetkilerini taklit eder, `supabase/migrations` altındaki dosyaları sırayla uygular.
+- Sınır: Bu bir taklit. Auth, Data API ve Storage davranışı burada denenmez; gerçek proje 4.7'de denetlenecek.
+
+Komut sonuçları 4.2 ile birlikte alındı.

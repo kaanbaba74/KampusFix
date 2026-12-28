@@ -25,7 +25,7 @@ Branch: `phase/03-env-guvenlik`. Yeni paket gerekmiyor.
 
 ## Faz 4: Supabase projesi ve veritabanı şeması
 Branch: `phase/04-supabase-sema`. 4.1-4.6 Supabase hesabı gerektirmez.
-- [ ] 4.1 Test altyapısı: migration'ları boş PostgreSQL'e uygulayan Vitest yardımcısı
+- [x] 4.1 Test altyapısı: migration'ları boş PostgreSQL'e uygulayan Vitest yardımcısı (28.12.2026)
 - [ ] 4.2 Enum'lar (rol, kategori, öncelik, durum), TypeScript karşılıkları, `profiles`, `updated_at` trigger'ı
 - [ ] 4.3 `requests` tablosu: kısıtlar, silme davranışı, indeksler
 - [ ] 4.4 `request_comments` ve `audit_log` tabloları
