@@ -322,4 +322,6 @@ Tarih: 28 Aralık 2026
 
 Bilgi notları: 4 tabloda politika yok (bilerek, Faz 6'ya kadar), 6 indeks henüz kullanılmadı (tablolar boş), `request_comments.author_id` ve `audit_log.actor_id` indekssiz. Son ikisi yalnızca hesap silinirken aranıyor; gerekirse Faz 14'te ölçülüp eklenir.
 
-Açık: `npm audit` kullanıcı onayı bekliyor. Branch GitHub'a gönderilmedi ve `main`'e birleştirilmedi. Faz 5 kullanıcı onayını bekliyor.
+Faz 4 `main`'e birleştirildi ve GitHub'a gönderildi (`main` ile `origin/main` aynı commit: `8996538`). Proje kalıcı klasöre taşındı: `C:\Users\kaan6\Projeler\KampusFix`. Scratch klasöründeki eski kopya artık kullanılmıyor.
+
+Açık: `npm audit` kullanıcı onayı bekliyor.
