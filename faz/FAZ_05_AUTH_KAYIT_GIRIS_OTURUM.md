@@ -4,21 +4,21 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Supabase SSR kurulumuna uygun server/client istemcilerini ayrı oluştur.
-- [ ] Kayıt, giriş, çıkış ve parola sıfırlama akışlarını Server Actions/Route Handler üzerinden kur.
-- [ ] Oturum yenileme ve cookie ayarlarını resmi Supabase SSR yaklaşımıyla uygula.
-- [ ] Kullanıcı profilini auth kullanıcısına foreign key ile bağla.
-- [ ] Yeni kullanıcı profili trigger'ında rolü daima `student` ata; istemciden rol kabul etme.
-- [ ] `requireUser()` yardımcı fonksiyonunu oluştur.
-- [ ] Hata mesajlarıyla hesabın sistemde bulunup bulunmadığını ifşa etme.
+- [x] Supabase SSR kurulumuna uygun server/client istemcilerini ayrı oluştur. (Tarayıcı istemcisi bilerek yok: oturum çerezi `httpOnly`, bütün auth işlemleri sunucuda.)
+- [x] Kayıt, giriş, çıkış ve parola sıfırlama akışlarını Server Actions/Route Handler üzerinden kur.
+- [x] Oturum yenileme ve cookie ayarlarını resmi Supabase SSR yaklaşımıyla uygula.
+- [x] Kullanıcı profilini auth kullanıcısına foreign key ile bağla.
+- [x] Yeni kullanıcı profili trigger'ında rolü daima `student` ata; istemciden rol kabul etme.
+- [x] `requireUser()` yardımcı fonksiyonunu oluştur.
+- [x] Hata mesajlarıyla hesabın sistemde bulunup bulunmadığını ifşa etme.
 
 ## Güvenlik kapısı
-- [ ] Oturumsuz kullanıcı korumalı sayfaya erişemiyor.
-- [ ] Kullanıcı kendi rolünü kayıt isteğiyle değiştiremiyor.
-- [ ] Service-role anahtarı hiçbir istemci koduna girmiyor.
+- [x] Oturumsuz kullanıcı korumalı sayfaya erişemiyor.
+- [x] Kullanıcı kendi rolünü kayıt isteğiyle değiştiremiyor.
+- [x] Service-role anahtarı hiçbir istemci koduna girmiyor.
 
 ## Kabul kriterleri
-- [ ] Kayıt/giriş/çıkış ve oturum süresi senaryoları test edilmiş.
+- [x] Kayıt/giriş/çıkış ve oturum süresi senaryoları test edilmiş.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

@@ -6,7 +6,7 @@
 - [x] [FAZ 02 — Mimari, Klasörler ve Tasarım Temeli](faz/FAZ_02_MIMARI_KLASORLER_VE_TASARIM_TEMELI.md)
 - [x] [FAZ 03 — Ortam Değişkenleri ve Güvenlik Başlıkları](faz/FAZ_03_ENV_CONFIG_VE_GUVENLIK_BASLIKLARI.md)
 - [x] [FAZ 04 — Supabase Projesi ve Veritabanı Şeması](faz/FAZ_04_SUPABASE_PROJE_VE_VERITABANI_SEMASI.md)
-- [ ] [FAZ 05 — Kimlik Doğrulama, Kayıt, Giriş ve Oturum](faz/FAZ_05_AUTH_KAYIT_GIRIS_OTURUM.md)
+- [x] [FAZ 05 — Kimlik Doğrulama, Kayıt, Giriş ve Oturum](faz/FAZ_05_AUTH_KAYIT_GIRIS_OTURUM.md)
 - [ ] [FAZ 06 — Rol Yetkilendirme ve Row Level Security](faz/FAZ_06_ROL_YETKILENDIRME_RLS.md)
 - [ ] [FAZ 07 — Öğrenci Paneli ve Profil](faz/FAZ_07_OGRENCI_PANELI_VE_PROFIL.md)
 - [ ] [FAZ 08 — Talep Oluşturma ve Girdi Doğrulama](faz/FAZ_08_TALEP_OLUSTURMA_VE_GIRDI_DOGRULAMA.md)

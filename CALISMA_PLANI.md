@@ -39,7 +39,26 @@ Araç gerekçeleri:
 - `@electric-sql/pglite` (yalnızca geliştirme): Bu bilgisayarda Docker ve PostgreSQL yok. PGlite, PostgreSQL'i Node içinde çalıştırır; kısıtlar ve RLS hesap olmadan gerçekten denenir. Apache-2.0, bağımlılığı yok, uygulama paketine girmez.
 - Supabase CLI (4.7, `npx` ile sabit sürüm, `package.json`'a eklenmez): Migration'ları geçmiş kaydıyla uygular. SQL Editor'e yapıştırmak bu kaydı tutmaz.
 
-## Faz 5-16
+## Faz 5: Kayıt, giriş ve oturum
+Branch: `phase/05-auth`. 5.1-5.6 Supabase panelinde işlem gerektirmez.
+- [x] 5.1 `@supabase/ssr` ile sunucu istemcisi, çerez ayarları, `proxy.ts` içinde oturum yenileme (28.12.2026)
+- [x] 5.2 Migration: yeni auth kullanıcısına daima `student` rolüyle profil açan trigger (28.12.2026)
+- [x] 5.3 Kayıt ve e-posta onay sayfaları, form doğrulama, hesap varlığını belli etmeyen mesajlar (28.12.2026)
+- [x] 5.4 Giriş, çıkış, `requireUser()`, korumalı `/panel` sayfası, menü (28.12.2026)
+- [x] 5.5 Parola sıfırlama (29.12.2026)
+- [x] 5.6 Uzak kontrol komutunun genişletilmesi ve yerel kabul testi (29.12.2026)
+- [x] 5.7 **Kullanıcı:** Supabase panel ayarları, `.env.local` içine `SITE_URL`, migration onayı; ardından gerçek projede deneme (29.12.2026)
+
+Kararlar:
+- Bütün auth işlemleri sunucuda yapılır ve oturum çerezi `httpOnly` olur. Tarayıcı Supabase'e bağlanmadığı için ayrı bir tarayıcı istemcisi yazılmaz ve CSP değişmez.
+- Ücretsiz planda 3 Haziran 2026'dan sonra açılan projeler, kendi SMTP'si olmadan e-posta şablonunu değiştiremiyor ([duyuru](https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier)). Bu yüzden hazır şablonla çalışan PKCE akışı kullanılır. Sonucu: parola sıfırlama bağlantısı, istendiği tarayıcıda açılmalıdır.
+- E-postadaki dönüş adresi istek başlığından değil, yeni `SITE_URL` değişkeninden üretilir.
+- Kayıtta yalnızca e-posta ve parola istenir. Ad, Faz 7'deki profil sayfasında girilir.
+- Upstash ile rate limit planlandığı gibi Faz 8'dedir; o zamana kadar yalnızca Supabase'in kendi sınırları vardır.
+
+Paket gerekçesi, `@supabase/ssr` 0.12.7: Supabase'in çerez tabanlı oturum için resmi paketi. Parçalı çerez, PKCE ve oturum yenilemeyi elle yazmak hataya açık olur. MIT, kurulu `supabase-js` 2.120.0 ile uyumlu (`^2.114.0` ister), tek bağımlılığı `cookie`.
+
+## Faz 6-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |
@@ -47,7 +66,7 @@ Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkar�
 | 3 | Secret taramasının CI'da çalışması için private GitHub deposu |
 | 4-6 | Supabase hesabı ve projesi; anahtarları kullanıcı `.env.local` dosyasına kendisi yazar |
 | 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor) |
-| 16 | Vercel hesabı, gerekirse alan adı, danışman onayı |
+| 16 | E-posta göndermek için SMTP hesabı, Vercel hesabı, gerekirse alan adı, danışman onayı |
 
 ## İncelemede bulunan tutarsızlıklar (henüz düzeltilmedi)
 - `YAPILANLAR.md` Node 24.22.3 kuruldu diyor; 28.12.2026'da bu bilgisayarda Node bulunamadı. Aynı gün kuruldu ve Faz 1 yeniden doğrulandı (çözüldü).

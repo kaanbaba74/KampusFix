@@ -57,8 +57,9 @@ describe("tüm tablolar", () => {
   it.each(["anon", "authenticated"])("yetki verilse bile %s satır göremez ve ekleyemez", async (role) => {
     await inRollback(db, async (tx) => {
       await tx.query("insert into auth.users (id) values ('00000000-0000-4000-8000-000000000001')");
-      await tx.query("insert into public.profiles (id) values ('00000000-0000-4000-8000-000000000001')");
       await tx.query("insert into auth.users (id) values ('00000000-0000-4000-8000-000000000002')");
+      // Birinci kullanıcının profili kalır, ikincisi aşağıda eklenmek istenir.
+      await tx.query("delete from public.profiles where id = '00000000-0000-4000-8000-000000000002'");
       await tx.exec(`grant all on public.profiles to ${role}; set local role ${role};`);
       expect((await tx.query("select id from public.profiles")).rows).toEqual([]);
       await expect(

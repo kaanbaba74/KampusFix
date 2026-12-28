@@ -22,7 +22,7 @@ export default function HomePage() {
         <p className="text-muted-foreground">
           Bozuk lamba, su sızıntısı, kırık sıra ya da internet kesintisi: talepler tek yerde toplanır, kaybolmaz.
         </p>
-        <p>Giriş ve talep oluşturma yakında açılacak.</p>
+        <p>Şimdiden hesap açabilirsin; talep oluşturma yakında açılacak.</p>
       </section>
 
       <section id="nasil-calisir" aria-labelledby="nasil-calisir-baslik" className="flex flex-col gap-3">

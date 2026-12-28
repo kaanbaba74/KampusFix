@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { signUp } from "@/features/auth/actions";
+import { AuthForm } from "@/features/auth/auth-form";
+import { AuthPage, textLinkClass } from "@/features/auth/auth-page";
+import { minPasswordLength } from "@/features/auth/schemas";
+
+export const metadata: Metadata = { title: "Kayıt ol" };
+
+export default function SignUpPage() {
+  return (
+    <AuthPage title="Kayıt ol">
+      <AuthForm
+        action={signUp}
+        submitLabel="Kayıt ol"
+        fields={[
+          { name: "email", label: "E-posta", autoComplete: "email" },
+          {
+            name: "password",
+            label: "Parola",
+            autoComplete: "new-password",
+            hint: `En az ${minPasswordLength} karakter. Başka yerde kullanmadığın bir parola seç.`,
+          },
+        ]}
+      />
+      <p>
+        Hesabın var mı?{" "}
+        <Link href="/giris" className={textLinkClass}>
+          Giriş yap
+        </Link>
+      </p>
+    </AuthPage>
+  );
+}

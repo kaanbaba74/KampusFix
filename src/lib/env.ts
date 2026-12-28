@@ -10,6 +10,11 @@ export function getSupabaseAdminEnv() {
   );
 }
 
+// E-postadaki bağlantıların dönüş adresi. Host başlığı istemciden geldiği için kullanılmaz.
+export function getSiteUrl() {
+  return new URL(parseEnv({ SITE_URL: httpsUrl }, { SITE_URL: process.env.SITE_URL }).SITE_URL).origin;
+}
+
 export function getRateLimitEnv() {
   return parseEnv(
     { UPSTASH_REDIS_REST_URL: httpsUrl, UPSTASH_REDIS_REST_TOKEN: z.string() },

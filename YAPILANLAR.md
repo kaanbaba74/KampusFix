@@ -322,4 +322,127 @@ Tarih: 28 Aralık 2026
 
 Bilgi notları: 4 tabloda politika yok (bilerek, Faz 6'ya kadar), 6 indeks henüz kullanılmadı (tablolar boş), `request_comments.author_id` ve `audit_log.actor_id` indekssiz. Son ikisi yalnızca hesap silinirken aranıyor; gerekirse Faz 14'te ölçülüp eklenir.
 
-Açık: `npm audit` kullanıcı onayı bekliyor. Branch GitHub'a gönderilmedi ve `main`'e birleştirilmedi. Faz 5 kullanıcı onayını bekliyor.
+Faz 4 `main`'e birleştirildi ve GitHub'a gönderildi (`main` ile `origin/main` aynı commit: `8996538`). Proje kalıcı klasöre taşındı: `C:\Users\kaan6\Projeler\KampusFix`. Scratch klasöründeki eski kopya artık kullanılmıyor.
+
+Açık: `npm audit` kullanıcı onayı bekliyor.
+
+## Alt faz 5.1: Supabase istemcisi ve oturum yenileme
+
+Tarih: 28 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/05-auth` açıldı. `@supabase/ssr` 0.12.7 kuruldu (gerekçe `CALISMA_PLANI.md` içinde).
+- `src/lib/supabase/server.ts`: Server Component ve Server Action için istemci. `refresh-session.ts`: `proxy.ts` içinde süresi dolan oturumu yeniler, yeni çerezi hem sayfaya hem tarayıcıya iletir.
+- Oturum çerezi `httpOnly`, `SameSite=Lax`, üretimde `Secure`. Süresi 7 gün; her yenilemede uzar, yani 7 gün girilmezse oturum düşer.
+- Tarayıcı Supabase'e bağlanmadığı için ayrı tarayıcı istemcisi yazılmadı, CSP değişmedi.
+- Oturum çerezi olmayan ziyarette Supabase'e gidilmez; env değerleri boşken ana sayfa çalışır.
+- `SITE_URL` değişkeni eklendi (`src/lib/env.ts`, `.env.example`). Yalnızca e-posta gönderen işlemlerde gerekir.
+- `tests/auth/fake-supabase.ts`: Supabase Auth uçlarının yerel taklidi. Uygulama kodunu sınar, gerçek servisin davranışını kanıtlamaz.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 135 test geçti |
+
+## Alt faz 5.2: Kayıt olunca profil açılması
+
+Tarih: 28 Aralık 2026
+
+- Yeni migration `20261228130000_create_profile_on_signup.sql`: `auth.users`'a satır eklenince `student` rolüyle profil açılır. İstekteki `role` ve ad okunmaz. Eski migration'lar değişmedi, RLS politikası eklenmedi.
+- Fonksiyon `security definer`, `search_path` boş, çalıştırma yetkisi hiçbir role verilmedi.
+- Migration'dan önce açılmış hesaplara da `student` profili eklenir; var olan profile dokunulmaz.
+- Test yardımcısı artık profili elle açmıyor, trigger'ın açtığını güncelliyor.
+- **Uzak projeye uygulanmadı**; 5.7'de kullanıcı onayıyla uygulanacak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 139 test geçti |
+
+## Alt faz 5.3: Kayıt
+
+Tarih: 28 Aralık 2026
+
+- `/kayit` ve `/kayit/onay`. Yalnızca e-posta ve parola istenir; istekteki başka alanlar (rol dahil) Supabase'e iletilmez.
+- Parola 10 karakter ile 72 bayt arasında (üst sınır bcrypt'ten gelir). Doğrulama Zod ile sunucuda yapılır.
+- Kayıtlı ve kayıtsız e-posta aynı yanıtı alır. "Hesap var", "e-posta gönderilemedi" ve "e-posta sınırı doldu" hataları da aynı yanıtı verir, çünkü bunlar hesabın varlığını belli edebilir. Loga yalnızca hata kodu yazılır.
+- Onay bağlantısı oturum açmaz, giriş yapmaya yönlendirir. Böylece başkasının e-postasıyla açılan hesaba, e-posta sahibi farkında olmadan girmez.
+- Sınır: Yanıt metni aynıdır, yanıt süresi eşitlenmedi. Süre farkından tahmin etmeyi rate limit (Faz 8) zorlaştıracak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 155 test geçti |
+
+## Alt faz 5.4: Giriş, çıkış ve korumalı sayfa
+
+Tarih: 28 Aralık 2026
+
+- `/giris`, menüde "Çıkış yap" ve korumalı `/panel`. Panel yalnızca hesabı gösterir, içeriği Faz 7'de.
+- `src/lib/auth.ts`: `requireUser()` kimliği her istekte `supabase.auth.getUser()` ile doğrular. `proxy.ts` yalnızca ilk filtredir.
+- Hesap yok, parola yanlış ve e-posta onaysız durumları aynı mesajı verir.
+- Çıkış yalnızca o cihazdaki oturumu kapatır. Supabase'e ulaşılamasa da tarayıcıdaki çerez silinir.
+- Supabase'e ulaşılamazsa kullanıcı çıkış yapmış sayılmaz; hata sayfası açılır.
+- Uzaktan iptal edilen oturumda korumalı sayfa hemen kapanır, ama menüde "Panel" bağlantısı token'ın süresi dolana kadar kalabilir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 168 test geçti: süresi dolan, iptal edilen ve içeriği değiştirilen oturum dahil |
+
+## Alt faz 5.5: Parola sıfırlama
+
+Tarih: 29 Aralık 2026
+
+- `/parolami-unuttum` ve `/parola-yenile`. Kayıtlı ve kayıtsız e-posta aynı metni ve aynı çerezi alır.
+- PKCE doğrulayıcısı kütüphanenin değil, uygulamanın `httpOnly` çerezinde (2 saat) durur. Kütüphane, e-posta sınırına takılan istekte çerezini siliyordu; bu yalnızca kayıtlı hesapta olduğu için hesabın varlığını belli ederdi.
+- Sıfırlama oturumu yalnızca sunucuda, tek istek boyunca yaşar. Parola değişince bütün cihazlardaki oturumlar kapanır ve kullanıcı yeni parolayla giriş yapar.
+- Kısıtlar: Bağlantı, istendiği tarayıcıda açılmalıdır. Açıldıktan sonra parolayı kaydetmek için yaklaşık 5 dakika vardır (Supabase kod süresi; gerçek projede denenmedi). Yanıt süresi 5.3'teki gibi eşitlenmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 179 test geçti |
+
+## Alt faz 5.6: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+- `npm run db:check` artık Auth ayarlarını (e-postayla kayıt açık, onay zorunlu, anonim giriş kapalı) ve her kullanıcının profili olduğunu da denetler. Veri değiştirmez, kullanıcı bilgisi yazdırmaz.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 179 test geçti |
+| `npm run db:check`, gerçek proje (salt okunur) | 11 test geçti. Projede henüz kullanıcı yoksa profil denetimi bir şey kanıtlamaz |
+| Tarayıcı, üretim derlemesi, sahte Auth sunucusu: kayıt, onay, giriş, çıkış, parola sıfırlama | geçti, CSP ihlali ve konsol hatası yok |
+| Tarayıcı: oturumsuz `/panel` | girişe yönlendi; `curl` ile HTTP 307 |
+| 360 px: giriş, kayıt ve panelde yatay taşma | yok |
+| Oturum çerezi `document.cookie` içinde | görünmüyor |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` / Supabase adresi | yok |
+| Branch değişikliklerinde anahtar kalıbı araması | gerçek anahtar yok |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor. Bu fazda `@supabase/ssr` ve bağımlılığı `cookie` eklendi |
+
+Kalan: 5.7. Gerçek Supabase'de kayıt, e-posta ve trigger henüz denenmedi; migration uygulanmadı.
+
+## Alt faz 5.7: Gerçek Supabase projesi, Faz 5 tamam
+
+Tarih: 29 Aralık 2026
+
+- `20261228130000_create_profile_on_signup.sql`, kullanıcı onayıyla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama öncesi | yalnızca bu migration bekliyordu |
+| `migration list --remote` | dört migration yerelde ve uzakta aynı |
+| Uzak trigger sorgusu (salt okunur) | trigger etkin, `search_path` boş, `anon` ve `authenticated` fonksiyonu çalıştıramıyor |
+| `db advisors --remote` | sorun yok |
+| `npm run db:check` | 11 test geçti (bir gerçek hesapla da) |
+| Kullanıcı denemesi, üretim derlemesi, gerçek e-posta: kayıt, onay, giriş | geçti; hesap `student` rolüyle açıldı |
+| Kullanıcı denemesi: parola sıfırlama ve yeni parolayla giriş | geçti; sonrasında tek açık oturum var, eskileri kapandı |
+
+- Panelde Site URL ve Redirect URLs, `.env.local` içinde `SITE_URL` ayarlandı. En kısa parola (10) panelde kullanıcı tarafından ayarlandı, uzaktan denetlenmedi; uygulama bu kuralı kendisi de uygular.
+- Oturum süresinin dolması gerçek projede beklenmedi; sahte sunucuyla otomatik test edildi.
+- Hazır e-posta servisi yalnızca proje ekibine gönderir. Gerçek öğrenciler için Faz 16'dan önce kendi SMTP'miz gerekir.
+
+Açık: `npm audit` kullanıcı onayı bekliyor. Faz 5, kullanıcı onayıyla `main`'e birleştirildi ve private GitHub deposuna gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Faz 6 kullanıcı onayını bekliyor.

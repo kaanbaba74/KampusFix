@@ -27,6 +27,7 @@ describe("enum'lar ve profiles", () => {
   it("yeni profil student rolüyle başlar, geçersiz rolü reddeder", async () => {
     await inRollback(db, async (tx) => {
       await tx.query("insert into auth.users (id) values (gen_random_uuid())");
+      await tx.query("delete from public.profiles");
       const { rows } = await tx.query("insert into public.profiles (id) select id from auth.users returning role");
       expect(rows).toEqual([{ role: "student" }]);
       await expect(tx.query("update public.profiles set role = 'owner'")).rejects.toThrow(/user_role/);

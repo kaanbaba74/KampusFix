@@ -20,8 +20,11 @@ const supabaseBase = `
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+  create role supabase_auth_admin nologin noinherit;
   create schema auth;
-  create table auth.users (id uuid primary key, email text);
+  create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb, raw_app_meta_data jsonb);
+  grant usage on schema auth to supabase_auth_admin;
+  grant all on auth.users to supabase_auth_admin;
 `;
 
 export async function createTestDb() {
@@ -45,11 +48,8 @@ export const userId = (n: number) => `00000000-0000-4000-8000-${String(n).padSta
 
 export async function addUser(tx: Transaction, n: number, role = "student") {
   await tx.query("insert into auth.users (id, email) values ($1, $2)", [userId(n), `kisi${n}@example.test`]);
-  await tx.query("insert into public.profiles (id, full_name, role) values ($1, $2, $3)", [
-    userId(n),
-    `Kişi ${n}`,
-    role,
-  ]);
+  // Profili kayıt trigger'ı açar.
+  await tx.query("update public.profiles set full_name = $2, role = $3 where id = $1", [userId(n), `Kişi ${n}`, role]);
   return userId(n);
 }
 
