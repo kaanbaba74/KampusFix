@@ -20,7 +20,7 @@ Branch: `phase/03-env-guvenlik`. Yeni paket gerekmiyor.
 - [x] 3.2 Sabit güvenlik başlıkları, HSTS ve HTTPS yönlendirmesi, `poweredByHeader` kapalı (28.12.2026)
 - [x] 3.3 Nonce tabanlı CSP; üretim derlemesinde tarayıcı denemesi (28.12.2026)
 - [x] 3.4 Sunucu loglarında gizli değer ve kişisel veri maskeleme (28.12.2026)
-- [ ] 3.5 Kabul testi: tüm komutlar, başlıklar, tema ve hata sayfaları, yerel secret kontrolü
+- [x] 3.5 Kabul testi: tüm komutlar, başlıklar, tema ve hata sayfaları, yerel secret kontrolü (28.12.2026)
 - [ ] 3.6 Gitleaks'i CI'a ekleme (private GitHub deposu ve gönderim için kullanıcı onayı gerekir)
 
 ## Faz 4-16

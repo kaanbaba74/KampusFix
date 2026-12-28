@@ -185,3 +185,22 @@ Tarih: 28 Aralık 2026
 | `npm test` | 78 test geçti |
 | Geçici deneme, üretim sunucusu: hata metninde uydurma parola, e-posta ve env değeri | logda ve sayfada görünmedi |
 | Geçici deneme, üretim sunucusu: eksik Upstash değerleri | logda değişken adlarıyla anlaşılır hata, sayfada genel mesaj |
+
+## Alt faz 3.5: Kabul testi
+
+Tarih: 28 Aralık 2026
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci --no-audit --prefer-offline` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 78 test geçti |
+| Tarayıcı, üretim derlemesi, 360 px: başlıklar, Açık/Sistem/Koyu tema, 404, taşma | geçti, CSP ihlali yok |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` adı | yok |
+| Tüm Git geçmişinde anahtar kalıbı araması (`git log -p` + `grep`) | eşleşme yok; geçmişteki tek env dosyası `.env.example` |
+| `npm audit` | çalıştırılmadı: paket listesini npm sunucusuna gönderir, kullanıcı onayı bekliyor. Bağımlılıklar Faz 2'den beri değişmedi |
+
+- Geçmiş araması Gitleaks'in yerini tutmaz; "Secret taraması temiz" kriteri 3.6'ya kadar açık.
+- 404 sayfasındaki "Ana sayfaya dön" tam sayfa yenileyerek açılıyor. Faz 3 öncesi sürümde de aynı; CSP ile ilgisi yok.
+
+Kalan: 3.6, private GitHub deposu ve gönderim onayı bekliyor.
