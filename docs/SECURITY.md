@@ -38,8 +38,17 @@ Kullanıcı hesapları · talep içerikleri (konum, açıklama) · yüklenen fot
 | Parola sıfırlama isteği | 60 | 5 | yok |
 | Yeni parola kaydı | 60 | yok | yok |
 | Talep açma | yok | 5 (ayrıca veritabanında günde 20) | yok |
+| Fotoğraf yükleme | yok | 10 | yok |
 
 Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; her sunucu kopyası ayrı sayar, bu yüzden toplam sınır gevşer. IP, `x-forwarded-for` başlığının son değeridir. Vercel bu başlığı kendisi yazar; başka bir barındırmada başlığı yazan güvenilir bir ara sunucu gerekir. Sınıra takılan form HTTP 429 değil, formdaki hata mesajıyla yanıt alır.
+
+**Fotoğraflar:** Kurallar `src/features/requests/` içindeki `photo-rules.ts`, `process-photo.ts` ve `photo-storage.ts` dosyalarında, depo ve RLS `docs/DATABASE.md` içindedir.
+- Yalnızca JPEG, PNG ve WebP, en çok 3 MB. Bildirilen tür ile dosyanın ilk baytları aynı olmalı; SVG ve çalıştırılabilir dosya bu yüzden geçemez.
+- Görüntü açılıp WebP olarak yeniden yazılır. EXIF (konum, cihaz, tarih) ve dosyaya gizlenmiş içerik silinir, gönderilen dosyanın kendisi saklanmaz.
+- Dosya adını veritabanı rastgele üretir; kullanıcının dosya adı hiçbir yere yazılmaz.
+- Yüklemeyi sunucu anahtarı yapar, çünkü kullanıcının oturumuna yazma izni vermek denetimi atlatırdı. Anahtar yalnızca `requireRole("student")` ve dosya denetiminden sonra kullanılır.
+- Fotoğraf `/panel/talepler/<id>/foto` adresinden açılır: rol ve sahiplik denetlenir, 60 saniyelik imzalı adrese yönlendirilir. Bu süre içinde imzalı adresi ele geçiren de fotoğrafı açabilir.
+- Talebe bağlanamayan fotoğraf hemen, kesilen işlemden kalan dosya bir saat sonraki ilk yüklemede silinir. Talep kapanınca fotoğraf kalır; saklama süresi yayından önce belirlenmeli.
 
 **HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
 

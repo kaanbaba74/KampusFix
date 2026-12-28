@@ -9,6 +9,7 @@ import { form, jar, NotFoundError } from "./next-mocks";
 vi.mock("next/headers", async () => (await import("./next-mocks")).headersMock());
 vi.mock("next/navigation", async () => (await import("./next-mocks")).navigationMock());
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("next/server", () => ({ after: vi.fn() }));
 
 const email = "ogrenci@example.test";
 const password = "uzun-bir-parola";
@@ -62,7 +63,7 @@ describe("talep açma", () => {
     await login();
     await expect(send()).rejects.toMatchObject(created);
     expect(fake.requests).toMatchObject([{ ...valid, created_by: me, status: "new", submission_id: submissionId }]);
-    expect(Object.keys(databaseCalls()[0].body).sort()).toEqual([...Object.keys(valid), "submission_id"].sort());
+    expect(Object.keys(databaseCalls()[0].body).sort()).toEqual([...Object.keys(valid), "photo_id", "submission_id"].sort());
   });
 
   it("oturumsuz gönderim girişe yönlenir, hiçbir şey yazmaz", async () => {

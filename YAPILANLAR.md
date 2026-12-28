@@ -793,3 +793,18 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 457 test geçti |
+
+## Alt faz 9.3: Yükleme akışı ve imzalı adres
+
+Tarih: 29 Aralık 2026
+
+- `createRequest` isteğe bağlı fotoğraf alır: önce öğrenci rolü, sonra form ve dosya denetimi, sonra sayaç, sonra depo ve talep kaydı. 15 dakikada en çok 10 fotoğraf.
+- `src/features/requests/photo-storage.ts`: kayıt dosyadan önce açılır. Talep kaydedilemezse fotoğraf hemen silinir; işlem yarıda kesilirse dosya bir saat sonraki ilk yüklemede silinir.
+- Talebin yanıtı kaybolursa fotoğrafa dokunulmaz, çünkü talep açılmış olabilir. Tekrar gönderim ikinci talep veya dosya bırakmaz.
+- `/panel/talepler/<id>/foto`: sahibi, personel ve yönetici 60 saniyelik imzalı adrese yönlenir. Başkası "bulunamadı" görür.
+- Testler sahte Supabase ile yapıldı: başkasının fotoğrafı, personel ve oturumsuz yükleme, büyük, yanlış, bozuk ve uzantısı değişmiş dosya, sınır, çift gönderim, depo ve veritabanı hatası.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 489 test geçti |
