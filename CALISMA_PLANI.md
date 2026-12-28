@@ -95,7 +95,7 @@ Kararlar:
 Branch: `phase/08-talep-olusturma`. Yeni paket gerekmiyor: sayaç servisine `fetch` ile bağlanılır.
 - [x] 8.1 Doğrulama kuralları: form alanlarının tek Zod şeması ve testleri (29.12.2026)
 - [x] 8.2 Veritabanı: çift gönderimi engelleyen gönderim numarası ve günlük talep sınırı (yeni migration) (29.12.2026)
-- [ ] 8.3 İstek sınırlama: ortak sayaç, servis yoksa yedek davranış; giriş, kayıt ve parola sıfırlamaya uygulama
+- [x] 8.3 İstek sınırlama: ortak sayaç, servis yoksa yedek davranış; giriş, kayıt ve parola sıfırlamaya uygulama (29.12.2026)
 - [ ] 8.4 Talep kaydı: sunucuda rol, alan ve sınır denetimi; çift gönderimde tek talep
 - [ ] 8.5 Talep formu: istemci doğrulaması, erişilebilir hata ve başarı bildirimi
 - [ ] 8.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler

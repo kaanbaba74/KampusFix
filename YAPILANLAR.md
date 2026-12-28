@@ -675,4 +675,19 @@ Tarih: 29 Aralık 2026
 | Kontrol | Sonuç |
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
-| `npm test` | 384 test geçti |
+| `npm test` | 381 test geçti |
+
+## Alt faz 8.3: İstek sınırlama
+
+Tarih: 29 Aralık 2026
+
+- `src/lib/rate-limit.ts`: 15 dakikalık ortak sayaç. Giriş, kayıt, parola sıfırlama isteği ve yeni parola kaydı sınırlı; talep sınırı 8.4'te bağlanacak. Sınırların tablosu `docs/SECURITY.md` içinde.
+- Yeni paket yok: Upstash'in HTTP arayüzüne `fetch` ile bağlanılır, en çok 1 saniye beklenir.
+- Servis yoksa, yanlış yanıt verirse veya geç kalırsa aynı sınırlar sunucu belleğinde sayılır ve loga 15 dakikada bir uyarı düşer. Gerekçesi `CALISMA_PLANI.md` Faz 8 kararlarında.
+- Sınıra takılan istek Supabase'e gitmez. Yanıt, hesap olsa da olmasa da aynıdır. Servise IP ve e-posta açık yazılmaz.
+- Testler sahte sayaç servisiyle yapıldı; gerçek Upstash hesabı henüz yok.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 399 test geçti |

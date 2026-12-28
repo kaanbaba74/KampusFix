@@ -13,6 +13,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    setupFiles: ["tests/setup.ts"],
     include: ["src/**/*.test.ts", "tests/db/**/*.test.ts", "tests/auth/**/*.test.ts"],
   },
 });
