@@ -549,4 +549,6 @@ Tarih: 29 Aralık 2026
 
 - Aynı anda çalışan iki CLI komutu birbirinin geçici giriş parolasını geçersiz kılabiliyor; `db push` tek başına çalıştırılmalı.
 
-Açık: ilk admin henüz atanmadı (adımı `docs/DATABASE.md` içinde), `npm audit` kullanıcı onayı bekliyor, branch GitHub'a gönderilmedi.
+Açık: ilk admin henüz atanmadı (adımı `docs/DATABASE.md` içinde), `npm audit` kullanıcı onayı bekliyor.
+
+Faz 6, kullanıcı onayıyla `main`'e birleştirildi ve GitHub'a gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Kullanıcı kararı (29.12.2026): sonraki fazlarda `kampusfix-dev` projesine migration uygulamak ve `main`'e birleştirip göndermek için ayrıca onay sorulmaz; testler ve private kontrolü önce geçmelidir.
