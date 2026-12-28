@@ -83,6 +83,10 @@ Bu alanlar boşlukla başlayamaz ve bitemez; uygulama kaydetmeden önce kırpmal
 
 Hesap silmek serbest metindeki kişisel veriyi temizlemez. Açıklama veya yorumda ad ya da telefon yazılmışsa ayrıca silinmesi gerekir.
 
+## Kayıt
+
+`auth.users` tablosuna satır eklenince `create_profile_after_signup` trigger'ı aynı işlemde profil açar. Rol her zaman `student` olur ve kayıt isteğindeki ek veriler okunmaz. Trigger hata verirse kayıt da geri alınır.
+
 ## Erişim
 
 - Dört tabloda da RLS açık ve politika yok: `anon` ve `authenticated` hiçbir satıra erişemez. İzin veren politikalar ve gereken tablo yetkileri Faz 6'da eklenir.

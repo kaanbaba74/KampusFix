@@ -342,3 +342,18 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 135 test geçti |
+
+## Alt faz 5.2: Kayıt olunca profil açılması
+
+Tarih: 28 Aralık 2026
+
+- Yeni migration `20261228130000_create_profile_on_signup.sql`: `auth.users`'a satır eklenince `student` rolüyle profil açılır. İstekteki `role` ve ad okunmaz. Eski migration'lar değişmedi, RLS politikası eklenmedi.
+- Fonksiyon `security definer`, `search_path` boş, çalıştırma yetkisi hiçbir role verilmedi.
+- Migration'dan önce açılmış hesaplara da `student` profili eklenir; var olan profile dokunulmaz.
+- Test yardımcısı artık profili elle açmıyor, trigger'ın açtığını güncelliyor.
+- **Uzak projeye uygulanmadı**; 5.7'de kullanıcı onayıyla uygulanacak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 139 test geçti |
