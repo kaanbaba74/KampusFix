@@ -47,7 +47,9 @@ describe("tüm tablolar", () => {
         "profiles SELECT",
         "profiles.full_name UPDATE",
         "requests SELECT",
-        ...["title", "description", "location", "category", "priority"].map((column) => `requests.${column} INSERT`),
+        ...["title", "description", "location", "category", "priority", "submission_id"].map(
+          (column) => `requests.${column} INSERT`,
+        ),
         ...["status", "priority", "assigned_to"].map((column) => `requests.${column} UPDATE`),
         "request_comments SELECT",
         "request_comments.request_id INSERT",

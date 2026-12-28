@@ -661,3 +661,18 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 374 test geçti |
+
+## Alt faz 8.2: Gönderim numarası ve günlük sınır
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration: `20261229130000_request_submission_and_daily_limit.sql`. Eski migration'lar değişmedi, veri silinmiyor.
+- `requests.submission_id`: aynı kullanıcı aynı numarayla ikinci talep açamaz.
+- Günlük sınır: kullanıcı kendi oturumuyla 24 saatte en çok 20 talep açar. Uygulamayı atlayıp Supabase'e doğrudan yazan istek de bu sınıra takılır.
+- Testler: ikinci gönderim, başka öğrencinin aynı numarası, yirmi birinci talep, toplu ekleme, 24 saatten eski talepler, HTML ve SQL metni.
+- Test veritabanı tek bağlantılıdır; gerçekten aynı anda gelen iki eklemenin sıraya girmesi (kilit) yerelde sınanmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 384 test geçti |

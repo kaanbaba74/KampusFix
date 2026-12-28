@@ -30,6 +30,7 @@ erDiagram
         request_status status
         uuid created_by FK "boş olabilir"
         uuid assigned_to FK "boş olabilir"
+        uuid submission_id "formun gönderim numarası, boş olabilir"
         timestamptz created_at
         timestamptz updated_at
     }
@@ -108,6 +109,8 @@ Dört tabloda da RLS açık. Burada yazmayan her işlem reddedilir. `anon` (giri
 
 - **Satır:** Hangi satıra erişileceğine RLS politikası karar verir. Rol, token'dan değil `profiles` tablosundan okunur (`private.current_user_role()`).
 - **Alan:** Hangi alanın yazılacağına kolon yetkisi karar verir. `created_by` ve `author_id` istekte gönderilirse istek reddedilir; değerleri oturumdan yazılır.
+- **Çift gönderim:** Bir kullanıcı aynı `submission_id` ile ikinci talep açamaz (benzersiz indeks, hata `23505`).
+- **Günlük sınır:** Bir kullanıcı kendi oturumuyla 24 saatte en çok 20 talep açar (trigger, hata `PT429`). Uygulamanın kısa süreli sınırı bundan ayrıdır; ayrıntısı `docs/SECURITY.md` içindedir. Sunucu anahtarı sınıra girmez.
 - **Atama:** Talep yalnızca `staff` veya `admin` rolündeki kişiye atanabilir.
 - **Sunucu anahtarı (`service_role`):** RLS'yi atlar. Yine de `profiles` tablosuna yazamaz, `audit_log` kayıtlarını değiştiremez ve silemez.
 - Yetki veya politika eklenince `tests/db/security.test.ts` içindeki liste de değiştirilir.
@@ -137,6 +140,7 @@ where id = (select id from auth.users where email = 'ADMİN_E_POSTASI');
 | İndeks | Sorgu |
 |---|---|
 | `requests (created_by, created_at desc)` | Öğrencinin talepleri |
+| `requests (created_by, submission_id)`, benzersiz | Çift gönderimi engelleme |
 | `requests (created_at desc)` | Personel listesi |
 | `requests (status, created_at desc)` | Durum filtresi |
 | `requests (assigned_to, created_at desc)`, atanmış olanlar | Personele atananlar |
