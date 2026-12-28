@@ -580,3 +580,16 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 337 test geçti |
+
+## Alt faz 7.3: Taleplerim
+
+Tarih: 29 Aralık 2026
+
+- `/panel/talepler`: durum süzgeci (Tümü, Yeni, Devam ediyor, Çözüldü, Kapandı) ve 20'şerli sayfalar. İkisi de adreste durur; bağlantılar JavaScript olmadan da çalışır.
+- Süzgeç değişince birinci sayfaya dönülür. Boş liste, sonuçsuz süzgeç ve boş sayfa için ayrı metin var.
+- `tests/auth/panel-access.test.ts`: panel sayfaları oturumsuz açılmaz; öğrenci sayfaları personele ve admine "bulunamadı" verir, adresteki rol bilgisi sonucu değiştirmez.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 345 test geçti |
