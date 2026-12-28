@@ -12,7 +12,7 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 - [x] 2.2 Tasarım belirteçleri: renk, boşluk, tipografi, odak; açık/koyu tema (28.12.2026)
 - [x] 2.3 Ortak layout, mobil öncelikli navigasyon, ana sayfa (28.12.2026)
 - [x] 2.4 Hata, yükleniyor ve 404 sayfaları (28.12.2026)
-- [ ] 2.5 Kabul testi: 360 px ve masaüstünde taşma, klavye kullanımı, lint, typecheck, test, build
+- [x] 2.5 Kabul testi: 360 px ve masaüstünde taşma, klavye kullanımı, lint, typecheck, test, build (28.12.2026)
 
 ## Faz 3-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.

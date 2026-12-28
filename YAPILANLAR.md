@@ -96,3 +96,27 @@ Tarih: 28 Aralık 2026
 
 `npm ci` tekrarlanmadı (bağımlılıklar değişmedi). Masaüstü genişliği 2.5'te denetlenecek.
 
+## Alt faz 2.3, 2.4, 2.5: Faz 2 tamam
+
+Tarih: 28 Aralık 2026
+
+- 2.3: Ortak layout (`site-header`, ana içerik, alt bilgi, "İçeriğe geç" bağlantısı) ve ana sayfa. Menüde yalnızca var olan bölümler var; giriş ve talep bağlantıları o sayfalar yapılınca eklenecek. Durum rozeti `src/features/requests` altında.
+- 2.4: `error.tsx`, `global-error.tsx`, `loading.tsx`, `not-found.tsx`. Hata ekranı ayrıntıyı göstermez, yalnızca sunucu loguyla eşleşen kodu verir.
+- 2.5: Kabul testinde "İçeriğe geç" bağlantısının 24 px kaldığı görüldü, 44 px olarak düzeltildi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 54 test geçti |
+| `npm audit` | 0 açık |
+| 360 px ve 1280 px'te yatay taşma | yok |
+| Klavye: menü sırası, görünür odak, içeriğe atlama | geçti |
+| Olmayan adres | 404 sayfası, HTTP 404 |
+| Geçici deneme: sunucu hatası, "Tekrar dene", yükleniyor iskeleti | geçti, hata metni sayfaya sızmadı |
+| Geçici deneme: kök layout hatası | genel hata sayfası açıldı, koyu tema korundu |
+
+Tarayıcı kontrolleri elle yapıldı; otomatik E2E Faz 15'te. Deneme dosyaları silindi. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor.
+Not: `loading.tsx` yüzünden dinamik sayfalarda `notFound()` HTTP 200 dönebilir (Next.js davranışı); Faz 10'daki talep detayında dikkate alınmalı.
+
+Faz 3 kullanıcı onayı bekliyor.

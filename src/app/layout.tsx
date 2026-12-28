@@ -20,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="flex min-h-dvh flex-col">
         <a
           href="#icerik"
-          className="sr-only rounded-control bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:absolute focus:left-2 focus:top-2"
+          className="absolute left-2 top-2 inline-flex min-h-touch -translate-y-20 items-center rounded-control bg-primary px-4 text-primary-foreground focus:translate-y-0"
         >
           İçeriğe geç
         </a>
