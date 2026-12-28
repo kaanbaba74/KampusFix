@@ -22,11 +22,16 @@ export function getHttpsRedirect(headers: Headers, path: string) {
 }
 
 // Bu politika hiçbir ortamda unsafe-eval içermez. Geliştirmede yalnızca Next.js hata katmanının satır içi stiline izin verilir.
-export function buildCsp(nonce: string, isDev = false) {
+// supabaseUrl: fotoğraflar imzalı adresle buradan gelir. Girişten panele sayfa yenilenmeden geçildiği için her sayfaya eklenir.
+export function buildCsp(nonce: string, { isDev = false, supabaseUrl = "" } = {}) {
+  const photos = URL.canParse(supabaseUrl)
+    ? ` ${new URL("/storage/v1/object/sign/request-photos/", supabaseUrl).href}`
+    : "";
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}'`,
     `style-src 'self'${isDev ? " 'unsafe-inline'" : ""}`,
+    `img-src 'self'${photos}`,
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",

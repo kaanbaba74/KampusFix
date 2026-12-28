@@ -1,6 +1,7 @@
 import { formatDate } from "@/lib/format-date";
 import { categoryLabels } from "./labels";
 import type { RequestSummary } from "./own-requests";
+import { RequestPhoto } from "./request-photo";
 import { StatusBadge } from "./status-badge";
 
 const listClass = "flex flex-col gap-3";
@@ -20,6 +21,7 @@ export function RequestList({ requests }: { requests: RequestSummary[] }) {
             Açılış: <time dateTime={request.created_at}>{formatDate(request.created_at)}</time> · Son güncelleme:{" "}
             <time dateTime={request.updated_at}>{formatDate(request.updated_at)}</time>
           </p>
+          {request.photo_id && <RequestPhoto requestId={request.id} title={request.title} />}
         </li>
       ))}
     </ul>

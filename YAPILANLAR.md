@@ -808,3 +808,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 489 test geçti |
+
+## Alt faz 9.4: Fotoğraf seçimi ve gösterimi
+
+Tarih: 29 Aralık 2026
+
+- Talep formunda isteğe bağlı fotoğraf alanı: tür, boyut ve gizlilik ipucu, kaldırma düğmesi, alana bağlı hata mesajı. Hatada seçilen fotoğraf korunur. JavaScript kapalıyken de çalışır.
+- Büyük fotoğraf tarayıcıda en çok 1600 px'e küçültülür; telefon fotoğrafları 3 MB sınırını çoğu zaman aşar. Asıl denetim yine sunucudadır.
+- `Taleplerim` kartında "Fotoğraf" bölümü; açılmadan görsel indirilmez. Faz 10'da `RequestPhoto` talep detayında kullanılacak.
+- CSP `img-src`: site ve Supabase'in yalnızca imzalı fotoğraf adresi. İstek gövdesi sınırı 1 MB'tan 3,5 MB'a çıktı; Next.js bunu bütün formlar için tek değer olarak tutar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 490 test geçti |

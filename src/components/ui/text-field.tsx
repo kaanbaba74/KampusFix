@@ -34,7 +34,7 @@ export function TextField({ id, label, hint, errors, ...input }: ControlProps<"i
   const field = { id, label, hint, errors };
   return (
     <Field {...field}>
-      <input {...input} {...describe(field)} className={controlClass} />
+      <input {...input} {...describe(field)} className={input.type === "file" ? `${controlClass} py-2` : controlClass} />
     </Field>
   );
 }

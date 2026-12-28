@@ -32,7 +32,14 @@ describe("CSP", () => {
     expect(csp).not.toMatch(/unsafe-|\*/);
   });
 
+  it("görsel yalnızca siteden ve Supabase'in imzalı fotoğraf adresinden yüklenir", () => {
+    expect(buildCsp("abc")).toContain("; img-src 'self'; ");
+    expect(buildCsp("abc", { supabaseUrl: "https://proje.supabase.example/" })).toContain(
+      "; img-src 'self' https://proje.supabase.example/storage/v1/object/sign/request-photos/; ",
+    );
+  });
+
   it("geliştirmede de unsafe-eval açmaz", () => {
-    expect(buildCsp("abc", true)).not.toMatch(/unsafe-eval|\*/);
+    expect(buildCsp("abc", { isDev: true })).not.toMatch(/unsafe-eval|\*/);
   });
 });

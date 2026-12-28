@@ -14,7 +14,7 @@ export default async function NewRequestPage() {
     <div className="flex w-full max-w-2xl flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
         <h1 className="text-title">Yeni talep</h1>
-        <p className="text-muted-foreground">Bütün alanlar zorunlu.</p>
+        <p className="text-muted-foreground">Fotoğraf dışındaki bütün alanlar zorunlu.</p>
       </div>
       <RequestForm submissionId={randomUUID()} />
       <Link href={requestListHref()} className={textLinkClass}>
