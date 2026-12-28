@@ -14,7 +14,16 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 - [x] 2.4 Hata, yükleniyor ve 404 sayfaları (28.12.2026)
 - [x] 2.5 Kabul testi: 360 px ve masaüstünde taşma, klavye kullanımı, lint, typecheck, test, build (28.12.2026)
 
-## Faz 3-16
+## Faz 3: Ortam değişkenleri ve güvenlik başlıkları
+Branch: `phase/03-env-guvenlik`. Yeni paket gerekmiyor.
+- [ ] 3.1 Zod ile env doğrulama; sunucu ve tarayıcı değişkenlerinin ayrılması
+- [ ] 3.2 Sabit güvenlik başlıkları, HSTS ve HTTPS yönlendirmesi, `poweredByHeader` kapalı
+- [ ] 3.3 Nonce tabanlı CSP; üretim derlemesinde tarayıcı denemesi
+- [ ] 3.4 Sunucu loglarında gizli değer ve kişisel veri maskeleme
+- [ ] 3.5 Kabul testi: tüm komutlar, başlıklar, tema ve hata sayfaları, yerel secret kontrolü
+- [ ] 3.6 Gitleaks'i CI'a ekleme (private GitHub deposu ve gönderim için kullanıcı onayı gerekir)
+
+## Faz 4-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |
