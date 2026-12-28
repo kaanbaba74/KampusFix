@@ -39,7 +39,7 @@ describe("request_comments ve audit_log", () => {
       await tx.query(addAudit, [staff, "request.status_changed", id, { from: "new", to: "progress" }]);
       await tx.query("delete from public.requests");
       await tx.query("delete from auth.users");
-      expect((await tx.query("select actor_id, record_id, details from public.audit_log")).rows).toEqual([
+      expect((await tx.query("select actor_id, record_id, details from public.audit_log where record_id = $1", [id])).rows).toEqual([
         { actor_id: null, record_id: id, details: { from: "new", to: "progress" } },
       ]);
     });

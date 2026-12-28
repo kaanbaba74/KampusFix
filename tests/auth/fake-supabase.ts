@@ -24,12 +24,15 @@ export async function startFakeSupabase(port = 0) {
   const sessions = new Map<string, Session>();
   const links = new Map<string, { kind: Mail["kind"]; userId: string; challenge?: string; redirectTo: string }>();
   const codes = new Map<string, { userId: string; challenge?: string }>();
+  const roles = new Map<string, string>();
   const state = {
     tokenLifetime: 3600,
     /** Dolu ise bir sonraki eşleşen istek bu hatayı alır. */
     failNext: null as null | { path: string; status: number; code: string },
     calls: [] as { path: string; body: Record<string, unknown> }[],
     mails: [] as Mail[],
+    /** Sunucu anahtarıyla yapılan veritabanı fonksiyonu çağrıları */
+    rpcCalls: [] as { path: string; body: Record<string, unknown>; apikey: unknown }[],
   };
   const byId = (id: string) => [...users.values()].find((user) => user.id === id)!;
   const publicUser = (user: User) => ({
@@ -104,6 +107,17 @@ export async function startFakeSupabase(port = 0) {
       }
     };
 
+    // RLS'nin taklidi: yalnızca oturum sahibinin profil satırı döner.
+    if (path === "/rest/v1/profiles") {
+      const id = current()?.userId;
+      const role = id && url.searchParams.get("id") === `eq.${id}` ? roles.get(id) : undefined;
+      return send(200, role ? [{ role }] : []);
+    }
+    if (path.startsWith("/rest/v1/rpc/")) {
+      state.rpcCalls.push({ path, body, apikey: request.headers.apikey });
+      response.writeHead(204);
+      return response.end();
+    }
     if (path === "/.well-known/jwks.json") {
       return send(200, { keys: [{ ...publicKey.export({ format: "jwk" }), kid, alg: "ES256", use: "sig" }] });
     }
@@ -186,6 +200,8 @@ export async function startFakeSupabase(port = 0) {
     state,
     users,
     sessions,
+    /** Kullanıcı kimliği -> profiles.role */
+    roles,
     addUser(email: string, password: string, confirmed = true) {
       const user = { id: randomUUID(), email, password, confirmed };
       users.set(email, user);

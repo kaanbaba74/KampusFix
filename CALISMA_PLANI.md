@@ -58,7 +58,24 @@ Kararlar:
 
 Paket gerekçesi, `@supabase/ssr` 0.12.7: Supabase'in çerez tabanlı oturum için resmi paketi. Parçalı çerez, PKCE ve oturum yenilemeyi elle yazmak hataya açık olur. MIT, kurulu `supabase-js` 2.120.0 ile uyumlu (`^2.114.0` ister), tek bağımlılığı `cookie`.
 
-## Faz 6-16
+## Faz 6: Rol yetkilendirme ve RLS
+Branch: `phase/06-rol-rls`. 6.1-6.5 Supabase'e dokunmaz; her şey yerel PostgreSQL ve sahte sunucuyla denenir. Yeni paket gerekmiyor.
+- [x] 6.1 `requireRole()`: rol her istekte sunucuda veritabanından okunur (29.12.2026)
+- [x] 6.2 Migration: rol okuyan veritabanı fonksiyonu, `profiles` politikaları (29.12.2026)
+- [x] 6.3 Migration: `requests` ve `request_comments` politikaları (29.12.2026)
+- [x] 6.4 Migration: `audit_log` politikası, otomatik denetim kaydı, rol değiştirme işlemi (29.12.2026)
+- [x] 6.5 `docs/DATABASE.md` yetki tablosu, uzak kontrol komutunun genişletilmesi, yerel kabul testi (29.12.2026)
+- [x] 6.6 **Kullanıcı:** migration onayı, gerçek projede denetim, GitHub'a gönderme onayı (29.12.2026)
+
+Kararlar:
+- Rol, oturum anahtarının (JWT) içinden değil `profiles` tablosundan okunur. Böylece rolü alınan kişinin yetkisi, anahtarının süresi dolmadan hemen biter.
+- Politikası olmayan işlem reddedilir. Bilerek kapalı olan işlemler `docs/DATABASE.md` içindeki yetki tablosunda yazılır ve test edilir.
+- Hangi satır sorusunu RLS, hangi alan sorusunu kolon yetkisi yanıtlar. Örneğin öğrenci `role`, `status`, `assigned_to` ve `created_by` alanlarını hiç gönderemez.
+- Rol değişikliği yalnızca sunucunun çağırabildiği tek bir veritabanı fonksiyonuyla yapılır. Yönetim ekranı Faz 12'dedir.
+- Denetim kaydını trigger yazar. Personelin yazma yetkisi bu fazda açıldığı için kayıt Faz 11-12'ye bırakılmadı.
+- Durum geçiş kuralları Faz 10'da, çakışma kontrolü Faz 11'de kalır.
+
+## Faz 7-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |

@@ -23,7 +23,10 @@ const supabaseBase = `
   create role supabase_auth_admin nologin noinherit;
   create schema auth;
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb, raw_app_meta_data jsonb);
-  grant usage on schema auth to supabase_auth_admin;
+  grant usage on schema auth to supabase_auth_admin, anon, authenticated, service_role;
+  create function auth.uid() returns uuid language sql stable as $$
+    select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', '')::uuid
+  $$;
   grant all on auth.users to supabase_auth_admin;
 `;
 
@@ -51,6 +54,19 @@ export async function addUser(tx: Transaction, n: number, role = "student") {
   // Profili kayıt trigger'ı açar.
   await tx.query("update public.profiles set full_name = $2, role = $3 where id = $1", [userId(n), `Kişi ${n}`, role]);
   return userId(n);
+}
+
+// Data API'nin yaptığını yapar: veritabanı rolünü ve token bilgisini bu transaction için ayarlar.
+// claims, token'a yazılmış ek (sahte olabilecek) bilgidir.
+export async function actAs(tx: Transaction, id: string | null, claims: Record<string, unknown> = {}) {
+  const role = id ? "authenticated" : "anon";
+  await tx.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ ...claims, sub: id, role })]);
+  await tx.exec(`set local role ${role}`);
+}
+
+// Tabloyu RLS'siz okumak için yeniden sahip rolüne döner.
+export async function actAsOwner(tx: Transaction) {
+  await tx.exec("reset role; select set_config('request.jwt.claims', '', true);");
 }
 
 export async function addRequest(tx: Transaction, createdBy: string) {

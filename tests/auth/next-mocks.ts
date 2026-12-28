@@ -19,7 +19,11 @@ export class RedirectError extends Error {
     super(`redirect ${to}`);
   }
 }
+export class NotFoundError extends Error {}
 export const navigationMock = () => ({
+  notFound: vi.fn(() => {
+    throw new NotFoundError("bulunamadı");
+  }),
   redirect: vi.fn((to: string) => {
     throw new RedirectError(to);
   }),

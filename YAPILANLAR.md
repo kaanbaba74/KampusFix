@@ -446,3 +446,109 @@ Tarih: 29 Aralık 2026
 - Hazır e-posta servisi yalnızca proje ekibine gönderir. Gerçek öğrenciler için Faz 16'dan önce kendi SMTP'miz gerekir.
 
 Açık: `npm audit` kullanıcı onayı bekliyor. Faz 5, kullanıcı onayıyla `main`'e birleştirildi ve private GitHub deposuna gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Faz 6 kullanıcı onayını bekliyor.
+
+## Alt faz 6.1: `requireRole()`
+
+Tarih: 29 Aralık 2026
+
+- Çalışma alanı temizdi, `main` GitHub ile aynıydı; `phase/06-rol-rls` açıldı ve Faz 6 alt fazlara bölündü.
+- `src/lib/auth.ts`: `requireRole("staff", "admin")` önce kimliği `getUser()` ile doğrular, sonra rolü `profiles` tablosundan okur. Token'daki veya istekteki rol bilgisine bakılmaz; alınan rol hemen geçersiz olur.
+- Admin, personel yetkisini kendiliğinden almaz; izinli roller her yerde açıkça yazılır.
+- Yetkisiz rol "bulunamadı" sayfasını görür. Rol okunamazsa yetki verilmez, hata sayfası açılır.
+- Henüz hiçbir sayfa bunu kullanmıyor: rol okuma, 6.2'deki migration gerçek projeye uygulanana kadar çalışmaz. `/panel` şimdilik `requireUser()` ile açılır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 188 test geçti |
+
+## Alt faz 6.2: `profiles` politikaları
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration `20261229100000_profiles_access.sql`. Eski migration'lar değişmedi.
+- Öğrenci yalnızca kendi profilini, personel ayrıca çalışanları (atama için), admin herkesi görür. Personel öğrenci adlarını göremez; gerekirse Faz 11'de bilinçli olarak açılır.
+- Herkes yalnızca kendi `full_name` alanını değiştirebilir. Rol alanına hiçbir kullanıcının yazma yetkisi yok; sunucu anahtarı (`service_role`) da profile doğrudan yazamaz.
+- Rolü okuyan `private.current_user_role()`, Data API'ye kapalı `private` şemasındadır ve token'daki rol bilgisine bakmaz.
+- `tests/db/security.test.ts` artık yetkilerin ve politikaların tam listesini denetler; fazladan verilen bir yetki testi düşürür.
+- **Uzak projeye uygulanmadı**; 6.6'da kullanıcı onayıyla uygulanacak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 223 test geçti |
+
+## Alt faz 6.3: `requests` ve `request_comments` politikaları
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration `20261229110000_requests_and_comments_access.sql`.
+- Öğrenci yalnızca kendi talebini ve o talebin yorumlarını görür. Talebin sahibi ve yorumun yazarı istekten alınmaz, veritabanı oturumdan yazar.
+- Öğrenci `status`, `assigned_to`, `created_by` gönderemez ve talebi güncelleyemez. Personel ve admin yalnızca durum, öncelik ve atamayı değiştirir; başlık, açıklama, konum, kategori ve sahip değişmez.
+- Talep yalnızca personele veya admine atanabilir. Talep silme, yorum düzenleme ve yorum silme herkese kapalı.
+- Senaryoya göre talebi yalnızca `student` açar; personel ve admin açamaz.
+- Sınır: Durum geçiş sırası henüz denetlenmiyor (Faz 10), eşzamanlı güncelleme çakışması da (Faz 11). Rate limit uygulama katmanında olacak (Faz 8); kendi oturum anahtarını çıkaran bir öğrenci Data API'ye doğrudan talep yazarak onu atlayabilir. Faz 8'de veritabanı tarafında da sınır düşünülmeli.
+- **Uzak projeye uygulanmadı.**
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 273 test geçti |
+
+## Alt faz 6.4: Denetim kaydı ve rol değiştirme
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration `20261229120000_audit_and_role_change.sql`.
+- `audit_log`'u yalnızca admin okur; hiçbir kullanıcı ekleyemez, değiştiremez, silemez. Durum, öncelik, atama ve rol değişikliklerini trigger yazar; kişi ve alanlar istekten alınmaz, talep metni yazılmaz.
+- Rol değiştirmenin uygulamadaki tek yolu `change_user_role()`. Yalnızca sunucu anahtarı çağırabilir; işlemi yapanın admin olduğunu veritabanı yeniden denetler. Admin kendi rolünü değiştiremez, böylece sistem adminsiz kalmaz.
+- `src/features/admin/change-user-role.ts`: `requireRole("admin")` ve Zod kontrolünden sonra bu fonksiyonu çağırır. Hiçbir adrese bağlı değil; ekranı Faz 12'de.
+- `src/lib/supabase/admin.ts`: sunucu anahtarını kullanan tek istemci.
+- Sınır: İki adminin aynı anda birbirinin yetkisini alması satır kilidiyle engellenir; test veritabanı tek bağlantılı olduğu için bu yarış denenemedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 315 test geçti |
+
+## Alt faz 6.5: Belgeler ve yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+- `docs/DATABASE.md`: rol ve işlem bazında yetki tablosu, denetim kaydı, rol değiştirme ve ilk adminin atanması.
+- `npm run db:check` artık sunucu anahtarının profile doğrudan yazamadığını ve rol değiştirme işleminin yetkisiz çağrılamadığını da denetler. Gerçek projedeki sonucu 6.6'da.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 315 test geçti; bunların 136'sı Faz 6'da eklendi. `anon`, `student`, `staff` ve `admin` için ret denemeleri var |
+| Üretim derlemesi, env değerleri boşken | ana sayfa 200, oturumsuz `/panel` girişe yönlendi (HTTP 307) |
+| CSP başlığı | `unsafe-eval` ve `*` yok |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` / `change_user_role` | yok |
+| Branch değişikliklerinde anahtar kalıbı araması | eşleşme yok |
+| Eski dört migration ve paket dosyaları | değişmedi |
+| `npm ci` | çalıştırılmadı; paketler değişmedi |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
+
+Kalan: 6.6. Üç yeni migration gerçek Supabase projesine uygulanmadı, branch GitHub'a gönderilmedi.
+
+## Alt faz 6.6: Gerçek Supabase projesi
+
+Tarih: 29 Aralık 2026
+
+- Üç yeni migration, kullanıcı onayıyla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama öncesi | yalnızca üç yeni migration bekliyordu |
+| `migration list --remote` | yedi migration yerelde ve uzakta aynı |
+| `npm run db:check` | 13 test geçti |
+| Uzak yetki sorgusu (salt okunur) | politikalar ve yetkiler yerel testteki listeyle aynı; RLS'siz tablo yok, `anon` yetkisiz, trigger'lar etkin |
+| `db advisors --remote` | 1 uyarı: sızdırılmış parola koruması kapalı (Supabase panel ayarı, bu migration'lardan bağımsız) |
+| Gerçek öğrenci oturumuyla okuma ve yazma | denenmedi; CLI'ın salt okunur modu rol değiştirmeye izin vermiyor. Davranış yerel PostgreSQL'de test edildi |
+
+- Aynı anda çalışan iki CLI komutu birbirinin geçici giriş parolasını geçersiz kılabiliyor; `db push` tek başına çalıştırılmalı.
+
+Açık: ilk admin henüz atanmadı (adımı `docs/DATABASE.md` içinde), `npm audit` kullanıcı onayı bekliyor.
+
+Faz 6, kullanıcı onayıyla `main`'e birleştirildi ve GitHub'a gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Kullanıcı kararı (29.12.2026): sonraki fazlarda `kampusfix-dev` projesine migration uygulamak ve `main`'e birleştirip göndermek için ayrıca onay sorulmaz; testler ve private kontrolü önce geçmelidir.
