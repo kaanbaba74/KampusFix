@@ -9,7 +9,7 @@
 - [x] CSP, HSTS (yalnızca HTTPS ortamında), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` ve frame korumasını yapılandır.
 - [x] `poweredByHeader` kapat.
 - [x] Hata loglarında env değerlerini, parolaları, tokenları ve kişisel verileri maskele.
-- [ ] Gitleaks veya eşdeğer secret taramasını CI'a ekle.
+- [x] Gitleaks veya eşdeğer secret taramasını CI'a ekle.
 
 ## Güvenlik kapısı
 - [x] Eksik env durumunda anlaşılır hata veriliyor; değerler loglanmıyor.
@@ -18,7 +18,7 @@
 
 ## Kabul kriterleri
 - [x] Güvenlik başlıkları tarayıcı Network panelinde görülüyor.
-- [ ] Secret taraması temiz.
+- [x] Secret taraması temiz.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.
@@ -29,7 +29,7 @@
 6. Bu faz dışındaki özelliklere geçme.
 
 ## Faz raporu
-- Yapılanlar: Ayrıntı `YAPILANLAR.md`, alt faz 3.1-3.5.
+- Yapılanlar: Ayrıntı `YAPILANLAR.md`, alt faz 3.1-3.6.
 - Test komutları ve gerçek sonuçları: `npm ci`, lint, typecheck, build geçti; 78 test geçti.
-- Açık kalanlar: 3.6, CI'da Gitleaks (GitHub deposu bekliyor). Faz tamam değil.
+- Açık kalanlar: gerçek HTTPS sunucusunda HSTS ve yönlendirme denemesi (Faz 16); `npm audit` kullanıcı onayı bekliyor.
 - Sonraki faza geçiş: **Yalnızca tüm kabul kriterleri geçerse.**

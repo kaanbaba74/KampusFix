@@ -205,10 +205,17 @@ Tarih: 28 Aralık 2026
 
 Kalan: 3.6, private GitHub deposu ve gönderim onayı bekliyor.
 
-## Alt faz 3.6: CI'da Gitleaks (hazır, henüz çalışmadı)
+## Alt faz 3.6: CI'da Gitleaks, Faz 3 tamam
 
 Tarih: 28 Aralık 2026
 
 - `.github/workflows/secret-scan.yml`: her push ve pull request'te tüm Git geçmişini Gitleaks 8.30.1 ile tarar. İndirilen dosya SHA-256 ile doğrulanır, `actions/checkout` commit kimliğiyle sabittir, iş yalnızca okuma yetkisi alır.
-- GitHub'a gönderim yapılmadı. Depo oturumsuz istekte 200 döndü, yani public; private yapılması, e-posta tercihi ve gönderim onayı bekleniyor.
-- Dosya ancak ilk gönderimden sonra denenebilir; "Secret taraması temiz" kriteri o zamana kadar açık.
+- `main` ve `phase/03-env-guvenlik`, kullanıcı onayıyla private GitHub deposuna gönderildi. Gönderimden önce commit'lerdeki e-posta GitHub noreply adresiyle değiştirildi; commit kimlikleri bu yüzden değişti, içerik aynı kaldı.
+
+| Kontrol | Sonuç |
+|---|---|
+| Gönderim öncesi deponun oturumsuz erişime kapalı olması | geçti |
+| GitHub Actions: "Secret taraması" | yeşil (sonucu kullanıcı bildirdi) |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti, 78 test |
+
+Faz 3 henüz `main`'e birleştirilmedi. Faz 4 kullanıcı onayını bekliyor.
