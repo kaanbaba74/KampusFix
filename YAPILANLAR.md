@@ -593,3 +593,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 345 test geçti |
+
+## Alt faz 7.4: Profil
+
+Tarih: 29 Aralık 2026
+
+- `/panel/profil`: e-posta, hesap türü ve kayıt tarihi gösterilir; yalnızca ad soyad düzenlenir. Ad boş kaydedilirse silinir.
+- `updateProfile` istekten tek alan okur. İstekle gelen rol, kimlik ve diğer alanlar veritabanına iletilmez; kolon yetkisi de aynı kuralı uygular (`tests/db/rls-profiles.test.ts`).
+- Ad 2-100 karakterdir; satır sonu, görünmez ve yazı yönünü değiştiren karakterler reddedilir. Veritabanı hatasında genel mesaj gösterilir, loga yalnızca hata kodu yazılır.
+- Etiketli giriş alanı `src/components/ui/text-field.tsx` dosyasına taşındı; giriş ve profil formları ortak kullanır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 360 test geçti |

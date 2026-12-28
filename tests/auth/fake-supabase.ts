@@ -133,7 +133,10 @@ export async function startFakeSupabase(port = 0) {
         if (id && role) names.set(id, body.full_name);
       }
       const row = { id, role, full_name: names.get(id ?? "") ?? null, created_at: "2026-09-14T09:00:00Z" };
-      return send(200, role ? [pick(row, url.searchParams.get("select"))] : []);
+      const rows = role ? [pick(row, url.searchParams.get("select"))] : [];
+      // single() dizi değil tek nesne ister; satır yoksa hata alır.
+      if (!request.headers.accept?.includes("vnd.pgrst.object")) return send(200, rows);
+      return rows[0] ? send(200, rows[0]) : fail(406, "PGRST116");
     }
     // RLS bilerek taklit edilmez: uygulama sahip filtresini unutursa başkasının satırı döner ve test düşer.
     if (path === "/rest/v1/requests") {

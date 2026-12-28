@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import PanelPage from "@/app/panel/page";
+import ProfilePage from "@/app/panel/profil/page";
 import RequestsPage from "@/app/panel/talepler/page";
 import NewRequestPage from "@/app/panel/talepler/yeni/page";
 import { signIn } from "@/features/auth/actions";
@@ -38,7 +39,7 @@ const studentPages: [string, () => Promise<unknown>][] = [
   ["/panel/talepler", () => RequestsPage({ searchParams })],
   ["/panel/talepler/yeni", () => NewRequestPage()],
 ];
-const allPages: typeof studentPages = [["/panel", () => PanelPage()], ...studentPages];
+const allPages: typeof studentPages = [["/panel", () => PanelPage()], ["/panel/profil", () => ProfilePage()], ...studentPages];
 
 describe("panel sayfalarının erişimi", () => {
   it.each(allPages)("%s oturumsuz açılmaz", async (_path, open) => {
@@ -54,5 +55,6 @@ describe("panel sayfalarının erişimi", () => {
     await login(role);
     for (const [, open] of studentPages) await expect(open()).rejects.toThrow(NotFoundError);
     expect(await PanelPage()).toBeTruthy();
+    expect(await ProfilePage()).toBeTruthy();
   });
 });
