@@ -1,7 +1,7 @@
 import { formatDateTime } from "@/lib/format-date";
 import { requestDetailHref, type DetailPages } from "./detail-pages";
 import { describeChange, personLabel } from "./detail-text";
-import { Pager } from "./pager";
+import { Pager } from "@/components/ui/pager";
 import { getRequestComments, getRequestHistory } from "./request-detail";
 
 type Props = { requestId: string; pages: DetailPages };

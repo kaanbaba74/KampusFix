@@ -7,7 +7,7 @@ import { textLinkClass } from "@/components/ui/text-link-class";
 import { statusLabels } from "@/features/requests/labels";
 import { requestMessages } from "@/features/requests/messages";
 import { getOwnRequestPage } from "@/features/requests/own-requests";
-import { Pager } from "@/features/requests/pager";
+import { Pager } from "@/components/ui/pager";
 import { parseRequestFilter, requestListHref, type RequestFilter } from "@/features/requests/request-filter";
 import { EmptyRequests, RequestList, RequestListSkeleton } from "@/features/requests/request-list";
 import { requireRole } from "@/lib/auth";

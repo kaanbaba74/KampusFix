@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { priorityLabels } from "@/features/requests/labels";
-import { Pager } from "@/features/requests/pager";
+import { Pager } from "@/components/ui/pager";
 import { EmptyRequests, RequestList, RequestListSkeleton } from "@/features/requests/request-list";
 import { parseTeamFilter, teamListHref, type TeamFilter } from "@/features/requests/team-filter";
 import { TeamFilterForm } from "@/features/requests/team-filter-form";

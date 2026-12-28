@@ -1,6 +1,6 @@
 import type { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { requestCategories, requestPriorities, requestStatuses, userRoles } from "@/lib/db-enums";
+import { notificationKinds, requestCategories, requestPriorities, requestStatuses, userRoles } from "@/lib/db-enums";
 import { addUser, createTestDb, inRollback } from "./test-db";
 
 describe("enum'lar ve profiles", () => {
@@ -21,6 +21,7 @@ describe("enum'lar ve profiles", () => {
       request_category: requestCategories,
       request_priority: requestPriorities,
       request_status: requestStatuses,
+      notification_kind: notificationKinds,
     });
   });
 

@@ -1087,3 +1087,19 @@ Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstas
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 660 test geçti |
+
+## Alt faz 12.1: Bildirim tablosu ve kuralları
+
+Tarih: 29 Aralık 2026
+
+- `main` GitHub ile aynıydı; `phase/12-bildirim-yonetim` açıldı, Faz 12 alt fazlara bölündü.
+- Yeni migration: `20261229170000_notifications.sql`. Yalnızca ekler; eski migration'lar, yetkiler ve politikalar değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- Bildirimi trigger yazar: durum değişince talebin sahibine, atama değişince yeni atanan kişiye. Kişi kendi işlemi için bildirim almaz. Alıcı istekten değil talepten alınır; istemci ve sunucu anahtarı bildirim ekleyemez.
+- Bildirimde işlemi yapan kişi, öncelik veya atama bilgisi yok. Herkes yalnızca kendi bildirimini okur ve yalnızca okundu bilgisini değiştirir.
+- Personellikten çıkan kişi eski atama bildirimlerini görmez.
+- `Pager` bileşeni, bildirimler de kullanacağı için `src/components/ui/` klasörüne taşındı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 697 test geçti |

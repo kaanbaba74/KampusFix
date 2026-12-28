@@ -65,6 +65,8 @@ describe("tüm tablolar", () => {
         ...["id", "request_id", "body", "submission_id", "created_at"].map((column) => `request_comments.${column} SELECT`),
         ...["request_id", "body", "submission_id"].map((column) => `request_comments.${column} INSERT`),
         "audit_log SELECT",
+        "notifications SELECT",
+        "notifications.is_read UPDATE",
       ],
     ],
   ])("%s rolünün yetkileri tam olarak beklenenler", async (role, expected) => {
@@ -106,6 +108,8 @@ describe("tüm tablolar", () => {
     );
     expect(rows.map(({ item }) => item).sort()).toEqual([
       "audit_log SELECT audit_log_select_admin authenticated",
+      "notifications SELECT notifications_select_own authenticated",
+      "notifications UPDATE notifications_update_own authenticated",
       "objects SELECT request_photos_select_with_request authenticated",
       "profiles SELECT profiles_select_own_or_by_role authenticated",
       "profiles UPDATE profiles_update_own authenticated",
