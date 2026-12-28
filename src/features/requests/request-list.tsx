@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "@/components/ui/link-pending";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { formatDate } from "@/lib/format-date";
 import { requestDetailHref } from "./detail-pages";
@@ -25,6 +26,7 @@ export function RequestList<Row extends RequestSummary>({ requests, note }: Prop
             {/* prefetch kapalı: 20 satırlık liste 20 ek istek göndermesin. */}
             <Link href={requestDetailHref(request.id)} prefetch={false} className={`${textLinkClass} max-w-full`}>
               {request.title}
+              <LinkPending />
             </Link>
           </h3>
           <p className="max-w-full text-sm text-muted-foreground wrap-anywhere">

@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useActionState, useId, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button-class";
 import { TextAreaField } from "@/components/ui/text-field";
+import { useResultFocus } from "@/components/ui/use-result-focus";
 import { addComment } from "./comment-actions";
 import type { CommentFormState } from "./form-state";
 import { commentMessages } from "./messages";
@@ -17,12 +18,7 @@ export function CommentForm({ requestId, submissionId, audience }: Props) {
   const [clientProblem, setClientProblem] = useState<Pick<CommentFormState, "bodyError" | "message" | "sent"> | null>(null);
   const result = pending ? {} : (clientProblem ?? state);
 
-  // Odak hatalı alana, yoksa sonuç mesajına gider; ekran okuyucu sonucu okur.
-  useEffect(() => {
-    if (pending || !(clientProblem ?? state).message) return;
-    const target = form.current?.querySelector<HTMLElement>("[aria-invalid=true]");
-    (target ?? form.current?.querySelector<HTMLElement>("[data-message]"))?.focus();
-  }, [state, clientProblem, pending]);
+  useResultFocus(form, clientProblem ?? state, pending);
 
   // Yalnızca hızlı geri bildirim içindir; asıl denetim sunucudadır.
   function check(event: React.FormEvent<HTMLFormElement>) {

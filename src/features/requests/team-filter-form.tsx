@@ -1,6 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
-import { buttonClass } from "@/components/ui/button-class";
+import { FilterButton } from "@/components/ui/filter-button";
 import { SelectField } from "@/components/ui/text-field";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { requestCategories, requestPriorities, requestStatuses } from "@/lib/db-enums";
@@ -54,9 +54,7 @@ export function TeamFilterForm({ filter, members, viewerId }: Props) {
         </SelectField>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" className={buttonClass}>
-          Süz
-        </button>
+        <FilterButton />
         {(status || category || priority || assignee) && (
           <Link href={teamListHref()} className={textLinkClass}>
             Süzgeci temizle

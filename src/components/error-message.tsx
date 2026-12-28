@@ -17,7 +17,15 @@ export function ErrorMessage({ error, retry }: { error: unknown; retry: () => vo
         Sayfa şu anda açılamadı. Tekrar dene; sorun sürerse biraz sonra yeniden gel.
       </p>
       {digest && <p className="text-sm text-muted-foreground">Hata kodu: {digest}</p>}
-      <button type="button" onClick={() => retry()} className={buttonClass}>
+      <button
+        type="button"
+        onClick={() => {
+          // Düğme birazdan kaybolur; klavye kullanıcısı sayfanın başına atılmasın diye odak içeriğe geçer.
+          document.getElementById("icerik")?.focus();
+          retry();
+        }}
+        className={buttonClass}
+      >
         Tekrar dene
       </button>
     </div>

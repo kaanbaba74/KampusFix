@@ -176,7 +176,27 @@ Kararlar:
 - **Yeniden kimlik doğrulama:** Rol değiştirirken yöneticinin parolası yeniden istenir. Açık bırakılmış veya çalınmış bir oturum aksi hâlde kalıcı yönetici hesabı açabilirdi. Durum ve atama değişikliği geri alınabildiği için parola istemez.
 - **Ek koruma:** Yönetici kendi rolünü değiştiremez; e-postası onaylanmamış hesaba personel veya yönetici yetkisi verilmez; rol bu arada değiştiyse üzerine yazılmaz.
 
-## Faz 13-16
+## Faz 13: Arayüz, erişilebilirlik ve telefon uyumu
+Branch: `phase/13-arayuz-kalite`.
+- [x] 13.1 Bütün sayfaların ölçümü ve sorun listesi (29.12.2026)
+- [x] 13.2 Telefonda sade üst menü ve panel menüsü, JavaScript kapalıyken de çalışır (29.12.2026)
+- [x] 13.3 Formlarda gönderimden sonra odak: giriş, kayıt, parola, profil (29.12.2026)
+- [x] 13.4 Yükleniyor işaretleri, ana sayfa metni, küçük erişilebilirlik eksikleri (29.12.2026)
+- [x] 13.5 Yerel kabul testi: klavye, 360/768/1280 px, açık ve koyu tema, %200 yakınlaştırma, belgeler (29.12.2026)
+- [x] 13.6 `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Ölçümde çıkan sorunlar:
+- [x] Telefonda üst menü ve panel menüsü birlikte 242 px yer kaplıyor (yönetici ve öğrenci, 360 px).
+- [x] Giriş, kayıt, parola ve profil formunda gönderimden sonra klavye odağı kayboluyor.
+- [x] Yavaş bağlantıda "Talepler", "Kullanıcılar", "Denetim kaydı" ve talep detayı açılırken tıklamanın alındığı belli olmuyor; süzgeçte de aynı.
+- [x] Ana sayfa "talep oluşturma yakında açılacak" diyor; özellik Faz 8'den beri var.
+- [x] Bildirim formları ekran okuyucuda aynı adla 20 ayrı bölge olarak listeleniyor.
+- [x] Kısa adlı bağlantılar 44 px'ten dar.
+- [x] JavaScript kapalıyken listelerin yerinde yalnızca iskelet kalıyor, nedeni yazmıyor.
+
+Sorun çıkmayanlar: yatay taşma, renk kontrastı, başlık sırası, etiketler, onay penceresinde odağın dönmesi, hata ekranında teknik bilgi.
+
+## Faz 14-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |

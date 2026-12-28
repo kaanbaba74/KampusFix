@@ -13,7 +13,8 @@ type Props = {
   action: (state: ChangeFormState, formData: FormData) => Promise<ChangeFormState>;
   /** İşlemin hangi kayda yapılacağı gibi gizli alanlar */
   fields: Record<string, string>;
-  label: string;
+  /** Aynı form sayfada tekrarlanıyorsa verilmez: yoksa ekran okuyucu her birini ayrı bölge sayar. */
+  label?: string;
   onSubmit?: () => void;
   children: (state: ChangeFormState, pending: boolean) => React.ReactNode;
 };

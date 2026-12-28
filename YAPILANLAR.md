@@ -1212,3 +1212,74 @@ Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstas
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 751 test geçti |
+
+## Alt faz 13.1: Ölçüm ve sorun listesi
+
+Tarih: 29 Aralık 2026
+
+- 39 sayfa ve durum, beş hesap türüyle ölçüldü: 320, 360, 640, 768 ve 1280 px, açık ve koyu tema, iki kat büyük yazı. Ölçüm üretim derlemesi, sahte Supabase ve Edge ile yapıldı; erişilebilirlik denetimi için projede zaten kurulu olan axe-core kullanıldı, yeni paket eklenmedi.
+- Bulunan yedi sorun ve sorun çıkmayan konular `CALISMA_PLANI.md` dosyasında. Yalnızca bulunan sorunlar düzeltilir.
+
+## Alt faz 13.2: Telefonda sade menü
+
+Tarih: 29 Aralık 2026
+
+- 768 px'ten dar ekranda üst menü "Menü" düğmesine, panel menüsü "Panel menüsü: (bulunulan bölüm)" düğmesine toplandı. 360 px'te ikisinin yüksekliği 242 px'ten 105 px'e indi. Geniş ekranda menü eskisi gibi satır hâlinde.
+- Açılıp kapanmayı tarayıcının kendi `details` öğesi yapar; JavaScript kapalıyken de çalışır. JavaScript açıkken sayfa değişince, Esc ile, dışarı dokununca ve sekme tuşuyla çıkınca kapanır.
+- Alt sayfalarda da bölüm işaretlenir (örneğin talep detayında "Talepler"). Okunmamış sayısı kapalı menüde de görünür ve yine tek istekle yenilenir.
+- JavaScript kapalıyken listelerin neden gelmediği panelde yazar.
+
+## Alt faz 13.3: Formlarda gönderimden sonra odak
+
+Tarih: 29 Aralık 2026
+
+- Giriş, kayıt, parola ve profil formunda gönderimden sonra odak ilk hatalı alana, yoksa sonuç mesajına gider. Önceden sayfanın başına düşüyordu.
+- Talep ve yorum formu aynı işi ayrı ayrı yapıyordu; hepsi ortak `useResultFocus` kullanıyor.
+- Hata ekranında "Tekrar dene" denince odak sayfa içeriğinde kalır.
+
+## Alt faz 13.4: Yükleniyor işaretleri ve küçük eksikler
+
+Tarih: 29 Aralık 2026
+
+- `loading.tsx` konamayan sayfalara giden bağlantılarda (Talepler, Kullanıcılar, Denetim kaydı, talep detayı, sayfa düğmeleri) sayfa gelene kadar küçük bir işaret yanıp söner; süzgeç düğmesi "Süzülüyor…" yazar. 404 kodları değişmedi.
+- Bildirimler sayfasına `loading.tsx` eklendi: her role açık olduğu için 404 kodunu etkilemez.
+- Ana sayfadaki "talep oluşturma yakında açılacak" yazısı kalktı; yerine kayıt, giriş veya panel düğmesi geldi.
+- Tekrarlanan bildirim formları artık ekran okuyucuda ayrı bölge sayılmıyor. Kısa adlı bağlantıların dokunma alanı en az 44 px.
+
+## Alt faz 13.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 39 sayfa ve durum; 320-1280 px, açık ve koyu tema | yatay taşma, 44 px'ten küçük alan ve bozuk başlık sırası yok |
+| 1280 px'te %200 yakınlaştırmanın karşılığı (640 px) ve 360 px'te iki kat büyük yazı | yatay taşma yok; onay penceresi sığıyor ve kayıyor |
+| axe-core (WCAG 2.2 A ve AA, iyi uygulamalar) | ihlal yok; yalnızca menüdeki süs oku elle bakılacak diye işaretlendi, ekran okuyucudan gizli |
+| Yalnızca klavye: menüler, giriş, talep açma, yorum, kapatma ve rol penceresi | tamamlandı; pencere kapanınca odak düğmeye döndü |
+| Hatalı alan | mesaj alana bağlı, odak alanda |
+| JavaScript kapalı | iki menü de açılıp kapandı, bağlantılar çalıştı |
+| Yavaş bağlantı | her geçişte işaret veya iskelet göründü |
+| Veritabanı hatası (10 ayrı istek) | genel hata ekranı; tablo adı veya hata kodu sızmadı, "Tekrar dene" çalıştı |
+| Yetkisiz adresler ve başkasının talebi | HTTP 404 |
+| Hareket azaltma | animasyon çalışmadı |
+| CSP | değişmedi, ihlal oluşmadı |
+
+Sınır: Denemeler Edge ile yapıldı. Gerçek telefonda ve gerçek ekran okuyucuyla denenmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 760 test geçti (9'u yeni) |
+
+13.2, 13.3 ve 13.4 aynı çalışmada yazıldı; kontroller üçünün birleşik hâlinde çalıştırıldı, her commit'te ayrıca tekrarlanmadı.
+
+## Alt faz 13.6: Birleştirme, Faz 13 tamam
+
+Tarih: 29 Aralık 2026
+
+- Bu fazda veritabanı değişmedi; migration yok. Yetki, RLS ve sunucu denetimleri de değişmedi. Yeni paket eklenmedi.
+- Faz 13 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek telefon ve ekran okuyucuyla deneme, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15), gerçek hesapla deneme, Upstash hesabı, `npm audit` onayı.

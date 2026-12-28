@@ -1,17 +1,20 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useId, useRef } from "react";
 import { buttonClass } from "@/components/ui/button-class";
 import { TextField } from "@/components/ui/text-field";
+import { useResultFocus } from "@/components/ui/use-result-focus";
 import { updateProfile } from "./actions";
 
 export function ProfileForm({ fullName }: { fullName: string }) {
   const id = useId();
+  const form = useRef<HTMLFormElement>(null);
   const [state, submit, pending] = useActionState(updateProfile, {});
+  useResultFocus(form, state, pending);
   return (
-    <form action={submit} noValidate className="flex flex-col gap-4">
+    <form ref={form} action={submit} noValidate className="flex flex-col gap-4">
       {state.message && (
-        <p role="alert" className="rounded-control border border-destructive p-3 text-destructive">
+        <p role="alert" tabIndex={-1} data-message className="rounded-control border border-destructive p-3 text-destructive">
           {state.message}
         </p>
       )}
@@ -28,8 +31,11 @@ export function ProfileForm({ fullName }: { fullName: string }) {
       <button type="submit" disabled={pending} className={`${buttonClass} disabled:opacity-60`}>
         {pending ? "Kaydediliyor…" : "Kaydet"}
       </button>
-      {/* Bölge hep sayfada durur; ekran okuyucu içine yazılan metni böyle duyurur. */}
-      <p role="status">{state.saved && !pending ? "Profilin kaydedildi." : ""}</p>
+      {state.saved && !pending && (
+        <p role="status" tabIndex={-1} data-message className="rounded-control border border-border p-3">
+          Profilin kaydedildi.
+        </p>
+      )}
     </form>
   );
 }

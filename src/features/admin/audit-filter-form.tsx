@@ -1,6 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
-import { buttonClass } from "@/components/ui/button-class";
+import { FilterButton } from "@/components/ui/filter-button";
 import { SelectField, TextField } from "@/components/ui/text-field";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import type { TeamMember } from "@/features/requests/team-requests";
@@ -35,9 +35,7 @@ export function AuditFilterForm({ filter, members }: { filter: AuditFilter; memb
         <TextField key={`bitis-${to}`} id="suzgec-bitis" name="bitis" type="date" label="Son gün" defaultValue={to} />
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" className={buttonClass}>
-          Süz
-        </button>
+        <FilterButton />
         {(action || actor || from || to) && (
           <Link href={auditHref()} className={textLinkClass}>
             Süzgeci temizle

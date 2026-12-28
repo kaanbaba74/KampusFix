@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
-import { buttonClass } from "@/components/ui/button-class";
+import { FilterButton } from "@/components/ui/filter-button";
+import { LinkPending } from "@/components/ui/link-pending";
 import { Pager } from "@/components/ui/pager";
 import { SelectField } from "@/components/ui/text-field";
 import { textLinkClass } from "@/components/ui/text-link-class";
@@ -38,9 +39,7 @@ export default async function UsersPage({
             </option>
           ))}
         </SelectField>
-        <button type="submit" className={buttonClass}>
-          Süz
-        </button>
+        <FilterButton />
       </Form>
       {/* key: süzgeç veya sayfa değişince iskelet yeniden gösterilir. */}
       <Suspense key={userListHref(filter)} fallback={<TimelineSkeleton label="Kullanıcılar yükleniyor" />}>
@@ -71,6 +70,7 @@ async function UserList({ filter, viewerId }: { filter: UserFilter; viewerId: st
             <Link href={userHref(user.id)} prefetch={false} className={`${textLinkClass} max-w-full font-semibold wrap-anywhere`}>
               {user.full_name ?? "Adı girilmemiş"}
               {user.id === viewerId && " (sen)"}
+              <LinkPending />
             </Link>
             <p className="max-w-full text-sm wrap-anywhere">
               {user.email}
