@@ -16,6 +16,8 @@ export function limitLifetime(options: CookieOptions): CookieOptions {
   return options.maxAge ? { ...options, maxAge: maxIdleSeconds } : options;
 }
 
+export const isSessionCookie = (name: string) => /^sb-.+-auth-token(?:\.\d+)?$/.test(name);
+
 export function hasSessionCookie(cookies: { name: string }[]) {
-  return cookies.some(({ name }) => /^sb-.+-auth-token(?:\.\d+)?$/.test(name));
+  return cookies.some(({ name }) => isSessionCookie(name));
 }

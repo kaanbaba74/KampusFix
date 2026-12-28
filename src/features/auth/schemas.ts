@@ -15,4 +15,11 @@ const newPassword = z
   .min(minPasswordLength, { error: `Parola en az ${minPasswordLength} karakter olmalı.` })
   .refine((value) => new TextEncoder().encode(value).length <= 72, { error: "Parola çok uzun; daha kısa bir parola seç." });
 
+// Girişte uzunluk kuralı söylenmez; yalnızca boş ve aşırı uzun değer elenir.
+const currentPassword = z
+  .string({ error: "Parolanı yaz." })
+  .min(1, { error: "Parolanı yaz." })
+  .max(1000, { error: "Parola çok uzun." });
+
+export const signInSchema = z.object({ email, password: currentPassword });
 export const signUpSchema = z.object({ email, password: newPassword });

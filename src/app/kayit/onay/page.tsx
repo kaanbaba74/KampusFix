@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { buttonClass } from "@/components/ui/button-class";
 import { AuthPage } from "@/features/auth/auth-page";
 
 export const metadata: Metadata = { title: "E-posta onayı" };
@@ -21,6 +23,9 @@ export default async function SignUpConfirmedPage({
           onaylamadıysan aynı adresle yeniden kayıt olup yeni bağlantı iste.
         </p>
       )}
+      <Link href="/giris" className={buttonClass}>
+        Giriş yap
+      </Link>
     </AuthPage>
   );
 }

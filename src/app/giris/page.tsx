@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { signIn } from "@/features/auth/actions";
+import { AuthForm } from "@/features/auth/auth-form";
+import { AuthPage, textLinkClass } from "@/features/auth/auth-page";
+import { getCurrentUser } from "@/lib/auth";
+
+export const metadata: Metadata = { title: "Giriş yap" };
+
+// Adresteki değer yalnızca bu listeden metin seçer; kendisi sayfaya yazılmaz.
+const notices = new Map([
+  ["giris-gerekli", "Bu sayfayı görmek için giriş yap. Daha önce giriş yaptıysan oturumunun süresi dolmuş olabilir."],
+  ["cikis", "Çıkış yaptın."],
+]);
+
+export default async function SignInPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  if (await getCurrentUser()) redirect("/panel");
+  const notice = notices.get(String((await searchParams).durum));
+
+  return (
+    <AuthPage title="Giriş yap">
+      {notice && (
+        <p role="status" className="rounded-control border border-border bg-card p-3 text-card-foreground">
+          {notice}
+        </p>
+      )}
+      <AuthForm
+        action={signIn}
+        submitLabel="Giriş yap"
+        fields={[
+          { name: "email", label: "E-posta", autoComplete: "email" },
+          { name: "password", label: "Parola", autoComplete: "current-password" },
+        ]}
+      />
+      <p>
+        Hesabın yok mu?{" "}
+        <Link href="/kayit" className={textLinkClass}>
+          Kayıt ol
+        </Link>
+      </p>
+    </AuthPage>
+  );
+}

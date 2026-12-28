@@ -372,3 +372,19 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 155 test geçti |
+
+## Alt faz 5.4: Giriş, çıkış ve korumalı sayfa
+
+Tarih: 28 Aralık 2026
+
+- `/giris`, menüde "Çıkış yap" ve korumalı `/panel`. Panel yalnızca hesabı gösterir, içeriği Faz 7'de.
+- `src/lib/auth.ts`: `requireUser()` kimliği her istekte `supabase.auth.getUser()` ile doğrular. `proxy.ts` yalnızca ilk filtredir.
+- Hesap yok, parola yanlış ve e-posta onaysız durumları aynı mesajı verir.
+- Çıkış yalnızca o cihazdaki oturumu kapatır. Supabase'e ulaşılamasa da tarayıcıdaki çerez silinir.
+- Supabase'e ulaşılamazsa kullanıcı çıkış yapmış sayılmaz; hata sayfası açılır.
+- Uzaktan iptal edilen oturumda korumalı sayfa hemen kapanır, ama menüde "Panel" bağlantısı token'ın süresi dolana kadar kalabilir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 168 test geçti: süresi dolan, iptal edilen ve içeriği değiştirilen oturum dahil |

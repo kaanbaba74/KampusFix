@@ -4,6 +4,8 @@ export const authMessages = {
   tooManyRequests: "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
   unavailable: "Şu anda işlem yapılamıyor. Biraz sonra tekrar dene.",
   weakPassword: "Bu parola kolay tahmin edilebilir. Daha uzun veya farklı bir parola seç.",
+  // Hesap yok, parola yanlış ve e-posta onaysız durumlarında aynı metin
+  signInFailed: "E-posta veya parola hatalı. Yeni kayıt olduysan önce e-postandaki onay bağlantısına tıkla.",
   signUpDone:
     "İsteğini aldık. Bu adresle onaylanmış bir hesap yoksa birkaç dakika içinde bir onay bağlantısı gelecek. " +
     "Gelmezse istenmeyen klasörüne bak. Hesabın zaten varsa giriş yap veya parolanı sıfırla.",
