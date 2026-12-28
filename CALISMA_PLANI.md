@@ -47,7 +47,7 @@ Branch: `phase/05-auth`. 5.1-5.6 Supabase panelinde işlem gerektirmez.
 - [x] 5.4 Giriş, çıkış, `requireUser()`, korumalı `/panel` sayfası, menü (28.12.2026)
 - [x] 5.5 Parola sıfırlama (29.12.2026)
 - [x] 5.6 Uzak kontrol komutunun genişletilmesi ve yerel kabul testi (29.12.2026)
-- [ ] 5.7 **Kullanıcı:** Supabase panel ayarları, `.env.local` içine `SITE_URL`, migration onayı; ardından gerçek projede deneme
+- [x] 5.7 **Kullanıcı:** Supabase panel ayarları, `.env.local` içine `SITE_URL`, migration onayı; ardından gerçek projede deneme (29.12.2026)
 
 Kararlar:
 - Bütün auth işlemleri sunucuda yapılır ve oturum çerezi `httpOnly` olur. Tarayıcı Supabase'e bağlanmadığı için ayrı bir tarayıcı istemcisi yazılmaz ve CSP değişmez.
@@ -66,7 +66,7 @@ Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkar�
 | 3 | Secret taramasının CI'da çalışması için private GitHub deposu |
 | 4-6 | Supabase hesabı ve projesi; anahtarları kullanıcı `.env.local` dosyasına kendisi yazar |
 | 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor) |
-| 16 | Vercel hesabı, gerekirse alan adı, danışman onayı |
+| 16 | E-posta göndermek için SMTP hesabı, Vercel hesabı, gerekirse alan adı, danışman onayı |
 
 ## İncelemede bulunan tutarsızlıklar (henüz düzeltilmedi)
 - `YAPILANLAR.md` Node 24.22.3 kuruldu diyor; 28.12.2026'da bu bilgisayarda Node bulunamadı. Aynı gün kuruldu ve Faz 1 yeniden doğrulandı (çözüldü).

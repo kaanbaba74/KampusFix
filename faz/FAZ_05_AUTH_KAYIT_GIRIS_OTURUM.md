@@ -18,7 +18,7 @@
 - [x] Service-role anahtarı hiçbir istemci koduna girmiyor.
 
 ## Kabul kriterleri
-- [ ] Kayıt/giriş/çıkış ve oturum süresi senaryoları test edilmiş.
+- [x] Kayıt/giriş/çıkış ve oturum süresi senaryoları test edilmiş.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

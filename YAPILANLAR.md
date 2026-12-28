@@ -425,7 +425,7 @@ Tarih: 29 Aralık 2026
 
 Kalan: 5.7. Gerçek Supabase'de kayıt, e-posta ve trigger henüz denenmedi; migration uygulanmadı.
 
-## Alt faz 5.7: Gerçek Supabase projesi (sürüyor)
+## Alt faz 5.7: Gerçek Supabase projesi, Faz 5 tamam
 
 Tarih: 29 Aralık 2026
 
@@ -437,6 +437,12 @@ Tarih: 29 Aralık 2026
 | `migration list --remote` | dört migration yerelde ve uzakta aynı |
 | Uzak trigger sorgusu (salt okunur) | trigger etkin, `search_path` boş, `anon` ve `authenticated` fonksiyonu çalıştıramıyor |
 | `db advisors --remote` | sorun yok |
-| `npm run db:check` | 11 test geçti; projede henüz profil yok |
+| `npm run db:check` | 11 test geçti (bir gerçek hesapla da) |
+| Kullanıcı denemesi, üretim derlemesi, gerçek e-posta: kayıt, onay, giriş | geçti; hesap `student` rolüyle açıldı |
+| Kullanıcı denemesi: parola sıfırlama ve yeni parolayla giriş | geçti; sonrasında tek açık oturum var, eskileri kapandı |
 
-Kalan (kullanıcı): panelde Site URL, Redirect URLs ve en kısa parola 10; `.env.local` içine `SITE_URL`. Ardından gerçek kayıt, onay, giriş ve parola sıfırlama denemesi.
+- Panelde Site URL ve Redirect URLs, `.env.local` içinde `SITE_URL` ayarlandı. En kısa parola (10) panelde kullanıcı tarafından ayarlandı, uzaktan denetlenmedi; uygulama bu kuralı kendisi de uygular.
+- Oturum süresinin dolması gerçek projede beklenmedi; sahte sunucuyla otomatik test edildi.
+- Hazır e-posta servisi yalnızca proje ekibine gönderir. Gerçek öğrenciler için Faz 16'dan önce kendi SMTP'miz gerekir.
+
+Açık: `npm audit` kullanıcı onayı bekliyor. Branch GitHub'a gönderilmedi ve `main`'e birleştirilmedi. Faz 6 kullanıcı onayını bekliyor.
