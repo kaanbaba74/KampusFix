@@ -743,3 +743,24 @@ Deneme üretim derlemesi, sahte Supabase, sahte sayaç servisi ve uydurma hesapl
 | Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` | yok |
 | Paket dosyaları | değişmedi |
 | `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
+
+## Alt faz 8.7: Gerçek Supabase projesi, Faz 8 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama öncesi | yalnızca yeni migration bekliyordu |
+| `migration list --remote` | sekiz migration yerelde ve uzakta aynı |
+| `npm run db:check` | 14 test geçti (biri yeni kolon için) |
+| Uzak yetki sorgusu (salt okunur) | öğrenci yalnızca beş form alanını ve `submission_id` yazabilir; günlük sınır trigger'ı ve benzersiz indeks etkin, `anon` yetkisiz |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti (env değerleri boşken, 419 test) |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Gerçek hesapla talep açma | yapılmadı; form sahte sunucuyla, veritabanı kuralları yerel PostgreSQL'de test edildi |
+| Gerçek Upstash servisi | denenmedi; hesap yok, bellek sayacı devrede |
+
+Açık: Upstash hesabı (yayından önce gerekli), ilk admin ataması, `npm audit` onayı.
+
+Faz 8 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).

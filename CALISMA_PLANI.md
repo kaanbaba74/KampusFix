@@ -99,7 +99,7 @@ Branch: `phase/08-talep-olusturma`. Yeni paket gerekmiyor: sayaç servisine `fet
 - [x] 8.4 Talep kaydı: sunucuda rol, alan ve sınır denetimi; çift gönderimde tek talep (29.12.2026)
 - [x] 8.5 Talep formu: istemci doğrulaması, erişilebilir hata ve başarı bildirimi (29.12.2026)
 - [x] 8.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
-- [ ] 8.7 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
+- [x] 8.7 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Kararlar:
 - Sayaç servisi (Upstash) yoksa veya yanıt vermezse istekler ne sınırsız kalır ne de tümden durur: aynı sınırlar sunucunun belleğinde sayılır. Tümden durdurmak küçük bir arızada herkesi dışarıda bırakırdı. Bellek sayacı her sunucu kopyasında ayrıdır; talepte asıl güvence veritabanındaki günlük sınırdır, girişte Supabase'in kendi sınırlarıdır.
@@ -114,7 +114,7 @@ Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkar�
 |---|---|
 | 3 | Secret taramasının CI'da çalışması için private GitHub deposu |
 | 4-6 | Supabase hesabı ve projesi; anahtarları kullanıcı `.env.local` dosyasına kendisi yazar |
-| 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor); hesap açılana kadar yedek sayaç çalışır |
+| 8 | Rate limit için Upstash hesabı (`.env.example` bunu öngörüyor); hesap açılana kadar yedek sayaç çalışır, yayından (Faz 16) önce açılmalı |
 | 16 | E-posta göndermek için SMTP hesabı, Vercel hesabı, gerekirse alan adı, danışman onayı |
 
 ## İncelemede bulunan tutarsızlıklar (henüz düzeltilmedi)
