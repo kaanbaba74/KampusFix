@@ -1212,3 +1212,10 @@ Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstas
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 751 test geçti |
+
+## Alt faz 13.1: Ölçüm ve sorun listesi
+
+Tarih: 29 Aralık 2026
+
+- 39 sayfa ve durum, beş hesap türüyle ölçüldü: 320, 360, 640, 768 ve 1280 px, açık ve koyu tema, iki kat büyük yazı. Ölçüm üretim derlemesi, sahte Supabase ve Edge ile yapıldı; erişilebilirlik denetimi için projede zaten kurulu olan axe-core kullanıldı, yeni paket eklenmedi.
+- Bulunan yedi sorun ve sorun çıkmayan konular `CALISMA_PLANI.md` dosyasında. Yalnızca bulunan sorunlar düzeltilir.
