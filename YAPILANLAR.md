@@ -926,3 +926,33 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 589 test geçti |
+
+## Alt faz 10.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: liste, detay, açılan fotoğraf (öğrenci); 360 px detay (personel, yönetici) | yatay taşma ve 44 px'ten küçük alan yok |
+| Başkasının, olmayan ve bozuk kimlikli talep | aynı sayfa, HTTP 404 |
+| Oturumsuz | girişe yönlendirme |
+| Formdaki talep numarasını başkasınınkiyle değiştirme, sahte yazar ekleme | yorum yazılmadı |
+| Boş yorum | sunucuya gitmedi, odak hatalı alana geldi |
+| HTML içeren yorum | düz metin göründü |
+| Art arda üç tıklama | tek yorum |
+| Veritabanı hatası | yazılan metin korundu |
+| 15 dakikada 16. yorum | reddedildi |
+| Kapalı talep | form yok, açıklama var |
+| Öğrencinin sayfa kaynağı | personelin adı ve numarası, öncelik değişikliği yok |
+| Personel ve yönetici geçmişi | personel kısıtlı, yönetici adla ve öncelik değişikliğiyle görür |
+| CSP | `unsafe-eval` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketinde gizli anahtar adı | yok |
+
+Belgeler: `docs/DATABASE.md` (geçişler, okuma fonksiyonları, kişi numarası kuralı) ve `docs/SECURITY.md`. `npm run db:check` yeni kolon ve fonksiyonları da denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 589 test geçti |

@@ -4,20 +4,20 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Talep detay sayfasını oluştur; yalnızca yetkili kullanıcı erişsin.
-- [ ] Yorum ekleme ve listeleme akışını kur.
-- [ ] Yorum metnini sunucuda doğrula ve uzunluk sınırı uygula.
-- [ ] Durum değişikliklerini izinli geçiş tablosuna bağla.
-- [ ] Durum geçmişini zaman, aktör ve değişen alanlarla kaydet.
-- [ ] Yorum ve durum geçmişini sayfalı yükle.
+- [x] Talep detay sayfasını oluştur; yalnızca yetkili kullanıcı erişsin.
+- [x] Yorum ekleme ve listeleme akışını kur.
+- [x] Yorum metnini sunucuda doğrula ve uzunluk sınırı uygula.
+- [x] Durum değişikliklerini izinli geçiş tablosuna bağla.
+- [x] Durum geçmişini zaman, aktör ve değişen alanlarla kaydet.
+- [x] Yorum ve durum geçmişini sayfalı yükle.
 
 ## Güvenlik kapısı
-- [ ] Kullanıcı yetkisi olmayan talebe yorum ekleyemiyor.
-- [ ] Öğrenci personel notlarını göremiyor (özellik varsa).
-- [ ] İzin verilmeyen durum geçişi reddediliyor.
+- [x] Kullanıcı yetkisi olmayan talebe yorum ekleyemiyor.
+- [x] Öğrenci personel notlarını göremiyor (özellik varsa).
+- [x] İzin verilmeyen durum geçişi reddediliyor.
 
 ## Kabul kriterleri
-- [ ] Talep detay, yorum ve geçmiş akışı uçtan uca çalışıyor.
+- [x] Talep detay, yorum ve geçmiş akışı uçtan uca çalışıyor.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

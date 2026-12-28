@@ -48,6 +48,7 @@ erDiagram
         uuid request_id FK
         uuid author_id FK "boş olabilir"
         text body
+        uuid submission_id "formun gönderim numarası, boş olabilir"
         timestamptz created_at
     }
     audit_log {
@@ -99,7 +100,7 @@ Hesap silmek serbest metindeki ve fotoğraftaki kişisel veriyi temizlemez. Aç�
 
 ## Erişim
 
-Beş tabloda da RLS açık. Burada yazmayan her işlem reddedilir. `anon` (giriş yapmamış) hiçbir tabloya erişemez.
+Bütün tablolarda RLS açık. Burada yazmayan her işlem reddedilir. `anon` (giriş yapmamış) hiçbir tabloya erişemez.
 
 | Tablo | İşlem | `student` | `staff` | `admin` |
 |---|---|---|---|---|
@@ -123,9 +124,33 @@ Beş tabloda da RLS açık. Burada yazmayan her işlem reddedilir. `anon` (giri�
 - **Alan:** Hangi alanın yazılacağına kolon yetkisi karar verir. `created_by` ve `author_id` istekte gönderilirse istek reddedilir; değerleri oturumdan yazılır.
 - **Çift gönderim:** Bir kullanıcı aynı `submission_id` ile ikinci talep açamaz (benzersiz indeks, hata `23505`).
 - **Günlük sınır:** Bir kullanıcı kendi oturumuyla 24 saatte en çok 20 talep açar (trigger, hata `PT429`). Uygulamanın kısa süreli sınırı bundan ayrıdır; ayrıntısı `docs/SECURITY.md` içindedir. Sunucu anahtarı sınıra girmez.
+- **Yorum:** Aynı kişi aynı `submission_id` ile ikinci yorum ekleyemez (`23505`). Kapalı talebe kimse yorum yazamaz (`PT409`). Öğrenci 24 saatte en çok 100 yorum yazar (`PT429`).
+- **Kişi numarası:** `requests.assigned_to` ve `request_comments.author_id` kullanıcı oturumuyla okunamaz; öğrenci personeli ayırt edemesin diye. Kolon yetkisi role göre ayrılamadığı için bu personel ve admin oturumunda da geçerlidir. Atanan kişiyi personele göstermek için ayrı bir fonksiyon veya görünüm gerekir (Faz 11).
 - **Atama:** Talep yalnızca `staff` veya `admin` rolündeki kişiye atanabilir.
 - **Sunucu anahtarı (`service_role`):** RLS'yi atlar. Yine de `profiles` tablosuna yazamaz, `audit_log` kayıtlarını değiştiremez ve silemez.
 - Yetki veya politika eklenince `tests/db/security.test.ts` içindeki liste de değiştirilir.
+
+## Durum geçişleri
+
+İzinli geçişler `private.request_status_transitions` tablosundadır; uygulamadaki karşılığı `src/features/requests/status-transitions.ts`, test ikisini karşılaştırır. Başka geçiş `23514` hatası alır; sunucu anahtarı ve SQL Editor için de böyledir.
+
+| Şu anki durum | Geçebileceği durum |
+|---|---|
+| `new` | `progress`, `closed` |
+| `progress` | `resolved`, `closed` |
+| `resolved` | `progress`, `closed` |
+| `closed` | `progress` (yanlış kapatmayı düzeltmek için) |
+
+## Yorum ve geçmiş okuma
+
+Uygulama bunları tablolardan değil iki fonksiyondan okur. İkisi de talebi göremeyene boş döner, yeniden eskiye sıralar ve bir istekte en çok 51 satır verir.
+
+| Fonksiyon | `student` | `staff` | `admin` |
+|---|---|---|---|
+| `get_request_comments` | yazar "kendisi" veya "ekip", ad yok | ek olarak çalışanların adı | herkesin adı |
+| `get_request_history` | yalnızca durum değişikliği, ad yok | `student` ile aynı, kendi işlemi "kendisi" | durum, öncelik ve atama, kişi adıyla |
+
+Hesabı silinen personel öğrenciye yine "ekip" görünür. Personele özel not yoktur: her yorumu talebin sahibi de görür.
 
 ## Fotoğraflar
 
@@ -170,6 +195,7 @@ where id = (select id from auth.users where email = 'ADMİN_E_POSTASI');
 | `request_photos (created_at)` | Temizlik |
 | `request_photos (owner_id)` | Hesap silinince kişi alanını boşaltma |
 | `request_comments (request_id, created_at)` | Talebin yorumları |
+| `request_comments (author_id, submission_id)`, benzersiz | Çift gönderimi engelleme, günlük sayım |
 | `audit_log (record_id, created_at desc)` | Kaydın geçmişi |
 
 ## Yeni migration

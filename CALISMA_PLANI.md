@@ -130,7 +130,7 @@ Branch: `phase/10-talep-detayi`.
 - [x] 10.2 Sunucu: talep detayı, sayfalı yorum ve geçmiş okuma, durum değiştirme (29.12.2026)
 - [x] 10.3 Yorum ekleme: doğrulama, istek sınırı, çift gönderim koruması (29.12.2026)
 - [x] 10.4 Arayüz: detay sayfası, yorumlar, geçmiş; fotoğraf listeden detaya taşınır (29.12.2026)
-- [ ] 10.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [x] 10.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
 - [ ] 10.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
 
 Kararlar:
