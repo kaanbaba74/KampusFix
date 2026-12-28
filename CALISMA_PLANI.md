@@ -8,7 +8,7 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 - [x] 0.2 Node.js 24.22.3 + npm 11.19.1 kuruldu, `npm ci` ve Faz 1 kontrolleri geçti (28.12.2026)
 
 ## Faz 2: Mimari, klasörler ve tasarım temeli
-- [ ] 2.1 Klasör yapısı (`components`, `features`, `types`, `supabase/migrations`) ve `server-only` koruması
+- [x] 2.1 Klasör yapısı (`components`, `features`, `types`, `supabase/migrations`) ve `server-only` koruması (28.12.2026)
 - [ ] 2.2 Tasarım belirteçleri: renk, boşluk, tipografi, odak; açık/koyu tema
 - [ ] 2.3 Ortak layout, mobil öncelikli navigasyon, ana sayfa
 - [ ] 2.4 Hata, yükleniyor ve 404 sayfaları

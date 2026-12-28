@@ -50,4 +50,27 @@ Node.js bu bilgisayarda yoktu. Winget ile `OpenJS.NodeJS.24` paketinden 24.22.3 
 
 Uygulama kodu değişmedi. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor. Git deposu bu kopyada yok, commit yapılmadı.
 
-Faz 2 kullanıcı onayı bekliyor.
+## Alt faz 2.1: Klasör yapısı ve `server-only` koruması
+
+Tarih: 28 Aralık 2026
+
+- Yerel Git deposu kuruldu. Faz 1 `main` branch'ine, alt faz 2.1 `phase/02-mimari-tasarim` branch'ine commit edildi. Git kimliği yalnızca bu depoda tanımlı; uzak depo yok.
+- `src/components`, `src/features`, `src/types`, `supabase/migrations` klasörleri `.gitkeep` ile açıldı.
+- `server-only` için paket eklenmedi; Next.js 16 bu importu derleyicide kendisi denetliyor.
+- `src/lib/server-only.test.ts`: `src` altında gizli `process.env` okuyup `import "server-only"` içermeyen modül varsa test kalır. `NEXT_PUBLIC_*` ve `NODE_ENV` serbesttir.
+- `vitest.config.ts`: `@` ve `server-only` için alias eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| Geçici deneme: `server-only` modülü Client Component'te | build beklendiği gibi hata verdi |
+| Geçici deneme: aynı modül Server Component'te | build geçti |
+| `npm ci` | geçti |
+| `npm run lint` | geçti |
+| `npm run build` | geçti |
+| `npm run typecheck` | geçti |
+| `npm test` | 4 test geçti |
+| `npm audit` | 0 açık |
+
+Deneme dosyaları silindi. Henüz gizli env okuyan modül yok; koruma Faz 3'teki `env.ts` ile fiilen kullanılacak. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor.
+
+Alt faz 2.2 kullanıcı onayı bekliyor.
