@@ -691,3 +691,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 399 test geçti |
+
+## Alt faz 8.4: Talep kaydı
+
+Tarih: 29 Aralık 2026
+
+- `src/features/requests/actions.ts`: `createRequest` önce öğrenci rolünü denetler, sonra formu doğrular, sonra isteği sayar ve kaydeder. Sahip, durum ve atama istekten okunmaz.
+- Formda olmayan alan (`created_by`, `status`, `assigned_to`, `role` gibi) gelirse istek reddedilir ve veritabanına ulaşmaz.
+- Aynı form aynı anda veya art arda gönderilirse tek talep açılır, hepsi başarı görür. Aynı numarayla farklı içerik gelirse kullanıcı uyarılır ve yeni numarayla yeniden gönderebilir.
+- 15 dakikada en çok 5 talep. Sınıra takılan, geçersiz veya hata alan gönderimde yazılanlar korunur. Loga talep içeriği yazılmaz.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 419 test geçti |
