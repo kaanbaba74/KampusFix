@@ -30,8 +30,9 @@ describe("denetim kaydı ve rol değişikliği", () => {
   };
   const roleOf = async (tx: Transaction, id: string) =>
     (await tx.query<{ role: string }>("select role from public.profiles where id = $1", [id])).rows[0].role;
-  const changeRole = (tx: Transaction, actor: string | null, target: string | null, role: string | null) =>
-    tx.query("select public.change_user_role($1, $2, $3)", [actor, target, role]);
+  const roles: Record<string, string> = { [student]: "student", [staff]: "staff", [admin]: "admin", [otherAdmin]: "admin" };
+  const changeRole = (tx: Transaction, actor: string | null, target: string, role: string | null, expected: string | null = roles[target] ?? "student") =>
+    tx.query("select public.change_user_role($1, $2, $3, $4)", [actor, target, expected, role]);
 
   it("personelin her değişikliği kendi adıyla kaydedilir, talep metni yazılmaz", async () => {
     await scenario(async (tx, id) => {
@@ -90,7 +91,7 @@ describe("denetim kaydı ve rol değişikliği", () => {
       ["denetim kaydını silemez", "delete from public.audit_log"],
       [
         "rol değiştirme işlemini doğrudan çağıramaz",
-        `select public.change_user_role('${admin}', '${student}', 'admin')`,
+        `select public.change_user_role('${admin}', '${student}', 'student', 'admin')`,
       ],
     ])("%s", async (_name, sql) => {
       await scenario(async (tx) => {
@@ -125,6 +126,40 @@ describe("denetim kaydı ve rol değişikliği", () => {
       await tx.exec("set local role service_role");
       await expect(changeRole(tx, actor, target, role)).rejects.toThrow(message);
     });
+  });
+
+  it("rol bu arada değiştiyse üzerine yazılmaz, kayıt da düşmez", async () => {
+    await scenario(async (tx) => {
+      await tx.exec("set local role service_role");
+      await changeRole(tx, admin, student, "staff");
+      await tx.exec("savepoint once");
+      await expect(changeRole(tx, otherAdmin, student, "admin")).rejects.toMatchObject({ code: "PT409" });
+      await tx.exec("rollback to once");
+      expect(await roleOf(tx, student)).toBe("staff");
+      expect(await auditOf(tx, student)).toHaveLength(1);
+    });
+  });
+
+  it("görülen rol boş gönderilemez", async () => {
+    await scenario(async (tx) => {
+      await tx.exec("set local role service_role");
+      await expect(changeRole(tx, admin, student, "staff", null)).rejects.toThrow(/eksik bilgi/);
+    });
+  });
+
+  it("e-postası onaylanmamış hesaba yetki verilmez, yetkisi geri alınabilir", async () => {
+    await scenario(async (tx) => {
+      await tx.query("update auth.users set email_confirmed_at = null where id in ($1, $2)", [student, staff]);
+      await tx.exec("set local role service_role");
+      await changeRole(tx, admin, staff, "student");
+      expect(await roleOf(tx, staff)).toBe("student");
+      await expect(changeRole(tx, admin, student, "staff")).rejects.toMatchObject({ code: "PT412" });
+    });
+  });
+
+  it("çakışma korumasız eski işlem kaldırıldı", async () => {
+    const { rows } = await db.query("select pronargs from pg_proc where proname = 'change_user_role'");
+    expect(rows).toEqual([{ pronargs: 4 }]);
   });
 
   it("yetkisi alınan admin artık rol değiştiremez", async () => {

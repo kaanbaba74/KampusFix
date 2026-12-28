@@ -17,6 +17,7 @@ const limits = {
   createRequest: { account: 5 },
   uploadPhoto: { account: 10 },
   addComment: { account: 15 },
+  confirmPassword: { account: 10 },
 } satisfies Record<string, { ip?: number; account?: number; ipAndAccount?: number }>;
 
 export type RateLimitedAction = keyof typeof limits;

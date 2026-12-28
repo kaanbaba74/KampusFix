@@ -22,7 +22,7 @@ const supabaseBase = `
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
   create role supabase_auth_admin nologin noinherit;
   create schema auth;
-  create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb, raw_app_meta_data jsonb);
+  create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb, raw_app_meta_data jsonb, email_confirmed_at timestamptz);
   grant usage on schema auth to supabase_auth_admin, anon, authenticated, service_role;
   create function auth.uid() returns uuid language sql stable as $$
     select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub', '')::uuid
@@ -62,7 +62,7 @@ export async function inRollback(db: PGlite, run: (tx: Transaction) => Promise<v
 export const userId = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 
 export async function addUser(tx: Transaction, n: number, role = "student") {
-  await tx.query("insert into auth.users (id, email) values ($1, $2)", [userId(n), `kisi${n}@example.test`]);
+  await tx.query("insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())", [userId(n), `kisi${n}@example.test`]);
   // Profili kayıt trigger'ı açar.
   await tx.query("update public.profiles set full_name = $2, role = $3 where id = $1", [userId(n), `Kişi ${n}`, role]);
   return userId(n);

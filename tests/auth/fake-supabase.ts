@@ -32,6 +32,7 @@ export type FakeComment = {
   submission_id: string | null;
   created_at: string;
 };
+/** request_id: değişen kaydın kimliği; rol değişikliğinde kişinin kimliği */
 type FakeChange = { request_id: string; actor_id: string | null; action: string; from: string | null; to: string | null; created_at: string };
 
 export type FakeNotification = {
@@ -418,6 +419,58 @@ export async function startFakeSupabase(port = 0) {
       const limit = new Date(Date.now() - 3_600_000).toISOString();
       const linked = requests.map(({ photo_id }) => photo_id);
       return send(200, photos.filter(({ id, created_at }) => created_at < limit && !linked.includes(id)).map(({ id }) => id));
+    }
+    if (path === "/rest/v1/rpc/get_users") {
+      const viewer = current()?.userId;
+      if (!viewer) return fail(401, "42501");
+      if (roles.get(viewer) !== "admin") return send(200, []);
+      const rows = [...users.values()]
+        .filter(({ id }) => roles.has(id) && (!body.only_id || body.only_id === id) && (!body.only_role || body.only_role === roles.get(id)))
+        .reverse()
+        .slice(body.skip_rows, body.skip_rows + body.take_rows)
+        .map(({ id, email, confirmed }) => ({
+          id, full_name: names.get(id) ?? null, email, email_confirmed: confirmed, role: roles.get(id), created_at: "2026-09-14T09:00:00Z",
+        }));
+      return send(200, rows);
+    }
+    if (path === "/rest/v1/rpc/get_audit_log") {
+      const viewer = current()?.userId;
+      if (!viewer) return fail(401, "42501");
+      if (roles.get(viewer) !== "admin") return send(200, []);
+      const day = (time: string) => new Date(Date.parse(time) + 3 * 3_600_000).toISOString().slice(0, 10);
+      const rows = history
+        .map((change, id) => ({ ...change, id }))
+        .filter(({ action }) => !body.only_action || action === body.only_action)
+        .filter(({ actor_id }) => !body.only_actor || actor_id === body.only_actor)
+        .filter(({ created_at }) => (!body.from_day || day(created_at) >= body.from_day) && (!body.to_day || day(created_at) <= body.to_day))
+        .reverse()
+        .slice(body.skip_rows, body.skip_rows + body.take_rows)
+        .map(({ id, created_at, action, request_id, from, to, actor_id }) => {
+          const found = requests.find((row) => row.id === request_id);
+          return {
+            id, created_at, action, record_id: request_id, target_name: found?.title ?? names.get(request_id) ?? null,
+            target_exists: Boolean(found) || roles.has(request_id), old_value: from, new_value: to,
+            actor_id, actor_name: (actor_id && names.get(actor_id)) ?? null,
+          };
+        });
+      return send(200, rows);
+    }
+    if (path === "/rest/v1/rpc/change_user_role") {
+      state.rpcCalls.push({ path, body, apikey: request.headers.apikey });
+      if (!isServer) return fail(403, "42501");
+      const { actor_id, target_id, expected_role, new_role } = body;
+      if (roles.get(actor_id) !== "admin") return fail(403, "42501");
+      if (actor_id === target_id) return fail(400, "23514");
+      if (!roles.has(target_id)) return fail(400, "P0002");
+      if (roles.get(target_id) !== expected_role) return fail(409, "PT409");
+      if (new_role !== "student" && !byId(target_id).confirmed) return fail(412, "PT412");
+      if (new_role !== expected_role) {
+        const change = { request_id: target_id, actor_id, action: "profile.role_changed", from: expected_role, to: new_role };
+        history.push({ ...change, created_at: new Date().toISOString() });
+      }
+      roles.set(target_id, new_role);
+      response.writeHead(204);
+      return response.end();
     }
     if (path.startsWith("/rest/v1/rpc/")) {
       state.rpcCalls.push({ path, body, apikey: request.headers.apikey });

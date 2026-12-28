@@ -1118,3 +1118,18 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 709 test geçti |
+
+## Alt faz 12.3: Yönetici okuması ve korumalı rol değiştirme
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration: `20261229180000_admin_users_and_audit.sql`. Eski migration'lar, tablo yetkileri ve öğrencinin gördüğü geçmiş değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- `get_users`: ad, e-posta, e-posta onayı, rol ve kayıt tarihi; yalnızca yöneticiye. `get_audit_log`: işlem, kişi ve gün süzgeçli kayıt; talep başlığı ve kişi adı kayda yazılmaz, okunurken bulunur.
+- `change_user_role()` artık yöneticinin gördüğü rolü de alır; rol bu arada değiştiyse üzerine yazmaz. E-postası onaylanmamış hesaba yetki vermez. Korumasız eski sürüm kaldırıldı.
+- `changeUserRole` yöneticinin parolasını yeniden ister. Bunun için açılan geçici oturum hemen kapanır; 15 dakikada en çok 10 deneme yapılır.
+- Listeler ve süzgeçler için beş indeks.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 735 test geçti |
