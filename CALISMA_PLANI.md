@@ -28,7 +28,7 @@ Branch: `phase/04-supabase-sema`. 4.1-4.6 Supabase hesabı gerektirmez.
 - [x] 4.1 Test altyapısı: migration'ları boş PostgreSQL'e uygulayan Vitest yardımcısı (28.12.2026)
 - [x] 4.2 Enum'lar (rol, kategori, öncelik, durum), TypeScript karşılıkları, `profiles`, `updated_at` trigger'ı (28.12.2026)
 - [x] 4.3 `requests` tablosu: kısıtlar, silme davranışı, indeksler (28.12.2026)
-- [ ] 4.4 `request_comments` ve `audit_log` tabloları
+- [x] 4.4 `request_comments` ve `audit_log` tabloları (28.12.2026)
 - [ ] 4.5 `docs/DATABASE.md`: tablo açıklaması, şema diyagramı, silme davranışları
 - [ ] 4.6 Uzak veritabanı kontrol komutu ve yerel kabul testi
 - [ ] 4.7 **Kullanıcı:** Supabase projesi, `.env.local`, migration'ların uygulanması; ardından uzak kontrol

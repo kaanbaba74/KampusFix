@@ -259,3 +259,17 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
 | `npm test` | 114 test geçti |
+
+## Alt faz 4.4: `request_comments` ve `audit_log`
+
+Tarih: 28 Aralık 2026
+
+- Yorum 1-1000 karakter. Talep silinince yorumları da silinir; yazar silinince yorum kalır, yazar bilgisi boşalır. Düzenleme kapsamda olmadığı için yorumda `updated_at` yok.
+- `audit_log` yalnızca eklenir: `service_role` bile güncelleyemez, silemez. Talep silinse de kaydı kalır.
+- `audit_log.details` en fazla 2000 bayt; yalnızca değişen alanlar yazılmalı. Kişisel veri yazılmaması kod kuralıdır, veritabanı bunu tanıyamaz.
+- Kayıtları yazan kod veya trigger henüz yok (Faz 11 ve 12).
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 128 test geçti |
