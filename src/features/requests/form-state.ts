@@ -19,3 +19,10 @@ export type CommentFormState = {
   message?: string;
   sent?: true;
 };
+
+export type ChangeFormState = {
+  message?: string;
+  done?: true;
+  /** Kaydedilemeyen seçim; formda yeniden gösterilir. */
+  chosen?: string;
+};

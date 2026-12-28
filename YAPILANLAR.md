@@ -1019,3 +1019,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 656 test geçti |
+
+## Alt faz 11.4: Detayda personel işlemleri
+
+Tarih: 29 Aralık 2026
+
+- Talep detayına personel ve yönetici için "İşlemler" bölümü eklendi: durum düğmeleri, öncelik ve atama. Öğrencinin sayfası değişmedi.
+- Yalnızca izinli geçişlerin düğmesi görünür. Kapatmadan önce onay penceresi açılır.
+- Talep bu arada değiştiyse işlem yapılmaz, kullanıcıya söylenir ve ekran güncel hâli gösterir. Bağlantı hatasında seçim korunur.
+- Çalışanlıktan çıkmış kişiye atalı talepte bu durum listede yazar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 660 test geçti |

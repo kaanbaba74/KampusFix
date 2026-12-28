@@ -20,3 +20,15 @@ export const commentMessages = {
   usedForm: "Bu formla az önce başka bir yorum gönderildi. Bunu da eklemek istiyorsan yeniden gönder.",
   unavailable: "Yorumun kaydedilemedi. Yazdığın duruyor; biraz sonra tekrar gönder.",
 };
+
+export const changeMessages = {
+  statusChanged: "Talebin durumu güncellendi.",
+  priorityChanged: "Öncelik kaydedildi.",
+  assigneeChanged: "Atama kaydedildi.",
+  assigneeRemoved: "Atama kaldırıldı.",
+  unchanged: "Seçtiğin değer zaten geçerli; değişiklik yapılmadı.",
+  changedMeanwhile: "Sen bakarken talebi başka biri değiştirdi. İşlemin yapılmadı; ekranda talebin güncel hâli var. Kontrol edip tekrar dene.",
+  notAllowed: "Bu değişikliğe izin verilmiyor. Sayfayı yenileyip güncel seçeneklere bak.",
+  invalid: "Form okunamadı. Sayfayı yenileyip tekrar dene.",
+  failed: "Değişiklik kaydedilemedi. Biraz sonra tekrar dene.",
+};

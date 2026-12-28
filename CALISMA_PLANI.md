@@ -147,7 +147,7 @@ Branch: `phase/11-personel-paneli`.
 - [x] 11.1 Veritabanı: personele özel liste ve atanan kişi okuma, süzgeç indeksleri (yeni migration) (29.12.2026)
 - [x] 11.2 Sunucu: süzgeçli personel listesi, öncelik ve atama değiştirme, çakışma kontrolü (29.12.2026)
 - [x] 11.3 Arayüz: personel listesi ve süzgeçler, personelin özet sayfası (29.12.2026)
-- [ ] 11.4 Arayüz: detayda durum, öncelik ve atama işlemleri, kapatma onayı
+- [x] 11.4 Arayüz: detayda durum, öncelik ve atama işlemleri, kapatma onayı (29.12.2026)
 - [ ] 11.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
 - [ ] 11.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
 
