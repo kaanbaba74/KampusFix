@@ -49,6 +49,23 @@ describe("uzak Supabase projesi", () => {
     expect((await connect("anon").rpc("get_request_assignee", { for_request: noId })).error?.code).toBe(permissionDenied);
   });
 
+  it("bildirimler: anon da sunucu anahtarı da okuyamıyor ve değiştiremiyor", async () => {
+    for (const kind of ["anon", "service"] as const) {
+      const table = () => connect(kind).from("notifications");
+      expect((await table().select("id").limit(1)).error?.code).toBe(permissionDenied);
+      expect((await table().update({ is_read: true }).eq("id", noId)).error?.code).toBe(permissionDenied);
+    }
+  });
+
+  it("yönetici okumaları: anon ve sunucu anahtarı çağıramıyor", async () => {
+    const page = { skip_rows: 0, take_rows: 1 };
+    for (const kind of ["anon", "service"] as const) {
+      const users = await connect(kind).rpc("get_users", { only_id: null, only_role: null, ...page });
+      const audit = await connect(kind).rpc("get_audit_log", { only_action: null, only_actor: null, from_day: null, to_day: null, ...page });
+      expect([users.error?.code, audit.error?.code]).toEqual([permissionDenied, permissionDenied]);
+    }
+  });
+
   it("fotoğraf deposu özel, yalnızca 3 MB'a kadar WebP alıyor", async () => {
     const { data, error } = await connect("service").storage.getBucket("request-photos");
     expect(error?.name ?? "hata yok").toBe("hata yok");
@@ -73,7 +90,7 @@ describe("uzak Supabase projesi", () => {
 
   it("rol değiştirme: anon çağıramıyor, admin olmayan adına çalışmıyor", async () => {
     // Bu kimlikte kimse yok; fonksiyon yazmadan önce hata verir.
-    const args = { actor_id: noId, target_id: noId, new_role: "student" };
+    const args = { actor_id: noId, target_id: noId, expected_role: "student", new_role: "student" };
     const asAnon = await connect("anon").rpc("change_user_role", args);
     expect(asAnon.error?.code).toBe(permissionDenied);
     expect(asAnon.error?.message).toContain("permission denied");

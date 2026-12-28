@@ -1161,3 +1161,32 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 751 test geçti |
+
+## Alt faz 12.6: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: bildirimler, kullanıcılar, kullanıcı sayfası, denetim kaydı; onay penceresi 360 px | yatay taşma ve 44 px'ten küçük alan yok |
+| Durum ve atama değişince | bildirim talebin sahibine ve atanana gitti; işlemi yapana ve öncelik değişince kimseye gitmedi |
+| Öğrencinin bildirim sayfası | personel adı, kimlik, öncelik veya atama yok |
+| Menüdeki sayı | sayfa yenilenmeden güncellendi; okununca azaldı; okunamayınca sayfa yine açıldı |
+| "Tümünü okundu say" | o sırada gelen bildirim okunmamış kaldı |
+| Rol değiştirme: "Vazgeç", Esc, boş ve yanlış parola | rol değişmedi |
+| Rol bu arada değişince | yazılmadı, uyarı çıktı |
+| Yöneticinin rol isteğini oturumsuz, öğrenci ve personel olarak yeniden gönderme | rol değişmedi; aynı istek yöneticiyle geçti |
+| Yönetim adresleri | öğrenci ve personel HTTP 404, oturumsuz girişe yönlendirme |
+| Yöneticinin kendi sayfası, e-postası onaylanmamış kişi | yetki düğmesi yok |
+| Denetim kaydı süzgeci | JavaScript kapalıyken de çalıştı; değiştirme veya silme düğmesi yok |
+| CSP | `unsafe` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketi ve sunucu kaydı | gizli anahtar adı, parola veya e-posta yok |
+
+Belgeler: `docs/DATABASE.md` ve `docs/SECURITY.md`. `npm run db:check` yeni tabloyu ve fonksiyonları da denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 751 test geçti |

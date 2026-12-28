@@ -40,6 +40,7 @@ Kullanıcı hesapları · talep içerikleri (konum, açıklama) · yüklenen fot
 | Talep açma | yok | 5 (ayrıca veritabanında günde 20) | yok |
 | Fotoğraf yükleme | yok | 10 | yok |
 | Yorum yazma | yok | 15 (ayrıca veritabanında öğrenciye günde 100) | yok |
+| Rol değiştirirken parola doğrulama | yok | 10 | yok |
 
 Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; her sunucu kopyası ayrı sayar, bu yüzden toplam sınır gevşer. IP, `x-forwarded-for` başlığının son değeridir. Vercel bu başlığı kendisi yazar; başka bir barındırmada başlığı yazan güvenilir bir ara sunucu gerekir. Sınıra takılan form HTTP 429 değil, formdaki hata mesajıyla yanıt alır.
 
@@ -62,6 +63,16 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 - Personel yalnızca durum, öncelik ve atanan kişiyi değiştirir. Formda başka alan varsa istek tümden reddedilir.
 - Öğrenciye atamayı ve izinsiz durum geçişini veritabanı da reddeder. Aynı anda gelen iki değişiklikten ikincisi yazılmaz.
 - Her değişiklik, işlemi yapanla birlikte `audit_log` tablosuna düşer.
+
+**Bildirimler:** Kurallar `src/features/notifications/` ve `docs/DATABASE.md` içindedir.
+- Bildirimi yalnızca veritabanı yazar; istemci de sunucu anahtarı da ekleyemez. Herkes yalnızca kendi bildirimini okur ve yalnızca okundu bilgisini değiştirir.
+- Öğrenciye giden bildirimde personelin adı, kimlik numarası, öncelik veya atama bilgisi yoktur.
+
+**Yönetim:** Kurallar `src/features/admin/` içindedir. Sayfalar `/panel/yonetim` altındadır; yönetici dışındaki 404 alır, bu yüzden bu klasörlere `loading.tsx` konmaz.
+- Rol değiştirmek için yönetici parolasını yeniden yazar. Gerekçe: açık bırakılmış veya çalınmış bir oturum, parola bilinmeden kalıcı yönetici hesabı açamasın. Durum ve atama değişikliği geri alınabildiği için parola istemez.
+- Doğrulama için açılan geçici oturum tarayıcıya yazılmaz ve hemen kapatılır. Parola loglanmaz, yanıtta geri gönderilmez.
+- Yönetici kendi rolünü değiştiremez, onaylanmamış e-postaya yetki veremez, bu arada değişmiş rolün üzerine yazamaz; üçünü de veritabanı denetler.
+- Denetim kaydı ekranı salt okunurdur; `audit_log` için değiştirme ve silme yetkisi uygulamanın hiçbir rolünde yoktur. Kayıtlarda ad, e-posta veya talep metni tutulmaz.
 
 **HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
 

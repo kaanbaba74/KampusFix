@@ -14,6 +14,8 @@ erDiagram
     requests ||--o{ request_comments : "request_id"
     profiles |o--o{ request_comments : "author_id"
     profiles |o--o{ audit_log : "actor_id"
+    profiles ||--o{ notifications : "recipient_id"
+    requests ||--o{ notifications : "request_id"
 
     profiles {
         uuid id PK
@@ -51,6 +53,15 @@ erDiagram
         uuid submission_id "formun gönderim numarası, boş olabilir"
         timestamptz created_at
     }
+    notifications {
+        uuid id PK
+        uuid recipient_id FK
+        notification_kind kind
+        uuid request_id FK
+        request_status new_status "yalnızca durum bildiriminde"
+        boolean is_read
+        timestamptz created_at
+    }
     audit_log {
         bigint id PK
         uuid actor_id FK "boş olabilir"
@@ -71,6 +82,7 @@ TypeScript karşılıkları `src/lib/db-enums.ts` içindedir; test iki tarafın 
 | `request_category` | `electrical` (elektrik), `plumbing` (su tesisatı), `furniture` (mobilya), `internet`, `cleaning` (temizlik), `other` (diğer) | yok, zorunlu |
 | `request_priority` | `low`, `normal`, `high` | `normal` |
 | `request_status` | `new`, `progress`, `resolved`, `closed` | `new` |
+| `notification_kind` | `request_status_changed`, `request_assigned` | yok, zorunlu |
 
 ## Metin sınırları
 
@@ -88,9 +100,9 @@ Bu alanlar boşlukla başlayamaz ve bitemez; uygulama kaydetmeden önce kırpmal
 
 | Silinen | Sonuç |
 |---|---|
-| Auth kullanıcısı | Profili silinir |
+| Auth kullanıcısı | Profili ve bildirimleri silinir |
 | Profil | Talepleri, yorumları ve denetim kayıtları kalır; kişi alanı boşalır |
-| Talep | Yorumları silinir, denetim kayıtları kalır, fotoğrafı sonraki temizlikte silinir |
+| Talep | Yorumları ve bildirimleri silinir, denetim kayıtları kalır, fotoğrafı sonraki temizlikte silinir |
 
 Hesap silmek serbest metindeki ve fotoğraftaki kişisel veriyi temizlemez. Açıklama veya yorumda ad ya da telefon yazılmışsa ayrıca silinmesi gerekir.
 
@@ -116,6 +128,9 @@ Bütün tablolarda RLS açık. Burada yazmayan her işlem reddedilir. `anon` (gi
 | | Güncelleme, silme | yok | yok | yok |
 | `audit_log` | Okuma | yok | yok | hepsi |
 | | Ekleme, güncelleme, silme | yok | yok | yok |
+| `notifications` | Okuma | kendisininkiler (atama hariç) | kendisininkiler | kendisininkiler |
+| | Güncelleme | kendi `is_read` alanı | kendi `is_read` alanı | kendi `is_read` alanı |
+| | Ekleme, silme | yok | yok | yok |
 | `request_photos` | Hepsi | yok | yok | yok |
 | Fotoğraf dosyası | Okuma | kendi taleplerindekiler | hepsi | hepsi |
 | | Ekleme, güncelleme, silme | yok | yok | yok |
@@ -127,7 +142,7 @@ Bütün tablolarda RLS açık. Burada yazmayan her işlem reddedilir. `anon` (gi
 - **Yorum:** Aynı kişi aynı `submission_id` ile ikinci yorum ekleyemez (`23505`). Kapalı talebe kimse yorum yazamaz (`PT409`). Öğrenci 24 saatte en çok 100 yorum yazar (`PT429`).
 - **Kişi numarası:** `requests.assigned_to` ve `request_comments.author_id` kullanıcı oturumuyla okunamaz; öğrenci personeli ayırt edemesin diye. Kolon yetkisi role göre ayrılamadığı için bu personel ve admin oturumunda da geçerlidir. Personel atanan kişiyi aşağıdaki iki fonksiyondan alır.
 - **Atama:** Talep yalnızca `staff` veya `admin` rolündeki kişiye atanabilir.
-- **Sunucu anahtarı (`service_role`):** RLS'yi atlar. Yine de `profiles` tablosuna yazamaz, `audit_log` kayıtlarını değiştiremez ve silemez.
+- **Sunucu anahtarı (`service_role`):** RLS'yi atlar. Yine de `profiles` tablosuna yazamaz, `audit_log` kayıtlarını değiştiremez ve silemez, `notifications` tablosuna hiç erişemez.
 - Yetki veya politika eklenince `tests/db/security.test.ts` içindeki liste de değiştirilir.
 
 ## Durum geçişleri
@@ -175,6 +190,20 @@ Dosyalar private `request-photos` deposunda durur; adı `request_photos.id` değ
 - **Temizlik:** `public.stale_request_photos()` bir saatten eski ve talebe bağlı olmayan fotoğrafları verir. Sunucu bunları her yeni yüklemeden sonra siler. Dosyalar SQL ile değil Storage API ile silinir.
 - **Kapanan talep:** Fotoğrafı kalır. Saklama süresi henüz belirlenmedi.
 
+## Bildirimler
+
+Bildirimi yalnızca `requests_notify_change` trigger'ı yazar. Alıcı istekten değil talepten alınır.
+
+| Değişen | Bildirim kime gider |
+|---|---|
+| Durum | Talebin sahibine |
+| Atanan kişi | Yeni atanan kişiye; atama kaldırılınca kimseye |
+
+- Kişi kendi işlemi için bildirim almaz. Öncelik değişikliği bildirilmez.
+- Bildirimde işlemi yapan kişi yazmaz. Talebin başlığı kaydedilmez, okunurken `requests` tablosunun kendi kuralıyla gelir.
+- Personellikten çıkan kişi eski atama bildirimlerini göremez.
+- Eski bildirimler silinmez; saklama süresi henüz belirlenmedi.
+
 ## Denetim kaydı
 
 Kayıtları trigger yazar. `details`, eski ve yeni değeri `from` ve `to` olarak taşır.
@@ -184,9 +213,15 @@ Kayıtları trigger yazar. `details`, eski ve yeni değeri `from` ve `to` olarak
 | `request.status_changed`, `request.priority_changed`, `request.assignee_changed` | Talep |
 | `profile.role_changed` | Rolü değişen kişi |
 
+Kayıtta ad, e-posta veya talep metni tutulmaz; yalnızca kimlik numarası ve değişen değer vardır. Yönetim ekranı `get_audit_log` ile okur: işlem, kişi ve gün süzgeci (Türkiye saati, son gün dahil), bir istekte en çok 51 satır. Adlar ve başlıklar okunurken bulunur. Fonksiyon RLS'ye tabidir; yönetici dışındakine boş döner.
+
+## Kullanıcı listesi
+
+`get_users` yalnızca yöneticiye ad, e-posta, e-posta onayı, rol ve kayıt tarihi verir; rolü kendi içinde denetler, bir istekte en çok 51 satır döner. E-posta gereklidir, çünkü adı kişi kendisi yazar ve bir başkasının adını yazabilir.
+
 ## Rol değiştirme
 
-Uygulamada tek yol `public.change_user_role()` fonksiyonudur ve onu yalnızca sunucu çağırabilir. İşlemi yapanın admin olduğunu veritabanı da denetler; admin kendi rolünü değiştiremez.
+Uygulamada tek yol `public.change_user_role()` fonksiyonudur ve onu yalnızca sunucu çağırabilir. İşlemi yapanın admin olduğunu veritabanı da denetler; admin kendi rolünü değiştiremez. Yöneticinin ekranda gördüğü rol de gönderilir; rol bu arada değiştiyse yazılmaz (`PT409`). E-postası onaylanmamış hesaba personel veya yönetici yetkisi verilmez (`PT412`).
 
 İlk admini proje sahibi Supabase panelindeki SQL Editor'den bir kez atar. Bu değişiklik de denetim kaydına düşer, kişi alanı boş kalır:
 
@@ -213,6 +248,10 @@ where id = (select id from auth.users where email = 'ADMİN_E_POSTASI');
 | `request_comments (request_id, created_at)` | Talebin yorumları |
 | `request_comments (author_id, submission_id)`, benzersiz | Çift gönderimi engelleme, günlük sayım |
 | `audit_log (record_id, created_at desc)` | Kaydın geçmişi |
+| `audit_log (created_at desc)`, `(action, created_at desc)`, `(actor_id, created_at desc)` | Denetim kaydı ekranı ve süzgeçleri |
+| `profiles (created_at desc)`, `(role, created_at desc)` | Kullanıcı listesi ve rol süzgeci |
+| `notifications (recipient_id, created_at desc)` | Bildirim listesi |
+| `notifications (recipient_id)`, okunmamış olanlar | Menüdeki sayı |
 
 ## Yeni migration
 

@@ -166,7 +166,7 @@ Branch: `phase/12-bildirim-yonetim`.
 - [x] 12.3 Veritabanı: yönetici için kullanıcı listesi, çakışma korumalı rol değiştirme, denetim kaydı okuma (yeni migration) (29.12.2026)
 - [x] 12.4 Kullanıcı listesi ve onaylı, parola isteyen rol değiştirme ekranı (29.12.2026)
 - [x] 12.5 Denetim kaydı ekranı: salt okunur, süzgeçli, sayfalı (29.12.2026)
-- [ ] 12.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [x] 12.6 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
 - [ ] 12.7 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
 
 Kararlar:
