@@ -884,3 +884,16 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 524 test geçti |
+
+## Alt faz 10.2: Detay, yorum ve geçmiş okuma, durum değiştirme
+
+Tarih: 29 Aralık 2026
+
+- `request-detail.ts`: talebi sahibi, personel ve yönetici okur. Başkasının, olmayan ve bozuk kimlikli talep aynı "bulunamadı" sonucunu verir. Yorumlar 20'şer, geçmiş 10'ar kayıt gelir.
+- `change-request-status.ts`: yalnızca personel ve yönetici, yalnızca izinli geçiş. Durum bu arada değiştiyse üzerine yazmaz. Düğmesi Faz 11'de; şimdilik hiçbir ekrana bağlı değil.
+- Sahte Supabase'e yorum, geçmiş ve durum güncelleme eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 556 test geçti |

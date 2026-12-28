@@ -127,7 +127,7 @@ Kararlar:
 ## Faz 10: Talep detayı, yorumlar ve durum geçmişi
 Branch: `phase/10-talep-detayi`.
 - [x] 10.1 Veritabanı: durum geçiş tablosu, yorum kuralları, kişi bilgisi sızdırmayan okuma (yeni migration) (29.12.2026)
-- [ ] 10.2 Sunucu: talep detayı, sayfalı yorum ve geçmiş okuma, durum değiştirme
+- [x] 10.2 Sunucu: talep detayı, sayfalı yorum ve geçmiş okuma, durum değiştirme (29.12.2026)
 - [ ] 10.3 Yorum ekleme: doğrulama, istek sınırı, çift gönderim koruması
 - [ ] 10.4 Arayüz: detay sayfası, yorumlar, geçmiş; fotoğraf listeden detaya taşınır
 - [ ] 10.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
