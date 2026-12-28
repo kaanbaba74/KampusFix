@@ -1133,3 +1133,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 735 test geçti |
+
+## Alt faz 12.4: Kullanıcı listesi ve rol değiştirme ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/yonetim/kullanicilar`: rol süzgeçli, 20'şer kayıtlı liste. Kişinin sayfasında ad, e-posta, rol ve kayıt tarihi var; başka bilgi gösterilmez. Menüde yalnızca yönetici "Kullanıcılar" bağlantısını görür.
+- Rol değişmeden önce onay penceresi açılır: kişi, yeni rolün ne yapabileceği ve yöneticinin kendi parolası. Parola yanıtta geri gönderilmez.
+- Yönetici kendi sayfasında düğme görmez. E-postası onaylanmamış kişi için yetki verme düğmesi çıkmaz; ikisini de veritabanı ayrıca reddeder.
+- Öğrenci, personel ve oturumsuz istek bu adreslerde 404 veya girişe yönlendirme alır. Klasörlere `loading.tsx` konmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 745 test geçti |
