@@ -8,7 +8,7 @@ import { memberLabel } from "@/features/requests/team-text";
 import { auditActionParams, auditActions, auditHref, auditPath, type AuditFilter } from "./audit-filter";
 import { auditActionLabels } from "./audit-text";
 
-// GET formu: süzgeç adreste durur, JavaScript kapalıyken de çalışır. Sayfa numarası gönderilmez, ilk sayfaya dönülür.
+// GET formu: süzgeç adreste durur. Sayfa numarası gönderilmez, ilk sayfaya dönülür.
 export function AuditFilterForm({ filter, members }: { filter: AuditFilter; members: TeamMember[] }) {
   const { action, actor, from, to } = filter;
   return (

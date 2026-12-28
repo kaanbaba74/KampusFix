@@ -1266,7 +1266,7 @@ Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge il
 | Hareket azaltma | animasyon çalışmadı |
 | CSP | değişmedi, ihlal oluşmadı |
 
-Sınır: Denemeler Edge ile yapıldı. Gerçek telefonda ve gerçek ekran okuyucuyla denenmedi.
+Sınır: Gerçek telefonda ve gerçek ekran okuyucuyla denenmedi.
 
 | Kontrol | Sonuç |
 |---|---|
@@ -1283,3 +1283,20 @@ Tarih: 29 Aralık 2026
 - Faz 13 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
 
 Açık: gerçek telefon ve ekran okuyucuyla deneme, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15), gerçek hesapla deneme, Upstash hesabı, `npm audit` onayı.
+
+## Alt faz 13.7: Açık kalanların kapatılması
+
+Tarih: 29 Aralık 2026
+
+- **Düzeltme:** JavaScript kapalıyken yalnızca listeler değil, "Profil", "Yeni talep" gibi sayfaların içeriği de iskelette kalıyor. Faz 12'deki "süzgeç JavaScript kapalıyken de çalıştı" sonucu yalnızca formun gönderilmesi için doğru; sonuç listesi görünmez. Paneldeki açıklama ve koddaki notlar buna göre düzeltildi.
+- İçeriği JavaScript'siz göstermek için `loading.tsx` ve `Suspense` iskeletlerini kaldırmak gerekir. Bu, sayfa geçişlerini herkes için yavaş hissettireceğinden bilerek yapılmadı. Menüler JavaScript'siz çalışır.
+
+| Deneme | Sonuç |
+|---|---|
+| Dokunmatik telefon taklidi (390 px): menü, fotoğraflı talep, detay, durum, onay penceresi | geçti |
+| Yan çevrilmiş telefon (740 x 360 px) | menünün tamamına ulaşıldı, taşma yok |
+| Ekran okuyucunun okuduğu ağaç, 6 sayfa | adsız düğme, bağlantı veya alan yok |
+| Menü, odak ve telefon denemeleri Chrome ile | geçti |
+| lint, typecheck, build (env değerleri boşken), 760 test | geçti |
+
+Açık: gerçek telefon, gerçek ekran okuyucu, Safari ve Firefox denenmedi.
