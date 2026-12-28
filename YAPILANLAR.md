@@ -516,7 +516,7 @@ Tarih: 29 Aralık 2026
 Tarih: 29 Aralık 2026
 
 - `docs/DATABASE.md`: rol ve işlem bazında yetki tablosu, denetim kaydı, rol değiştirme ve ilk adminin atanması.
-- `npm run db:check` artık sunucu anahtarının profile doğrudan yazamadığını ve rol değiştirme işleminin yetkisiz çağrılamadığını da denetler. Yeni denetimler, migration'lar uygulanana kadar gerçek projede kalır; henüz çalıştırılmadı.
+- `npm run db:check` artık sunucu anahtarının profile doğrudan yazamadığını ve rol değiştirme işleminin yetkisiz çağrılamadığını da denetler. Gerçek projedeki sonucu 6.6'da.
 
 | Kontrol | Sonuç |
 |---|---|
@@ -531,3 +531,22 @@ Tarih: 29 Aralık 2026
 | `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
 
 Kalan: 6.6. Üç yeni migration gerçek Supabase projesine uygulanmadı, branch GitHub'a gönderilmedi.
+
+## Alt faz 6.6: Gerçek Supabase projesi
+
+Tarih: 29 Aralık 2026
+
+- Üç yeni migration, kullanıcı onayıyla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama öncesi | yalnızca üç yeni migration bekliyordu |
+| `migration list --remote` | yedi migration yerelde ve uzakta aynı |
+| `npm run db:check` | 13 test geçti |
+| Uzak yetki sorgusu (salt okunur) | politikalar ve yetkiler yerel testteki listeyle aynı; RLS'siz tablo yok, `anon` yetkisiz, trigger'lar etkin |
+| `db advisors --remote` | 1 uyarı: sızdırılmış parola koruması kapalı (Supabase panel ayarı, bu migration'lardan bağımsız) |
+| Gerçek öğrenci oturumuyla okuma ve yazma | denenmedi; CLI'ın salt okunur modu rol değiştirmeye izin vermiyor. Davranış yerel PostgreSQL'de test edildi |
+
+- Aynı anda çalışan iki CLI komutu birbirinin geçici giriş parolasını geçersiz kılabiliyor; `db push` tek başına çalıştırılmalı.
+
+Açık: ilk admin henüz atanmadı (adımı `docs/DATABASE.md` içinde), `npm audit` kullanıcı onayı bekliyor, branch GitHub'a gönderilmedi.
