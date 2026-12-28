@@ -4,18 +4,18 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Öğrenci ana panelini oluştur: açık talepler, son durumlar ve yeni talep bağlantısı.
-- [ ] Profil bilgilerini güvenli biçimde göster ve düzenle.
-- [ ] `Taleplerim` sayfasında sayfalama ve durum filtreleri ekle.
-- [ ] Boş, yükleniyor ve hata durumlarını tasarla.
-- [ ] Veriyi yalnızca oturum sahibine ait olacak şekilde sunucu sorgusuyla getir.
+- [x] Öğrenci ana panelini oluştur: açık talepler, son durumlar ve yeni talep bağlantısı.
+- [x] Profil bilgilerini güvenli biçimde göster ve düzenle.
+- [x] `Taleplerim` sayfasında sayfalama ve durum filtreleri ekle.
+- [x] Boş, yükleniyor ve hata durumlarını tasarla.
+- [x] Veriyi yalnızca oturum sahibine ait olacak şekilde sunucu sorgusuyla getir.
 
 ## Güvenlik kapısı
-- [ ] URL parametresi değiştirerek başka kullanıcı verisi görüntülenemiyor.
-- [ ] Profil güncellemesi yalnızca izin verilen alanları kabul ediyor.
+- [x] URL parametresi değiştirerek başka kullanıcı verisi görüntülenemiyor.
+- [x] Profil güncellemesi yalnızca izin verilen alanları kabul ediyor.
 
 ## Kabul kriterleri
-- [ ] Mobil ve masaüstünde öğrenci akışları çalışıyor.
+- [x] Mobil ve masaüstünde öğrenci akışları çalışıyor.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.

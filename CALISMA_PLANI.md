@@ -82,7 +82,7 @@ Branch: `phase/07-ogrenci-paneli`. Yeni paket ve yeni migration gerekmiyor: gere
 - [x] 7.3 `Taleplerim`: durum filtresi ve sayfalama (29.12.2026)
 - [x] 7.4 Profil: bilgileri gösterme, yalnızca ad soyad düzenleme (29.12.2026)
 - [x] 7.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
-- [ ] 7.6 Gerçek geliştirme projesinde denetim, `main`'e birleştirme, GitHub'a gönderme
+- [x] 7.6 Gerçek geliştirme projesinde denetim, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Kararlar:
 - Sorgular kullanıcı kimliğini parametre olarak almaz, oturumdan kendileri okur. Sahiplik hem sorguda hem RLS'de denetlenir.
