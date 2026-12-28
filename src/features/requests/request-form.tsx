@@ -1,14 +1,16 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
-import { buttonClass } from "@/components/ui/button-class";
+import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/text-field";
 import { requestCategories, requestPriorities } from "@/lib/db-enums";
 import { createRequest } from "./actions";
 import type { RequestFormState } from "./form-state";
 import { categoryLabels, priorityLabels } from "./labels";
 import { requestMessages } from "./messages";
+import { photoProblem, photoTypes } from "./photo-rules";
 import { requestFieldErrors, requestFields, requestLimits, requestSchema, type RequestField } from "./schemas";
+import { shrinkPhoto } from "./shrink-photo";
 
 type Problem = Pick<RequestFormState, "fieldErrors" | "message">;
 
@@ -17,6 +19,12 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
   const form = useRef<HTMLFormElement>(null);
   const [state, submit, pending] = useActionState(createRequest, { submissionId });
   const [clientProblem, setClientProblem] = useState<Problem | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  const lastChoice = useRef(0);
+  // null: sunucunun son yanıtı geçerli, "": sorun yok
+  const [clientPhotoError, setClientPhotoError] = useState<string | null>(null);
+  const photoError = pending ? "" : (clientPhotoError ?? state.photoError);
   const problem: Problem = pending ? {} : (clientProblem ?? state);
 
   // Hatada odak ilk hatalı alana, yoksa mesaja gider.
@@ -26,13 +34,47 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
     (target ?? form.current?.querySelector<HTMLElement>("[data-message]"))?.focus();
   }, [state, clientProblem, pending]);
 
+  function putPhoto(file: File | null) {
+    const input = form.current?.querySelector<HTMLInputElement>("[name=photo]");
+    if (!input) return;
+    const files = new DataTransfer();
+    if (file) files.items.add(file);
+    input.files = files.files;
+  }
+
+  async function choosePhoto(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0] ?? null;
+    setPhoto(file);
+    setClientPhotoError("");
+    const choice = ++lastChoice.current;
+    setPreparing(file !== null);
+    if (!file) return;
+    const ready = await shrinkPhoto(file);
+    // Bu sırada başka fotoğraf seçildiyse sonuç eskidir.
+    if (choice !== lastChoice.current) return;
+    putPhoto(ready);
+    setPhoto(ready);
+    setPreparing(false);
+    setClientPhotoError(photoProblem(ready) ?? "");
+  }
+
+  // React, gönderimden sonra formu sıfırlar; hatada seçilen fotoğraf geri konur.
+  useEffect(() => {
+    if (!pending && photo && state.message) putPhoto(photo);
+  }, [state, pending, photo]);
+
   // Yalnızca hızlı geri bildirim içindir; asıl denetim sunucudadır.
   function check(event: React.FormEvent<HTMLFormElement>) {
     const data = new FormData(event.currentTarget);
     const result = requestSchema.safeParse(Object.fromEntries(requestFields.map((name) => [name, data.get(name)])));
-    if (result.success) return setClientProblem(null);
+    const problemWithPhoto = photo && photoProblem(photo);
+    setClientPhotoError(result.success && !problemWithPhoto ? null : (problemWithPhoto ?? ""));
+    if (result.success && !problemWithPhoto) return setClientProblem(null);
     event.preventDefault();
-    setClientProblem({ message: requestMessages.checkFields, fieldErrors: requestFieldErrors(result.error) });
+    setClientProblem({
+      message: requestMessages.checkFields,
+      fieldErrors: result.error && requestFieldErrors(result.error),
+    });
   }
 
   const field = (name: RequestField) => {
@@ -90,8 +132,38 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
           </option>
         ))}
       </SelectField>
-      <button type="submit" disabled={pending} className={`${buttonClass} disabled:opacity-60`}>
-        {pending ? "Gönderiliyor…" : "Talebi gönder"}
+      <div className="flex flex-col items-start gap-2">
+        <div className="w-full">
+          <TextField
+            id={`${id}-photo`}
+            name="photo"
+            type="file"
+            accept={photoTypes.join(",")}
+            label="Fotoğraf (isteğe bağlı)"
+            hint="Bir JPEG, PNG veya WebP fotoğraf, en fazla 3 MB. Kişilerin yüzü veya belge görünmesin. Konum bilgisi silinir."
+            errors={photoError ? [photoError] : undefined}
+            onChange={choosePhoto}
+          />
+        </div>
+        {photo && !pending && (
+          <button
+            type="button"
+            className={secondaryButtonClass}
+            onClick={() => {
+              lastChoice.current++;
+              setPreparing(false);
+              putPhoto(null);
+              setPhoto(null);
+              setClientPhotoError("");
+              form.current?.querySelector<HTMLInputElement>("[name=photo]")?.focus();
+            }}
+          >
+            Fotoğrafı kaldır
+          </button>
+        )}
+      </div>
+      <button type="submit" disabled={pending || preparing} className={`${buttonClass} disabled:opacity-60`}>
+        {preparing ? "Fotoğraf hazırlanıyor…" : pending ? "Gönderiliyor…" : "Talebi gönder"}
       </button>
     </form>
   );

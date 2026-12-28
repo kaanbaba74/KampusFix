@@ -32,22 +32,25 @@ describe("tüm tablolar", () => {
       "service_role",
       [
         "execute public.change_user_role",
+        "execute public.stale_request_photos",
         "profiles SELECT",
         ...["requests", "request_comments"].flatMap((table) =>
           ["SELECT", "INSERT", "UPDATE", "DELETE"].map((privilege) => `${table} ${privilege}`),
         ),
         "audit_log SELECT",
         "audit_log INSERT",
+        ...["SELECT", "INSERT", "DELETE"].map((privilege) => `request_photos ${privilege}`),
       ],
     ],
     [
       "authenticated",
       [
         "execute private.current_user_role",
+        "execute private.can_attach_photo",
         "profiles SELECT",
         "profiles.full_name UPDATE",
         "requests SELECT",
-        ...["title", "description", "location", "category", "priority", "submission_id"].map(
+        ...["title", "description", "location", "category", "priority", "submission_id", "photo_id"].map(
           (column) => `requests.${column} INSERT`,
         ),
         ...["status", "priority", "assigned_to"].map((column) => `requests.${column} UPDATE`),
@@ -92,10 +95,11 @@ describe("tüm tablolar", () => {
   it("politikalar tam olarak beklenenler ve yalnızca giriş yapmış kullanıcı için", async () => {
     const { rows } = await db.query<{ item: string }>(
       `select tablename || ' ' || cmd || ' ' || policyname || ' ' || array_to_string(roles, ',') as item
-       from pg_policies where schemaname in ('public', 'private')`,
+       from pg_policies where schemaname in ('public', 'private', 'storage')`,
     );
     expect(rows.map(({ item }) => item).sort()).toEqual([
       "audit_log SELECT audit_log_select_admin authenticated",
+      "objects SELECT request_photos_select_with_request authenticated",
       "profiles SELECT profiles_select_own_or_by_role authenticated",
       "profiles UPDATE profiles_update_own authenticated",
       "request_comments INSERT request_comments_insert_own_request_or_team authenticated",

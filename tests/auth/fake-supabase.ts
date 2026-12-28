@@ -17,10 +17,13 @@ export type FakeRequest = {
   priority: string;
   status: string;
   submission_id: string | null;
+  photo_id: string | null;
   created_by: string;
   created_at: string;
   updated_at: string;
 };
+
+export const fakeSecretKey = "sb_secret_test";
 
 const pick = (row: object, columns: string | null) =>
   Object.fromEntries(Object.entries(row).filter(([name]) => columns?.split(",").includes(name)));
@@ -30,9 +33,11 @@ const kid = "test";
 const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
 
 async function readBody(request: IncomingMessage) {
-  let text = "";
-  for await (const chunk of request) text += chunk;
-  return text ? JSON.parse(text) : {};
+  const chunks: Buffer[] = [];
+  for await (const chunk of request) chunks.push(chunk);
+  const content = Buffer.concat(chunks);
+  const isJson = !request.headers["content-type"]?.startsWith("image/") && content.length > 0;
+  return { content, body: isJson ? JSON.parse(content.toString()) : {} };
 }
 
 export async function startFakeSupabase(port = 0) {
@@ -44,10 +49,17 @@ export async function startFakeSupabase(port = 0) {
   const roles = new Map<string, string>();
   const names = new Map<string, string | null>();
   const requests: FakeRequest[] = [];
+  const photos: { id: string; owner_id: string; source_hash: string; created_at: string }[] = [];
+  /** Dosya adı -> içerik */
+  const files = new Map<string, Buffer>();
+  const signedUrls = new Map<string, { name: string; expires: number }>();
   const state = {
     tokenLifetime: 3600,
     /** Dolu ise bir sonraki eşleşen istek bu hatayı alır. */
     failNext: null as null | { path: string; status: number; code: string },
+    /** true ise sonraki talep kaydedilir ama yanıtı kaybolur. */
+    loseNextInsertReply: false,
+    signedLifetimes: [] as number[],
     calls: [] as { path: string; body: Record<string, unknown> }[],
     mails: [] as Mail[],
     /** Sunucu anahtarıyla yapılan veritabanı fonksiyonu çağrıları */
@@ -101,10 +113,11 @@ export async function startFakeSupabase(port = 0) {
       response.end(JSON.stringify(body));
     };
     const fail = (status: number, code: string) => send(status, { code, message: `sahte ${code}` });
-    const body = await readBody(request);
+    const { body, content } = await readBody(request);
+    const isServer = request.headers.apikey === fakeSecretKey;
     state.calls.push({ path, body });
 
-    if (state.failNext?.path === path) {
+    if (state.failNext && path.startsWith(state.failNext.path)) {
       const { status, code } = state.failNext;
       state.failNext = null;
       return fail(status, code);
@@ -143,18 +156,23 @@ export async function startFakeSupabase(port = 0) {
     // RLS bilerek taklit edilmez: uygulama sahip filtresini unutursa başkasının satırı döner ve test düşer.
     if (path === "/rest/v1/requests") {
       const session = current();
-      if (!session) return fail(401, "42501");
-      if (request.method === "POST") {
+      if (!session && !isServer) return fail(401, "42501");
+      if (request.method === "POST" && session) {
         // Kolon yetkisinin, ekleme politikasının ve benzersiz indeksin taklidi
-        const { title, description, location, category, priority, submission_id = null, ...forbidden } = body;
+        const { title, description, location, category, priority, submission_id = null, photo_id = null, ...forbidden } = body;
         if (Object.keys(forbidden).length > 0 || roles.get(session.userId) !== "student") return fail(403, "42501");
         const created_by = session.userId;
+        if (photo_id && photos.find((photo) => photo.id === photo_id)?.owner_id !== created_by) return fail(403, "42501");
         if (submission_id && requests.some((row) => row.created_by === created_by && row.submission_id === submission_id)) {
           return fail(409, "23505");
         }
         const time = new Date().toISOString();
-        const content = { title, description, location, category, priority, submission_id };
+        const content = { title, description, location, category, priority, submission_id, photo_id };
         requests.push({ ...content, id: randomUUID(), status: "new", created_by, created_at: time, updated_at: time });
+        if (state.loseNextInsertReply) {
+          state.loseNextInsertReply = false;
+          return response.destroy();
+        }
         response.writeHead(201);
         return response.end();
       }
@@ -177,6 +195,56 @@ export async function startFakeSupabase(port = 0) {
       const page = rows.slice(offset, offset + Number(query.get("limit") ?? 1000));
       response.setHeader("content-range", `${offset}-${offset + page.length}/${rows.length}`);
       return send(200, page.map((row) => pick(row, query.get("select"))));
+    }
+    if (path === "/rest/v1/request_photos") {
+      if (!isServer) return fail(403, "42501");
+      const ids = /^(?:eq|in)\.\(?(.*?)\)?$/.exec(url.searchParams.get("id") ?? "")?.[1].split(",") ?? [];
+      if (request.method === "POST") {
+        const photo = { id: randomUUID(), created_at: new Date().toISOString(), ...body };
+        photos.push(photo);
+        return send(201, { id: photo.id });
+      }
+      if (request.method === "DELETE") {
+        if (requests.some(({ photo_id }) => photo_id && ids.includes(photo_id))) return fail(409, "23503");
+        photos.splice(0, photos.length, ...photos.filter(({ id }) => !ids.includes(id)));
+        response.writeHead(204);
+        return response.end();
+      }
+      return send(200, photos.filter(({ id }) => ids.includes(id)).map((row) => pick(row, url.searchParams.get("select"))));
+    }
+    // Storage: yalnızca sunucu yazar, talebi görebilen imzalı adres alır.
+    const signing = /^\/storage\/v1\/object\/sign\/request-photos\/(.+)$/.exec(path)?.[1];
+    if (signing && request.method === "GET") {
+      const signed = signedUrls.get(url.searchParams.get("token") ?? "");
+      if (signed?.name !== signing || signed.expires < Date.now()) return fail(400, "InvalidJWT");
+      response.writeHead(200, { "content-type": "image/webp", "cache-control": "max-age=60" });
+      return response.end(files.get(signing));
+    }
+    if (signing) {
+      const session = current();
+      const owner = requests.find(({ photo_id }) => `${photo_id}.webp` === signing)?.created_by;
+      const allowed = session && owner && (owner === session.userId || roles.get(session.userId) !== "student");
+      if (!allowed || !files.has(signing)) return fail(400, "NoSuchKey");
+      const token = randomUUID();
+      state.signedLifetimes.push(body.expiresIn);
+      signedUrls.set(token, { name: signing, expires: Date.now() + body.expiresIn * 1000 });
+      return send(200, { signedURL: `/object/sign/request-photos/${signing}?token=${token}` });
+    }
+    if (path.startsWith("/storage/v1/object/request-photos")) {
+      if (!isServer) return fail(403, "AccessDenied");
+      if (request.method === "DELETE") {
+        for (const name of body.prefixes) files.delete(name);
+        return send(200, []);
+      }
+      const name = path.split("/").at(-1)!;
+      files.set(name, content);
+      return send(200, { Id: randomUUID(), Key: `request-photos/${name}` });
+    }
+    if (path === "/rest/v1/rpc/stale_request_photos") {
+      if (!isServer) return fail(403, "42501");
+      const limit = new Date(Date.now() - 3_600_000).toISOString();
+      const linked = requests.map(({ photo_id }) => photo_id);
+      return send(200, photos.filter(({ id, created_at }) => created_at < limit && !linked.includes(id)).map(({ id }) => id));
     }
     if (path.startsWith("/rest/v1/rpc/")) {
       state.rpcCalls.push({ path, body, apikey: request.headers.apikey });
@@ -270,6 +338,8 @@ export async function startFakeSupabase(port = 0) {
     /** Kullanıcı kimliği -> profiles.full_name */
     names,
     requests,
+    photos,
+    files,
     /** n arttıkça talep yenileşir. */
     addRequest(created_by: string, n: number, fields: Partial<FakeRequest> = {}) {
       const time = new Date(Date.UTC(2026, 9, 1) + n * 3_600_000).toISOString();
@@ -282,6 +352,7 @@ export async function startFakeSupabase(port = 0) {
         priority: "normal",
         status: "new",
         submission_id: null,
+        photo_id: null,
         created_by,
         created_at: time,
         updated_at: time,

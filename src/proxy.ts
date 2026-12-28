@@ -24,7 +24,10 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  const csp = buildCsp(btoa(crypto.randomUUID()), !isProduction);
+  const csp = buildCsp(btoa(crypto.randomUUID()), {
+    isDev: !isProduction,
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  });
   // Oturum yenilendiyse request.headers yeni çerezi taşır. Next.js nonce'u istek başlığından okuyup kendi betiklerine ekler.
   const headers = new Headers(request.headers);
   headers.set("Content-Security-Policy", csp);

@@ -764,3 +764,107 @@ Tarih: 29 Aralık 2026
 Açık: Upstash hesabı (yayından önce gerekli), ilk admin ataması, `npm audit` onayı.
 
 Faz 8 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 9.1: Fotoğraf deposu ve kuralları
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/09-fotograf-yukleme` açıldı, Faz 9 alt fazlara bölündü.
+- Yeni migration: `20261229140000_request_photos.sql`. Private `request-photos` deposu, `request_photos` tablosu ve `requests.photo_id`. Eski migration'lar değişmedi, veri silinmiyor.
+- Fotoğrafı talebi görebilen görür. Kullanıcı oturumuyla depoya yazma, silme ve ad değiştirme kapalı; yalnızca sunucu yükler.
+- Öğrenci başkasının fotoğrafını talebine bağlayamaz, aynı fotoğraf iki talepte kullanılamaz.
+- Testler yerel PostgreSQL'de, Supabase depolama tablolarının taklidiyle yapıldı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 438 test geçti |
+
+## Alt faz 9.2: Fotoğraf denetimi
+
+Tarih: 29 Aralık 2026
+
+- `src/features/requests/photo-rules.ts`: izinli türler (JPEG, PNG, WebP), 3 MB sınırı ve dosya imzası. Tarayıcı ve sunucu ortak kullanır.
+- `src/features/requests/process-photo.ts`: bildirilen tür ile imza aynı olmalı. Görüntü açılıp en çok 1600 px WebP olarak yeniden yazılır; EXIF (konum, cihaz) ve dosyanın sonuna eklenmiş içerik kalmaz.
+- `sharp` 0.35.6 doğrudan bağımlılık oldu. Next.js ile zaten kuruluydu; aynı sürüm sabitlendi. Gerekçesi `CALISMA_PLANI.md` Faz 9 kararlarında.
+- Testler: SVG, uzantısı değişmiş program ve HTML, GIF, boş, yarım, bozuk, 3 MB'ı bir bayt aşan ve açılınca aşırı büyüyen dosya reddedilir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 457 test geçti |
+
+## Alt faz 9.3: Yükleme akışı ve imzalı adres
+
+Tarih: 29 Aralık 2026
+
+- `createRequest` isteğe bağlı fotoğraf alır: önce öğrenci rolü, sonra form ve dosya denetimi, sonra sayaç, sonra depo ve talep kaydı. 15 dakikada en çok 10 fotoğraf.
+- `src/features/requests/photo-storage.ts`: kayıt dosyadan önce açılır. Talep kaydedilemezse fotoğraf hemen silinir; işlem yarıda kesilirse dosya bir saat sonraki ilk yüklemede silinir.
+- Talebin yanıtı kaybolursa fotoğrafa dokunulmaz, çünkü talep açılmış olabilir. Tekrar gönderim ikinci talep veya dosya bırakmaz.
+- `/panel/talepler/<id>/foto`: sahibi, personel ve yönetici 60 saniyelik imzalı adrese yönlenir. Başkası "bulunamadı" görür.
+- Testler sahte Supabase ile yapıldı: başkasının fotoğrafı, personel ve oturumsuz yükleme, büyük, yanlış, bozuk ve uzantısı değişmiş dosya, sınır, çift gönderim, depo ve veritabanı hatası.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 489 test geçti |
+
+## Alt faz 9.4: Fotoğraf seçimi ve gösterimi
+
+Tarih: 29 Aralık 2026
+
+- Talep formunda isteğe bağlı fotoğraf alanı: tür, boyut ve gizlilik ipucu, kaldırma düğmesi, alana bağlı hata mesajı. Hatada seçilen fotoğraf korunur.
+- Büyük fotoğraf tarayıcıda en çok 1600 px'e küçültülür; telefon fotoğrafları 3 MB sınırını çoğu zaman aşar. Asıl denetim yine sunucudadır.
+- `Taleplerim` kartında "Fotoğraf" bölümü; açılmadan görsel indirilmez. Faz 10'da `RequestPhoto` talep detayında kullanılacak.
+- CSP `img-src`: site ve Supabase'in yalnızca imzalı fotoğraf adresi. İstek gövdesi sınırı 1 MB'tan 3,5 MB'a çıktı; Next.js bunu bütün formlar için tek değer olarak tutar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 490 test geçti |
+
+## Alt faz 9.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, sahte sayaç servisi, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: form, hata, liste, açılan fotoğraf | yatay taşma ve 44 px'ten küçük alan yok |
+| 3,4 MB, 2400 px fotoğraf | tarayıcıda 1 MB'a küçüldü, 1600 px WebP olarak saklandı, EXIF yok |
+| Eksik alan ve depo hatası | yazılanlar ve seçilen fotoğraf korundu; yeniden gönderim tek talep ve tek dosya açtı |
+| Art arda üç tıklama | tek talep, tek dosya |
+| Bozuk dosya, adı `.jpg` yapılmış program, 3,2 MB dosya (tarayıcı denetimi olmadan) | sunucu reddetti, talep açılmadı |
+| 6 MB istek (tarayıcı denetimi olmadan) | Next.js reddetti; kullanıcı biçimsiz bir hata sayfası görür |
+| Başka öğrenci, personel, oturumsuz: fotoğraf adresi | 404, açıldı, girişe yönlendirme |
+| Personel, oturumsuz ve başka siteden fotoğraflı gönderim | talep, kayıt ve dosya oluşmadı |
+| CSP | `unsafe-eval` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketinde gizli anahtar adı | yok |
+
+JavaScript tamamen kapalıysa panel sayfaları yükleniyor iskeletinde kalır (`src/app/panel/loading.tsx`, Faz 7'den beri). Faz 8.5'teki "JavaScript kapalıyken de çalışır" notu yalnızca sunucuya giden istek için doğrudur; bu denemede gizli içerik elle açıldı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 490 test geçti |
+
+## Alt faz 9.6: Gerçek Supabase projesi, Faz 9 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Öncesinde depo ve talep tablosu boştu.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 19 test geçti (5'i yeni) |
+| Uzak yetki sorgusu (salt okunur) | depo özel, 3 MB, yalnızca WebP; depoda tek kural okuma, kullanıcıya yazma kuralı yok; fotoğraf kayıtları `anon` ve kullanıcıya kapalı |
+| `db advisors --remote` | 1 uyarı: sızdırılmış parola koruması kapalı (Faz 6'dan beri biliniyor) |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti (env değerleri boşken, 490 test) |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Gerçek depoya dosya yükleme, silme ve imzalı adres | denenmedi; sahte sunucuyla ve kurallar yerel PostgreSQL'de sınandı |
+
+Açık: gerçek hesapla fotoğraf denemesi, fotoğraf saklama süresi, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
+
+Faz 9 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).

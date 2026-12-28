@@ -107,7 +107,24 @@ Kararlar:
 - Aynı form iki kez gönderilirse ikinci istek yeni kayıt açmaz ve başarı sayılır. Aynı numarayla farklı içerik gelirse kullanıcıya sorulur.
 - Formda olmayan bir alan gönderilirse istek tümden reddedilir.
 
-## Faz 9-16
+## Faz 9: Fotoğraf yükleme ve depolama
+Branch: `phase/09-fotograf-yukleme`.
+- [x] 9.1 Veritabanı ve depolama: private bucket, fotoğraf kaydı, erişim kuralları (yeni migration) (29.12.2026)
+- [x] 9.2 Fotoğraf denetimi: boyut, tür, dosya imzası, bozuk dosya, EXIF temizliği (29.12.2026)
+- [x] 9.3 Sunucu akışı: yükleme, istek sınırı, yarım kalan yüklemenin temizliği, imzalı URL (29.12.2026)
+- [x] 9.4 Arayüz: formda fotoğraf seçimi, listede gösterim, CSP ve istek boyutu sınırı (29.12.2026)
+- [x] 9.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
+- [x] 9.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Kararlar:
+- **Paket:** `sharp` doğrudan bağımlılık yapılır. Next.js'in isteğe bağlı bağımlılığı olarak zaten kurulu ve lockfile'da; aynı sürüm sabitlenir, yeni kod inmez. Dosyayı gerçekten çözüp yeniden yazmadan bozuk dosya anlaşılmaz ve EXIF (konum, cihaz) güvenle silinmez; bunu elle yazmak daha risklidir.
+- **Saklanan dosya:** Her fotoğraf en çok 1600 px WebP olarak yeniden yazılır. Kullanıcının gönderdiği dosyanın kendisi saklanmaz, EXIF kalmaz.
+- **Yükleyen:** Depoya yalnızca sunucu anahtarı yazar. Öğrencinin oturumuna yazma izni verilseydi uygulamayı atlayıp denetlenmemiş dosya yükleyebilirdi. Okuma ise kullanıcının kendi oturumuyla yapılır ve Storage RLS'de denetlenir.
+- **Yarım yükleme:** Dosyadan önce `request_photos` kaydı açılır, talep kaydı fotoğrafa tek işlemde bağlanır. Talebe bağlanmayan fotoğraf hemen, bu olmazsa bir saat sonra gelen ilk yüklemede silinir.
+- **Gösterim yeri:** Bu fazda `Taleplerim` listesindeki kartta, açılınca yüklenen bölüm. Faz 10'da aynı bileşen talep detayına taşınır. Personel için adres hazırdır, ekranı Faz 11'dedir.
+- **Silme ve kapama:** Talep kapanınca fotoğraf kalır. Talep silinirse (bugün yalnızca sunucu anahtarı yapabilir) fotoğraf sahipsiz kalır ve sonraki temizlikte silinir. Fotoğrafı sonradan değiştirme veya silme bu fazda yok.
+
+## Faz 10-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |

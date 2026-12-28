@@ -107,7 +107,7 @@ describe("öğrencinin kendi talepleri", () => {
     await login();
     const [row] = (await getOwnRequestPage({ page: 1 })).requests;
     expect(Object.keys(row).sort()).toEqual(
-      ["category", "created_at", "id", "location", "status", "title", "updated_at"].sort(),
+      ["category", "created_at", "id", "location", "photo_id", "status", "title", "updated_at"].sort(),
     );
   });
 

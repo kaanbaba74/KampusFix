@@ -6,5 +6,6 @@ export type RequestFormState = {
   /** Hatada tekrar gösterilir. */
   values?: Partial<Record<RequestField, string>>;
   fieldErrors?: RequestFieldErrors;
+  photoError?: string;
   message?: string;
 };
