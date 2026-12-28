@@ -552,3 +552,17 @@ Tarih: 29 Aralık 2026
 Açık: ilk admin henüz atanmadı (adımı `docs/DATABASE.md` içinde), `npm audit` kullanıcı onayı bekliyor.
 
 Faz 6, kullanıcı onayıyla `main`'e birleştirildi ve GitHub'a gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Kullanıcı kararı (29.12.2026): sonraki fazlarda `kampusfix-dev` projesine migration uygulamak ve `main`'e birleştirip göndermek için ayrıca onay sorulmaz; testler ve private kontrolü önce geçmelidir.
+
+## Alt faz 7.1: Öğrencinin talep sorguları
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/07-ogrenci-paneli` açıldı, Faz 7 alt fazlara bölündü. Yeni paket ve migration yok.
+- `src/features/requests/own-requests.ts`: öğrencinin talep listesi (20'şerli) ve özeti. Fonksiyonlar kullanıcı kimliği almaz; `requireRole("student")` ile oturumdan okur ve sorguya sahip filtresi ekler.
+- `request-filter.ts`: adresten yalnızca `durum` ve `sayfa` okunur, Zod ile denetlenir; geçersiz değer varsayılana döner.
+- Sahte sunucu talep tablosunda RLS'yi bilerek taklit etmez. Uygulama sahip filtresini unutursa başkasının talebi döner ve test düşer. RLS'nin kendisi `tests/db` altında test edilir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 336 test geçti |
