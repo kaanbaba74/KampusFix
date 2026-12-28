@@ -31,6 +31,8 @@ export async function startFakeSupabase(port = 0) {
     failNext: null as null | { path: string; status: number; code: string },
     calls: [] as { path: string; body: Record<string, unknown> }[],
     mails: [] as Mail[],
+    /** Sunucu anahtarıyla yapılan veritabanı fonksiyonu çağrıları */
+    rpcCalls: [] as { path: string; body: Record<string, unknown>; apikey: unknown }[],
   };
   const byId = (id: string) => [...users.values()].find((user) => user.id === id)!;
   const publicUser = (user: User) => ({
@@ -110,6 +112,11 @@ export async function startFakeSupabase(port = 0) {
       const id = current()?.userId;
       const role = id && url.searchParams.get("id") === `eq.${id}` ? roles.get(id) : undefined;
       return send(200, role ? [{ role }] : []);
+    }
+    if (path.startsWith("/rest/v1/rpc/")) {
+      state.rpcCalls.push({ path, body, apikey: request.headers.apikey });
+      response.writeHead(204);
+      return response.end();
     }
     if (path === "/.well-known/jwks.json") {
       return send(200, { keys: [{ ...publicKey.export({ format: "jwk" }), kid, alg: "ES256", use: "sig" }] });

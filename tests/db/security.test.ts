@@ -29,6 +29,18 @@ describe("tüm tablolar", () => {
   it.each([
     ["anon", []],
     [
+      "service_role",
+      [
+        "execute public.change_user_role",
+        "profiles SELECT",
+        ...["requests", "request_comments"].flatMap((table) =>
+          ["SELECT", "INSERT", "UPDATE", "DELETE"].map((privilege) => `${table} ${privilege}`),
+        ),
+        "audit_log SELECT",
+        "audit_log INSERT",
+      ],
+    ],
+    [
       "authenticated",
       [
         "execute private.current_user_role",
@@ -40,6 +52,7 @@ describe("tüm tablolar", () => {
         "request_comments SELECT",
         "request_comments.request_id INSERT",
         "request_comments.body INSERT",
+        "audit_log SELECT",
       ],
     ],
   ])("%s rolünün yetkileri tam olarak beklenenler", async (role, expected) => {
@@ -80,6 +93,7 @@ describe("tüm tablolar", () => {
        from pg_policies where schemaname in ('public', 'private')`,
     );
     expect(rows.map(({ item }) => item).sort()).toEqual([
+      "audit_log SELECT audit_log_select_admin authenticated",
       "profiles SELECT profiles_select_own_or_by_role authenticated",
       "profiles UPDATE profiles_update_own authenticated",
       "request_comments INSERT request_comments_insert_own_request_or_team authenticated",

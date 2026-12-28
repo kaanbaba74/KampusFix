@@ -494,3 +494,19 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 273 test geçti |
+
+## Alt faz 6.4: Denetim kaydı ve rol değiştirme
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration `20261229120000_audit_and_role_change.sql`.
+- `audit_log`'u yalnızca admin okur; hiçbir kullanıcı ekleyemez, değiştiremez, silemez. Durum, öncelik, atama ve rol değişikliklerini trigger yazar; kişi ve alanlar istekten alınmaz, talep metni yazılmaz.
+- Rol değiştirmenin uygulamadaki tek yolu `change_user_role()`. Yalnızca sunucu anahtarı çağırabilir; işlemi yapanın admin olduğunu veritabanı yeniden denetler. Admin kendi rolünü değiştiremez, böylece sistem adminsiz kalmaz.
+- `src/features/admin/change-user-role.ts`: `requireRole("admin")` ve Zod kontrolünden sonra bu fonksiyonu çağırır. Hiçbir adrese bağlı değil; ekranı Faz 12'de.
+- `src/lib/supabase/admin.ts`: sunucu anahtarını kullanan tek istemci.
+- Sınır: İki adminin aynı anda birbirinin yetkisini alması satır kilidiyle engellenir; test veritabanı tek bağlantılı olduğu için bu yarış denenemedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 315 test geçti |
