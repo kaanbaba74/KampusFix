@@ -477,3 +477,20 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 223 test geçti |
+
+## Alt faz 6.3: `requests` ve `request_comments` politikaları
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration `20261229110000_requests_and_comments_access.sql`.
+- Öğrenci yalnızca kendi talebini ve o talebin yorumlarını görür. Talebin sahibi ve yorumun yazarı istekten alınmaz, veritabanı oturumdan yazar.
+- Öğrenci `status`, `assigned_to`, `created_by` gönderemez ve talebi güncelleyemez. Personel ve admin yalnızca durum, öncelik ve atamayı değiştirir; başlık, açıklama, konum, kategori ve sahip değişmez.
+- Talep yalnızca personele veya admine atanabilir. Talep silme, yorum düzenleme ve yorum silme herkese kapalı.
+- Senaryoya göre talebi yalnızca `student` açar; personel ve admin açamaz.
+- Sınır: Durum geçiş sırası henüz denetlenmiyor (Faz 10), eşzamanlı güncelleme çakışması da (Faz 11). Rate limit uygulama katmanında olacak (Faz 8); kendi oturum anahtarını çıkaran bir öğrenci Data API'ye doğrudan talep yazarak onu atlayabilir. Faz 8'de veritabanı tarafında da sınır düşünülmeli.
+- **Uzak projeye uygulanmadı.**
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 273 test geçti |

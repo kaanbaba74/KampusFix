@@ -62,7 +62,7 @@ Paket gerekçesi, `@supabase/ssr` 0.12.7: Supabase'in çerez tabanlı oturum iç
 Branch: `phase/06-rol-rls`. 6.1-6.5 Supabase'e dokunmaz; her şey yerel PostgreSQL ve sahte sunucuyla denenir. Yeni paket gerekmiyor.
 - [x] 6.1 `requireRole()`: rol her istekte sunucuda veritabanından okunur (29.12.2026)
 - [x] 6.2 Migration: rol okuyan veritabanı fonksiyonu, `profiles` politikaları (29.12.2026)
-- [ ] 6.3 Migration: `requests` ve `request_comments` politikaları
+- [x] 6.3 Migration: `requests` ve `request_comments` politikaları (29.12.2026)
 - [ ] 6.4 Migration: `audit_log` politikası, otomatik denetim kaydı, rol değiştirme işlemi
 - [ ] 6.5 `docs/DATABASE.md` yetki tablosu, uzak kontrol komutunun genişletilmesi, yerel kabul testi
 - [ ] 6.6 **Kullanıcı:** migration onayı; ardından gerçek projede denetim ve GitHub'a gönderme onayı

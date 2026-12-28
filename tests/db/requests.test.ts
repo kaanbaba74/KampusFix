@@ -35,7 +35,7 @@ describe("requests", () => {
       const { id } = await addRequest(tx, await addUser(tx, 1));
       await expect(
         tx.query(`update public.requests set ${column} = $1 where id = $2`, [value, id]),
-      ).rejects.toThrow(/check constraint|not-null|invalid input value|foreign key/);
+      ).rejects.toThrow(/check constraint|not-null|invalid input value|foreign key|yalnızca personele/);
     });
   });
 

@@ -30,7 +30,17 @@ describe("tüm tablolar", () => {
     ["anon", []],
     [
       "authenticated",
-      ["execute private.current_user_role", "profiles SELECT", "profiles.full_name UPDATE"],
+      [
+        "execute private.current_user_role",
+        "profiles SELECT",
+        "profiles.full_name UPDATE",
+        "requests SELECT",
+        ...["title", "description", "location", "category", "priority"].map((column) => `requests.${column} INSERT`),
+        ...["status", "priority", "assigned_to"].map((column) => `requests.${column} UPDATE`),
+        "request_comments SELECT",
+        "request_comments.request_id INSERT",
+        "request_comments.body INSERT",
+      ],
     ],
   ])("%s rolünün yetkileri tam olarak beklenenler", async (role, expected) => {
     const { rows } = await db.query<{ item: string }>(
@@ -72,6 +82,11 @@ describe("tüm tablolar", () => {
     expect(rows.map(({ item }) => item).sort()).toEqual([
       "profiles SELECT profiles_select_own_or_by_role authenticated",
       "profiles UPDATE profiles_update_own authenticated",
+      "request_comments INSERT request_comments_insert_own_request_or_team authenticated",
+      "request_comments SELECT request_comments_select_own_request_or_team authenticated",
+      "requests INSERT requests_insert_own authenticated",
+      "requests SELECT requests_select_own_or_team authenticated",
+      "requests UPDATE requests_update_team authenticated",
     ]);
   });
 
