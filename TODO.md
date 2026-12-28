@@ -3,7 +3,7 @@
 > Fazlar sırayla yürütülür. Her faz ayrı Cursor sohbetinde çalıştırılır. Bir fazın güvenlik kapısı ve kabul kriterleri geçmeden sonraki faza geçilmez.
 
 - [x] [FAZ 01 — Proje İskeleti ve Sürüm Kilidi](faz/FAZ_01_PROJE_ISKELETI_VE_SURUM_KILIDI.md)
-- [ ] [FAZ 02 — Mimari, Klasörler ve Tasarım Temeli](faz/FAZ_02_MIMARI_KLASORLER_VE_TASARIM_TEMELI.md)
+- [x] [FAZ 02 — Mimari, Klasörler ve Tasarım Temeli](faz/FAZ_02_MIMARI_KLASORLER_VE_TASARIM_TEMELI.md)
 - [ ] [FAZ 03 — Ortam Değişkenleri ve Güvenlik Başlıkları](faz/FAZ_03_ENV_CONFIG_VE_GUVENLIK_BASLIKLARI.md)
 - [ ] [FAZ 04 — Supabase Projesi ve Veritabanı Şeması](faz/FAZ_04_SUPABASE_PROJE_VE_VERITABANI_SEMASI.md)
 - [ ] [FAZ 05 — Kimlik Doğrulama, Kayıt, Giriş ve Oturum](faz/FAZ_05_AUTH_KAYIT_GIRIS_OTURUM.md)

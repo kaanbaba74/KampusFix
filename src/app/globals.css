@@ -1,1 +1,104 @@
 @import "tailwindcss";
+
+/* Renkler: light-dark(açık, koyu). Kontrast src/app/design-tokens.test.ts ile denetlenir. */
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(#f8fafc, #0b1220);
+  --foreground: light-dark(#0f172a, #e6edf6);
+  --card: light-dark(#ffffff, #131c2e);
+  --card-foreground: light-dark(#0f172a, #e6edf6);
+  --muted: light-dark(#eef2f6, #1c273b);
+  --muted-foreground: light-dark(#475569, #a3b1c6);
+  --primary: light-dark(#1d4ed8, #8ab4ff);
+  --primary-foreground: light-dark(#ffffff, #0b1220);
+  --destructive: light-dark(#b91c1c, #ff9b9b);
+  --destructive-foreground: light-dark(#ffffff, #0b1220);
+  --border: light-dark(#cbd5e1, #2b3a53);
+  --input: light-dark(#64748b, #7486a3);
+  --ring: light-dark(#1d4ed8, #8ab4ff);
+
+  --status-new: light-dark(#dbeafe, #1e3a5f);
+  --status-new-foreground: light-dark(#1e40af, #bfdbfe);
+  --status-progress: light-dark(#fef3c7, #4a3410);
+  --status-progress-foreground: light-dark(#854d0e, #fde68a);
+  --status-resolved: light-dark(#dcfce7, #14432a);
+  --status-resolved-foreground: light-dark(#166534, #bbf7d0);
+  --status-closed: light-dark(#e2e8f0, #334155);
+  --status-closed-foreground: light-dark(#475569, #cbd5e1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Hazır Tailwind paletini kapatır; yalnızca belirteçler kullanılabilir. */
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-status-new: var(--status-new);
+  --color-status-new-foreground: var(--status-new-foreground);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-foreground: var(--status-progress-foreground);
+  --color-status-resolved: var(--status-resolved);
+  --color-status-resolved-foreground: var(--status-resolved-foreground);
+  --color-status-closed: var(--status-closed);
+  --color-status-closed-foreground: var(--status-closed-foreground);
+}
+
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+  --text-title--line-height: 1.2;
+  --text-title--font-weight: 600;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.4;
+  --text-heading--font-weight: 600;
+
+  --spacing-gutter: 1rem;
+  --spacing-section: 2rem;
+  --spacing-touch: 2.75rem;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

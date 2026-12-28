@@ -50,4 +50,73 @@ Node.js bu bilgisayarda yoktu. Winget ile `OpenJS.NodeJS.24` paketinden 24.22.3 
 
 Uygulama kodu değişmedi. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor. Git deposu bu kopyada yok, commit yapılmadı.
 
-Faz 2 kullanıcı onayı bekliyor.
+## Alt faz 2.1: Klasör yapısı ve `server-only` koruması
+
+Tarih: 28 Aralık 2026
+
+- Yerel Git deposu kuruldu. Faz 1 `main` branch'ine, alt faz 2.1 `phase/02-mimari-tasarim` branch'ine commit edildi. Git kimliği yalnızca bu depoda tanımlı; uzak depo yok.
+- `src/components`, `src/features`, `src/types`, `supabase/migrations` klasörleri `.gitkeep` ile açıldı.
+- `server-only` için paket eklenmedi; Next.js 16 bu importu derleyicide kendisi denetliyor.
+- `src/lib/server-only.test.ts`: `src` altında gizli `process.env` okuyup `import "server-only"` içermeyen modül varsa test kalır. `NEXT_PUBLIC_*` ve `NODE_ENV` serbesttir.
+- `vitest.config.ts`: `@` ve `server-only` için alias eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| Geçici deneme: `server-only` modülü Client Component'te | build beklendiği gibi hata verdi |
+| Geçici deneme: aynı modül Server Component'te | build geçti |
+| `npm ci` | geçti |
+| `npm run lint` | geçti |
+| `npm run build` | geçti |
+| `npm run typecheck` | geçti |
+| `npm test` | 4 test geçti |
+| `npm audit` | 0 açık |
+
+Deneme dosyaları silindi. Henüz gizli env okuyan modül yok; koruma Faz 3'teki `env.ts` ile fiilen kullanılacak. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor.
+
+## Alt faz 2.2: Tasarım belirteçleri ve açık/koyu tema
+
+Tarih: 28 Aralık 2026
+
+- `src/app/globals.css`: renk (durum rozetleri dahil), boşluk, tipografi, yarıçap ve odak belirteçleri. Her renk `light-dark(açık, koyu)` ile tek satırda. Hazır Tailwind paleti kapatıldı; `text-neutral-600` gibi sınıflar artık renk üretmez.
+- Yazı tipi: sistem fontu; indirilen font yok. `prefers-reduced-motion` destekleniyor.
+- Tema varsayılan olarak sistemi izler. `ThemeSelect` ile Sistem / Açık / Koyu seçilir, `localStorage` içinde saklanır. 2.3'te navigasyona taşınacak.
+- `public/theme-init.js` kayıtlı temayı ilk boyamadan önce uygular. Satır içi betik değil, Faz 3'teki CSP'de `'self'` yeterli olmalı.
+- `src/app/design-tokens.test.ts`: iki temada metin (4.5) ve odak/kontrol kenarlığı (3) kontrastını denetler.
+- Yeni paket eklenmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` | geçti |
+| `npm run typecheck` | geçti |
+| `npm test` | 54 test geçti |
+| `npm run build` | geçti |
+| `npm audit` | 0 açık |
+| Tarayıcı, 360 px: sistem açık/koyu, elle seçim, yenileme sonrası kalıcılık | geçti |
+| Tarayıcı, 360 px: taşma yok, seçim kutusu 44 px, klavye odağı görünür, konsol temiz | geçti |
+
+`npm ci` tekrarlanmadı (bağımlılıklar değişmedi). Masaüstü genişliği 2.5'te denetlenecek.
+
+## Alt faz 2.3, 2.4, 2.5: Faz 2 tamam
+
+Tarih: 28 Aralık 2026
+
+- 2.3: Ortak layout (`site-header`, ana içerik, alt bilgi, "İçeriğe geç" bağlantısı) ve ana sayfa. Menüde yalnızca var olan bölümler var; giriş ve talep bağlantıları o sayfalar yapılınca eklenecek. Durum rozeti `src/features/requests` altında.
+- 2.4: `error.tsx`, `global-error.tsx`, `loading.tsx`, `not-found.tsx`. Hata ekranı ayrıntıyı göstermez, yalnızca sunucu loguyla eşleşen kodu verir.
+- 2.5: Kabul testinde "İçeriğe geç" bağlantısının 24 px kaldığı görüldü, 44 px olarak düzeltildi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 54 test geçti |
+| `npm audit` | 0 açık |
+| 360 px ve 1280 px'te yatay taşma | yok |
+| Klavye: menü sırası, görünür odak, içeriğe atlama | geçti |
+| Olmayan adres | 404 sayfası, HTTP 404 |
+| Geçici deneme: sunucu hatası, "Tekrar dene", yükleniyor iskeleti | geçti, hata metni sayfaya sızmadı |
+| Geçici deneme: kök layout hatası | genel hata sayfası açıldı, koyu tema korundu |
+
+Tarayıcı kontrolleri elle yapıldı; otomatik E2E Faz 15'te. Deneme dosyaları silindi. ESLint 9 "deprecated" ve Vitest ESM uyarıları sürüyor.
+Not: `loading.tsx` yüzünden dinamik sayfalarda `notFound()` HTTP 200 dönebilir (Next.js davranışı); Faz 10'daki talep detayında dikkate alınmalı.
+
+Faz 3 kullanıcı onayı bekliyor.

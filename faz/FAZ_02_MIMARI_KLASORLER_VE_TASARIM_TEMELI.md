@@ -4,20 +4,20 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] `src/app`, `src/components`, `src/features`, `src/lib`, `src/types` ve `supabase/migrations` klasörlerini oluştur.
-- [ ] Server Component varsayılanını koru; yalnızca etkileşim gereken bileşenlerde Client Component kullan.
-- [ ] Ortak layout, navigasyon, hata, yükleniyor ve bulunamadı sayfalarını hazırla.
-- [ ] CSS değişkenleriyle renk, boşluk, tipografi ve odak tasarım belirteçlerini tanımla.
-- [ ] Mobil öncelikli, klavye ile kullanılabilir temel arayüz iskeletini oluştur.
-- [ ] Bileşenleri özellik bazında grupla; tek dosyada devasa bileşen oluşturma.
+- [x] `src/app`, `src/components`, `src/features`, `src/lib`, `src/types` ve `supabase/migrations` klasörlerini oluştur.
+- [x] Server Component varsayılanını koru; yalnızca etkileşim gereken bileşenlerde Client Component kullan.
+- [x] Ortak layout, navigasyon, hata, yükleniyor ve bulunamadı sayfalarını hazırla.
+- [x] CSS değişkenleriyle renk, boşluk, tipografi ve odak tasarım belirteçlerini tanımla.
+- [x] Mobil öncelikli, klavye ile kullanılabilir temel arayüz iskeletini oluştur.
+- [x] Bileşenleri özellik bazında grupla; tek dosyada devasa bileşen oluşturma.
 
 ## Güvenlik kapısı
-- [ ] Sunucuya özel modüller `server-only` ile korunuyor.
-- [ ] Gizli anahtarlar Client Component içine aktarılmıyor.
+- [x] Sunucuya özel modüller `server-only` ile korunuyor.
+- [x] Gizli anahtarlar Client Component içine aktarılmıyor.
 
 ## Kabul kriterleri
-- [ ] Ana sayfa, 404 ve genel hata sayfası çalışıyor.
-- [ ] Mobil ve masaüstü düzeni taşma yapmıyor.
+- [x] Ana sayfa, 404 ve genel hata sayfası çalışıyor.
+- [x] Mobil ve masaüstü düzeni taşma yapmıyor.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.
