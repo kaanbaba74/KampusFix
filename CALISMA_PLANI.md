@@ -113,7 +113,7 @@ Branch: `phase/09-fotograf-yukleme`.
 - [x] 9.2 Fotoğraf denetimi: boyut, tür, dosya imzası, bozuk dosya, EXIF temizliği (29.12.2026)
 - [x] 9.3 Sunucu akışı: yükleme, istek sınırı, yarım kalan yüklemenin temizliği, imzalı URL (29.12.2026)
 - [x] 9.4 Arayüz: formda fotoğraf seçimi, listede gösterim, CSP ve istek boyutu sınırı (29.12.2026)
-- [ ] 9.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [x] 9.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
 - [ ] 9.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
 
 Kararlar:

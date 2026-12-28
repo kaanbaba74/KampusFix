@@ -813,10 +813,36 @@ Tarih: 29 Aralık 2026
 
 Tarih: 29 Aralık 2026
 
-- Talep formunda isteğe bağlı fotoğraf alanı: tür, boyut ve gizlilik ipucu, kaldırma düğmesi, alana bağlı hata mesajı. Hatada seçilen fotoğraf korunur. JavaScript kapalıyken de çalışır.
+- Talep formunda isteğe bağlı fotoğraf alanı: tür, boyut ve gizlilik ipucu, kaldırma düğmesi, alana bağlı hata mesajı. Hatada seçilen fotoğraf korunur.
 - Büyük fotoğraf tarayıcıda en çok 1600 px'e küçültülür; telefon fotoğrafları 3 MB sınırını çoğu zaman aşar. Asıl denetim yine sunucudadır.
 - `Taleplerim` kartında "Fotoğraf" bölümü; açılmadan görsel indirilmez. Faz 10'da `RequestPhoto` talep detayında kullanılacak.
 - CSP `img-src`: site ve Supabase'in yalnızca imzalı fotoğraf adresi. İstek gövdesi sınırı 1 MB'tan 3,5 MB'a çıktı; Next.js bunu bütün formlar için tek değer olarak tutar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 490 test geçti |
+
+## Alt faz 9.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, sahte sayaç servisi, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: form, hata, liste, açılan fotoğraf | yatay taşma ve 44 px'ten küçük alan yok |
+| 3,4 MB, 2400 px fotoğraf | tarayıcıda 1 MB'a küçüldü, 1600 px WebP olarak saklandı, EXIF yok |
+| Eksik alan ve depo hatası | yazılanlar ve seçilen fotoğraf korundu; yeniden gönderim tek talep ve tek dosya açtı |
+| Art arda üç tıklama | tek talep, tek dosya |
+| Bozuk dosya, adı `.jpg` yapılmış program, 3,2 MB dosya (tarayıcı denetimi olmadan) | sunucu reddetti, talep açılmadı |
+| 6 MB istek (tarayıcı denetimi olmadan) | Next.js reddetti; kullanıcı biçimsiz bir hata sayfası görür |
+| Başka öğrenci, personel, oturumsuz: fotoğraf adresi | 404, açıldı, girişe yönlendirme |
+| Personel, oturumsuz ve başka siteden fotoğraflı gönderim | talep, kayıt ve dosya oluşmadı |
+| CSP | `unsafe-eval` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketinde gizli anahtar adı | yok |
+
+JavaScript tamamen kapalıysa panel sayfaları yükleniyor iskeletinde kalır (`src/app/panel/loading.tsx`, Faz 7'den beri). Faz 8.5'teki "JavaScript kapalıyken de çalışır" notu yalnızca sunucuya giden istek için doğrudur; bu denemede gizli içerik elle açıldı.
 
 | Kontrol | Sonuç |
 |---|---|

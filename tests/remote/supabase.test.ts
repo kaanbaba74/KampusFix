@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getSupabaseAdminEnv } from "@/lib/env";
 import { getPublicEnv } from "@/lib/public-env";
 
-const tables = ["profiles", "requests", "request_comments", "audit_log"];
+const tables = ["profiles", "requests", "request_comments", "audit_log", "request_photos"];
 const noId = "00000000-0000-4000-8000-000000000000";
 const permissionDenied = "42501";
 
@@ -26,9 +26,20 @@ describe("uzak Supabase projesi", () => {
     expect(error?.code).toBe(permissionDenied);
   });
 
-  it("requests.submission_id kolonu var", async () => {
-    const { error } = await connect("service").from("requests").select("submission_id").limit(1);
+  it.each(["submission_id", "photo_id"])("requests.%s kolonu var", async (column) => {
+    const { error } = await connect("service").from("requests").select(column).limit(1);
     expect(error?.code ?? "hata yok").toBe("hata yok");
+  });
+
+  it("fotoğraf deposu özel, yalnızca 3 MB'a kadar WebP alıyor", async () => {
+    const { data, error } = await connect("service").storage.getBucket("request-photos");
+    expect(error?.name ?? "hata yok").toBe("hata yok");
+    expect(data).toMatchObject({ public: false, file_size_limit: 3 * 1024 * 1024, allowed_mime_types: ["image/webp"] });
+  });
+
+  it("temizlik listesi: anon çağıramıyor, sunucu çağırabiliyor", async () => {
+    expect((await connect("anon").rpc("stale_request_photos")).error?.code).toBe(permissionDenied);
+    expect((await connect("service").rpc("stale_request_photos")).error?.code ?? "hata yok").toBe("hata yok");
   });
 
   it("audit_log service_role ile bile değiştirilemiyor", async () => {
