@@ -78,7 +78,7 @@ export function StatusForm({ requestId, status }: { requestId: string; status: R
             ref={dialog}
             aria-labelledby={`${id}-baslik`}
             aria-describedby={`${id}-aciklama`}
-            className="m-auto w-full max-w-md rounded-card border border-border bg-card p-4 text-card-foreground"
+            className="m-auto w-[calc(100%-2rem)] max-w-md rounded-card border border-border bg-card p-4 text-card-foreground"
           >
             <div className="flex flex-col gap-4">
               <h3 id={`${id}-baslik`} className="text-heading">

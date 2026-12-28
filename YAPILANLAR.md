@@ -1033,3 +1033,35 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 660 test geçti |
+
+## Alt faz 11.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: özet, liste, süzülmüş ve boş liste, detay, onay penceresi | yatay taşma ve 44 px'ten küçük alan yok |
+| Süzgeç, sayfalama, başlıktan detaya geçiş | çalıştı; süzgeç JavaScript kapalıyken de çalışır |
+| Atama, öncelik, işleme alma, kapatma | kaydedildi, dördü de geçmişe işlemi yapanla düştü |
+| Durum düğmeleri | dört durumda da yalnızca izinli geçişler |
+| Kapatmada "Vazgeç" ve Esc | talep açık kaldı |
+| İki personel aynı talepte | ikinci işlem yazılmadı, uyarı çıktı, ekran güncel değere döndü |
+| Öğrenci `/panel/personel` adresinde | HTTP 404; menüsünde ve detayında personel işlemi, ad veya kimlik yok |
+| Personelin isteğini öğrenci ve oturumsuz olarak yeniden gönderme | talep değişmedi; aynı istek personelle geçti |
+| Formda öğrenciye atama, izinsiz geçiş, ek alan | üçü de reddedildi |
+| Veritabanı hatası | uyarı çıktı, seçim korundu |
+| Art arda üç tıklama | tek kayıt |
+| Öğrencinin geçmişi | yalnızca durum değişiklikleri |
+| CSP | `unsafe-eval` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketinde gizli anahtar adı | yok |
+
+Denemede bulunup düzeltilen: 360 px'te onay penceresi ekran kenarına yapışıyordu.
+
+Belgeler: `docs/DATABASE.md` ve `docs/SECURITY.md`. `npm run db:check` yeni fonksiyonları da denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 660 test geçti |
