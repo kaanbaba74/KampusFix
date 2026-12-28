@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function PanelNav({ links }: { links: { href: string; label: string }[] }) {
+export function PanelNav({ links }: { links: { href: string; label: string; badge?: React.ReactNode }[] }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Panel menüsü" className="border-b border-border">
       <ul className="flex flex-wrap gap-x-2">
-        {links.map(({ href, label }) => {
+        {links.map(({ href, label, badge }) => {
           const isCurrent = pathname === href;
           return (
             <li key={href}>
@@ -20,6 +20,7 @@ export function PanelNav({ links }: { links: { href: string; label: string }[] }
                 }`}
               >
                 {label}
+                {badge}
               </Link>
             </li>
           );

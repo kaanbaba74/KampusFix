@@ -1103,3 +1103,18 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 697 test geçti |
+
+## Alt faz 12.2: Bildirim ekranı ve menü sayacı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/bildirimler`: yeniden eskiye, 20'şer bildirim. "Talebi aç" bildirimi okundu yapıp talebe götürür; tek tek veya topluca okundu sayılabilir.
+- "Tümünü okundu say" yalnızca ekrandaki en yeni bildirime kadar olanları kapsar; o sırada gelen bildirim okunmamış kalır.
+- Menüde okunmamış sayısı görünür. Menü gezinirken sunucuda yeniden çizilmediği için sayı, sayfa değiştikçe `/panel/bildirimler/sayi` adresinden yenilenir. Sayı okunamazsa sayfa bozulmaz.
+- Formda bildirim numarası dışında alan varsa istek reddedilir. Gidilecek talep formdan değil bildirimden alınır.
+- Personel formlarındaki ortak parçalar (`ChangeForm`, onay penceresinin biçimi, form alanı okuma) `src/components/ui/` ve `src/lib/` altına taşındı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 709 test geçti |

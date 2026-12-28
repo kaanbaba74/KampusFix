@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import PanelPage from "@/app/panel/(ozet)/page";
+import NotificationsPage from "@/app/panel/bildirimler/page";
 import ProfilePage from "@/app/panel/profil/page";
 import RequestsPage from "@/app/panel/talepler/(liste)/page";
 import RequestDetailPage from "@/app/panel/talepler/[id]/page";
@@ -40,7 +41,12 @@ const studentPages: [string, () => Promise<unknown>][] = [
   ["/panel/talepler", () => RequestsPage({ searchParams })],
   ["/panel/talepler/yeni", () => NewRequestPage()],
 ];
-const allPages: typeof studentPages = [["/panel", () => PanelPage()], ["/panel/profil", () => ProfilePage()], ...studentPages];
+const allPages: typeof studentPages = [
+  ["/panel", () => PanelPage()],
+  ["/panel/bildirimler", () => NotificationsPage({ searchParams })],
+  ["/panel/profil", () => ProfilePage()],
+  ...studentPages,
+];
 
 describe("panel sayfalarının erişimi", () => {
   it.each(allPages)("%s oturumsuz açılmaz", async (_path, open) => {
@@ -57,6 +63,7 @@ describe("panel sayfalarının erişimi", () => {
     for (const [, open] of studentPages) await expect(open()).rejects.toThrow(NotFoundError);
     expect(await PanelPage()).toBeTruthy();
     expect(await ProfilePage()).toBeTruthy();
+    expect(await NotificationsPage({ searchParams })).toBeTruthy();
   });
 
   it("talep detayı: sahibi, personel ve yönetici açar; başka öğrenci ve oturumsuz açamaz", async () => {

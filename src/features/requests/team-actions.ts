@@ -1,12 +1,11 @@
 "use server";
 
+import type { ChangeFormState } from "@/components/ui/change-form";
+import { fieldsOf } from "@/lib/form-fields";
 import { changeRequestAssignee, changeRequestPriority, changeRequestStatus, type ChangeResult } from "./change-request";
-import type { ChangeFormState } from "./form-state";
 import { changeMessages } from "./messages";
 
-// "$ACTION" ile başlayanlar Next.js'in kendi form alanlarıdır. Oturum, rol ve alan denetimi change-request.ts içindedir.
-const fieldsOf = (formData: FormData) => Object.fromEntries([...formData].filter(([name]) => !name.startsWith("$ACTION")));
-
+// Oturum, rol ve alan denetimi change-request.ts içindedir.
 function toState(result: ChangeResult, saved: string, chosen?: FormDataEntryValue): ChangeFormState {
   if (result === "changed") return { done: true, message: saved };
   if (result === "unchanged") return { done: true, message: changeMessages.unchanged };

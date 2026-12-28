@@ -34,6 +34,16 @@ export type FakeComment = {
 };
 type FakeChange = { request_id: string; actor_id: string | null; action: string; from: string | null; to: string | null; created_at: string };
 
+export type FakeNotification = {
+  id: string;
+  recipient_id: string;
+  kind: "request_status_changed" | "request_assigned";
+  request_id: string;
+  new_status: string | null;
+  is_read: boolean;
+  created_at: string;
+};
+
 export const fakeSecretKey = "sb_secret_test";
 
 const pick = (row: object, columns: string | null) =>
@@ -62,6 +72,7 @@ export async function startFakeSupabase(port = 0) {
   const requests: FakeRequest[] = [];
   const comments: FakeComment[] = [];
   const history: FakeChange[] = [];
+  const notifications: FakeNotification[] = [];
   const photos: { id: string; owner_id: string; source_hash: string; created_at: string }[] = [];
   /** Dosya adı -> içerik */
   const files = new Map<string, Buffer>();
@@ -215,6 +226,18 @@ export async function startFakeSupabase(port = 0) {
             const action = `request.${column === "assigned_to" ? "assignee" : column}_changed`;
             const change = { from: shown(column, row[column]), to: shown(column, body[column]), created_at: time };
             history.push({ request_id: row.id, actor_id: session!.userId, action, ...change });
+            // Bildirim trigger'ının taklidi
+            const recipient_id = column === "status" ? row.created_by : column === "assigned_to" ? body.assigned_to : null;
+            if (!recipient_id || recipient_id === session!.userId) continue;
+            notifications.push({
+              id: randomUUID(),
+              recipient_id,
+              kind: column === "status" ? "request_status_changed" : "request_assigned",
+              request_id: row.id,
+              new_status: column === "status" ? body.status : null,
+              is_read: false,
+              created_at: time,
+            });
           }
           Object.assign(row, body, { updated_at: time });
         }
@@ -232,6 +255,36 @@ export async function startFakeSupabase(port = 0) {
       const page = rows.slice(offset, offset + Number(query.get("limit") ?? 1000));
       response.setHeader("content-range", `${offset}-${offset + page.length}/${rows.length}`);
       return send(200, page.map((row) => pick(row, query.get("select"))));
+    }
+    // RLS bilerek taklit edilmez: uygulama alıcı süzgecini unutursa başkasının bildirimi döner ve test düşer.
+    if (path === "/rest/v1/notifications") {
+      if (!current()) return fail(401, "42501");
+      const query = url.searchParams;
+      const rows = notifications
+        .filter((row) => ["id", "recipient_id", "is_read"].every((name) => {
+          const wanted = query.get(name);
+          return !wanted || wanted === `eq.${row[name as keyof FakeNotification]}`;
+        }))
+        .filter(({ created_at }) => !query.has("created_at") || created_at <= query.get("created_at")!.replace("lte.", ""));
+      if (request.method === "PATCH") {
+        if (Object.keys(body).some((column) => column !== "is_read")) return fail(403, "42501");
+        for (const row of rows) row.is_read = body.is_read;
+        return send(200, rows.map((row) => pick(row, query.get("select"))));
+      }
+      if (request.method === "HEAD") {
+        response.writeHead(200, { "content-range": `*/${rows.length}` });
+        return response.end();
+      }
+      if (request.method !== "GET") return fail(403, "42501");
+      const offset = Number(query.get("offset") ?? 0);
+      const page = [...rows]
+        .reverse()
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .slice(offset, offset + Number(query.get("limit") ?? 1000));
+      return send(200, page.map((row) => ({
+        ...pick(row, query.get("select")),
+        request: pick(requests.find(({ id }) => id === row.request_id)!, "title"),
+      })));
     }
     // Talebi görme kuralı burada da bilerek taklit edilmez: uygulama denetlemezse yorum kaydedilir ve test düşer.
     if (path === "/rest/v1/request_comments") {
@@ -460,6 +513,7 @@ export async function startFakeSupabase(port = 0) {
     requests,
     comments,
     history,
+    notifications,
     photos,
     files,
     /** n arttıkça talep yenileşir. */

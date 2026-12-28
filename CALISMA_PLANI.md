@@ -162,7 +162,7 @@ Kararlar:
 ## Faz 12: Bildirimler, yönetim ve denetim kaydı
 Branch: `phase/12-bildirim-yonetim`.
 - [x] 12.1 Veritabanı: bildirim tablosu, bildirimi yazan trigger, erişim kuralları (yeni migration) (29.12.2026)
-- [ ] 12.2 Bildirim ekranı, okundu işaretleme, menüde okunmamış sayısı
+- [x] 12.2 Bildirim ekranı, okundu işaretleme, menüde okunmamış sayısı (29.12.2026)
 - [ ] 12.3 Veritabanı: yönetici için kullanıcı listesi, çakışma korumalı rol değiştirme, denetim kaydı okuma (yeni migration)
 - [ ] 12.4 Kullanıcı listesi ve onaylı, parola isteyen rol değiştirme ekranı
 - [ ] 12.5 Denetim kaydı ekranı: salt okunur, süzgeçli, sayfalı
