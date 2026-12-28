@@ -81,7 +81,7 @@ Branch: `phase/07-ogrenci-paneli`. Yeni paket ve yeni migration gerekmiyor: gere
 - [x] 7.2 Öğrenci ana paneli: açık ve sonuçlanan talepler, yeni talep bağlantısı, panel menüsü, boş/yükleniyor/hata durumları (29.12.2026)
 - [x] 7.3 `Taleplerim`: durum filtresi ve sayfalama (29.12.2026)
 - [x] 7.4 Profil: bilgileri gösterme, yalnızca ad soyad düzenleme (29.12.2026)
-- [ ] 7.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [x] 7.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
 - [ ] 7.6 Gerçek geliştirme projesinde denetim, `main`'e birleştirme, GitHub'a gönderme
 
 Kararlar:

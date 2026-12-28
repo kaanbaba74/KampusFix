@@ -607,3 +607,26 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 360 test geçti |
+
+## Alt faz 7.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Tarayıcı denemesi üretim derlemesi, sahte sunucu ve uydurma hesaplarla yapıldı; gerçek projeye bağlanılmadı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 360 test geçti; 45'i Faz 7'de eklendi |
+| 360 px: özet, liste, profil | yatay taşma ve 44 px'ten küçük düğme yok (liste sayfasında ölçüldü); 120 harflik boşluksuz başlık satıra bölünüyor |
+| 1280 px: liste ve yeni talep sayfası | geçti |
+| Süzgeç, sonraki sayfa, boş hesap, sonuçsuz süzgeç, olmayan sayfa | geçti |
+| Adrese başka kullanıcı kimliği ve rol yazma | sonuç değişmedi, başkasının talebi görünmedi |
+| Profil formuna gizli `role` ve `id` alanı ekleme | yalnızca ad değişti |
+| Personel hesabıyla `/panel/talepler` | "Sayfa bulunamadı" |
+| Talep okuması bozukken `/panel` | hata ekranı açıldı, menü yerinde kaldı, teknik ayrıntı görünmedi |
+| Oturumsuz `/panel/profil` | girişe yönlendi (HTTP 307) |
+| CSP başlığı | `unsafe-eval` ve `*` yok |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` / `change_user_role` | yok |
+| Migration ve paket dosyaları | değişmedi |
+| `npm audit` | çalıştırılmadı, kullanıcı onayı bekliyor |
