@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
+import { LinkPending } from "@/components/ui/link-pending";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { getOwnRequestOverview } from "@/features/requests/own-requests";
 import { requestListHref } from "@/features/requests/request-filter";
@@ -29,6 +30,7 @@ export default async function PanelPage() {
             <li key={label}>
               <Link href={href} className={secondaryButtonClass}>
                 {label}
+                <LinkPending />
               </Link>
             </li>
           ))}

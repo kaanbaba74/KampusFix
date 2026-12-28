@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { secondaryButtonClass } from "@/components/ui/button-class";
 import { ChangeForm } from "@/components/ui/change-form";
+import { LinkPending } from "@/components/ui/link-pending";
 import { markAllNotificationsRead, markNotificationRead, openNotification } from "./actions";
 
 const buttonClass = `${secondaryButtonClass} disabled:opacity-60`;
@@ -25,9 +26,10 @@ export function NotificationActions({ notificationId, isRead, requestHref, descr
       {isRead ? (
         <Link href={requestHref} prefetch={false} aria-describedby={describedBy} className={secondaryButtonClass}>
           Talebi aç
+          <LinkPending />
         </Link>
       ) : (
-        <ChangeForm action={openNotification} fields={fields} label="Bildirimin talebini aç">
+        <ChangeForm action={openNotification} fields={fields}>
           {(_state, pending) => (
             <button type="submit" disabled={pending} aria-describedby={describedBy} className={buttonClass}>
               Talebi aç
@@ -36,7 +38,7 @@ export function NotificationActions({ notificationId, isRead, requestHref, descr
         </ChangeForm>
       )}
       {!wasRead && (
-        <ChangeForm action={markNotificationRead} fields={fields} label="Bildirimi okundu say">
+        <ChangeForm action={markNotificationRead} fields={fields}>
           {(_state, pending) =>
             !isRead && (
               <button type="submit" disabled={pending} aria-describedby={describedBy} className={buttonClass}>

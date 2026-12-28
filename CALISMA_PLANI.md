@@ -181,17 +181,17 @@ Branch: `phase/13-arayuz-kalite`.
 - [x] 13.1 Bütün sayfaların ölçümü ve sorun listesi (29.12.2026)
 - [x] 13.2 Telefonda sade üst menü ve panel menüsü, JavaScript kapalıyken de çalışır (29.12.2026)
 - [x] 13.3 Formlarda gönderimden sonra odak: giriş, kayıt, parola, profil (29.12.2026)
-- [ ] 13.4 Yükleniyor işaretleri, ana sayfa metni, küçük erişilebilirlik eksikleri
+- [x] 13.4 Yükleniyor işaretleri, ana sayfa metni, küçük erişilebilirlik eksikleri (29.12.2026)
 - [ ] 13.5 Yerel kabul testi: klavye, 360/768/1280 px, açık ve koyu tema, %200 yakınlaştırma, belgeler
 - [ ] 13.6 `main`'e birleştirme, GitHub'a gönderme
 
 Ölçümde çıkan sorunlar:
 - [x] Telefonda üst menü ve panel menüsü birlikte 242 px yer kaplıyor (yönetici ve öğrenci, 360 px).
 - [x] Giriş, kayıt, parola ve profil formunda gönderimden sonra klavye odağı kayboluyor.
-- [ ] Yavaş bağlantıda "Talepler", "Kullanıcılar", "Denetim kaydı" ve talep detayı açılırken tıklamanın alındığı belli olmuyor; süzgeçte de aynı.
-- [ ] Ana sayfa "talep oluşturma yakında açılacak" diyor; özellik Faz 8'den beri var.
-- [ ] Bildirim formları ekran okuyucuda aynı adla 20 ayrı bölge olarak listeleniyor.
-- [ ] Kısa adlı bağlantılar 44 px'ten dar.
+- [x] Yavaş bağlantıda "Talepler", "Kullanıcılar", "Denetim kaydı" ve talep detayı açılırken tıklamanın alındığı belli olmuyor; süzgeçte de aynı.
+- [x] Ana sayfa "talep oluşturma yakında açılacak" diyor; özellik Faz 8'den beri var.
+- [x] Bildirim formları ekran okuyucuda aynı adla 20 ayrı bölge olarak listeleniyor.
+- [x] Kısa adlı bağlantılar 44 px'ten dar.
 - [x] JavaScript kapalıyken listelerin yerinde yalnızca iskelet kalıyor, nedeni yazmıyor.
 
 Sorun çıkmayanlar: yatay taşma, renk kontrastı, başlık sırası, etiketler, onay penceresinde odağın dönmesi, hata ekranında teknik bilgi.

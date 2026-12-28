@@ -1236,3 +1236,12 @@ Tarih: 29 Aralık 2026
 - Giriş, kayıt, parola ve profil formunda gönderimden sonra odak ilk hatalı alana, yoksa sonuç mesajına gider. Önceden sayfanın başına düşüyordu.
 - Talep ve yorum formu aynı işi ayrı ayrı yapıyordu; hepsi ortak `useResultFocus` kullanıyor.
 - Hata ekranında "Tekrar dene" denince odak sayfa içeriğinde kalır.
+
+## Alt faz 13.4: Yükleniyor işaretleri ve küçük eksikler
+
+Tarih: 29 Aralık 2026
+
+- `loading.tsx` konamayan sayfalara giden bağlantılarda (Talepler, Kullanıcılar, Denetim kaydı, talep detayı, sayfa düğmeleri) sayfa gelene kadar küçük bir işaret yanıp söner; süzgeç düğmesi "Süzülüyor…" yazar. 404 kodları değişmedi.
+- Bildirimler sayfasına `loading.tsx` eklendi: her role açık olduğu için 404 kodunu etkilemez.
+- Ana sayfadaki "talep oluşturma yakında açılacak" yazısı kalktı; yerine kayıt, giriş veya panel düğmesi geldi.
+- Tekrarlanan bildirim formları artık ekran okuyucuda ayrı bölge sayılmıyor. Kısa adlı bağlantıların dokunma alanı en az 44 px.
