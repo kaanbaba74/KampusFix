@@ -9,3 +9,13 @@ export type RequestFormState = {
   photoError?: string;
   message?: string;
 };
+
+export type CommentFormState = {
+  /** Aynı kaldıkça tekrar gönderim ikinci yorum eklemez; yorum kaydedilince yenilenir. */
+  submissionId: string;
+  /** Hatada tekrar gösterilir. */
+  body?: string;
+  bodyError?: string;
+  message?: string;
+  sent?: true;
+};

@@ -897,3 +897,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 556 test geçti |
+
+## Alt faz 10.3: Yorum ekleme
+
+Tarih: 29 Aralık 2026
+
+- `addComment`: önce oturum ve talebi görme yetkisi, sonra form denetimi, talebin durumu, istek sınırı ve kayıt. Yazar formdan alınmaz; formda olmayan bir alan gelirse istek reddedilir.
+- Yorum 1-1000 karakter ve en az bir harf veya rakam. 15 dakikada en çok 15 yorum. HTML düz metin olarak saklanır.
+- Aynı form tekrar gelirse ikinci yorum açılmaz. Yanıt kaybolduysa veya talep bu arada kapandıysa da kaydedilmiş yorumun tekrarı başarı sayılır.
+- Testler: başkasının talebi, oturumsuz istek, sahte yazar, boş, uzun ve HTML yorum, kapalı talep, sınır, çift gönderim, veritabanı hatası.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 586 test geçti |

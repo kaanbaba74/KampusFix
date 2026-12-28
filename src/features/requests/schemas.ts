@@ -43,6 +43,15 @@ export const requestSchema = z.strictObject({
   priority: z.enum(requestPriorities, { error: "Listeden bir öncelik seç." }),
 });
 
+export const commentLimit = 1000;
+
+// Fazladan alan (author_id, created_at...) gelirse istek tümden reddedilir.
+export const commentSchema = z.strictObject({
+  requestId: z.uuid(),
+  submissionId: z.uuid(),
+  body: text({ name: "Yorum", missing: "Yorumunu yaz.", min: 1, max: commentLimit, multiline: true }),
+});
+
 export type RequestInput = z.infer<typeof requestSchema>;
 export type RequestField = keyof RequestInput;
 export const requestFields = Object.keys(requestSchema.shape) as RequestField[];

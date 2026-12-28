@@ -39,6 +39,7 @@ Kullanıcı hesapları · talep içerikleri (konum, açıklama) · yüklenen fot
 | Yeni parola kaydı | 60 | yok | yok |
 | Talep açma | yok | 5 (ayrıca veritabanında günde 20) | yok |
 | Fotoğraf yükleme | yok | 10 | yok |
+| Yorum yazma | yok | 15 (ayrıca veritabanında öğrenciye günde 100) | yok |
 
 Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; her sunucu kopyası ayrı sayar, bu yüzden toplam sınır gevşer. IP, `x-forwarded-for` başlığının son değeridir. Vercel bu başlığı kendisi yazar; başka bir barındırmada başlığı yazan güvenilir bir ara sunucu gerekir. Sınıra takılan form HTTP 429 değil, formdaki hata mesajıyla yanıt alır.
 
