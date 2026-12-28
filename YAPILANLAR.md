@@ -245,3 +245,17 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
 | `npm test` | 93 test geçti |
+
+## Alt faz 4.3: `requests`
+
+Tarih: 28 Aralık 2026
+
+- Başlık 5-120, açıklama 10-2000, konum 2-120 karakter; başta ve sonda boşluk kabul edilmez. Faz 8'deki Zod şeması aynı sınırları kullanmalı.
+- Hesap silinince talep silinmez; `created_by` ve `assigned_to` boşalır. Bu yüzden `created_by` boş olabilir; talebin sahipsiz açılmasını Faz 6 politikası ve Faz 8 sunucu kodu engellemeli.
+- Atanan kişinin personel olması henüz denetlenmiyor (Faz 11). Durum geçiş kuralları Faz 10'da.
+- Dört liste sorgusu için dört indeks. Test, sorguların bu indeksleri kullanabildiğini denetler; gerçek veriyle hız ölçümü Faz 14'te.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 114 test geçti |

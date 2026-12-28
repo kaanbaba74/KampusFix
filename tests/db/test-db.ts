@@ -52,3 +52,20 @@ export async function addUser(tx: Transaction, n: number, role = "student") {
   ]);
   return userId(n);
 }
+
+export async function addRequest(tx: Transaction, createdBy: string) {
+  const { rows } = await tx.query<{ id: string; status: string; priority: string }>(
+    `insert into public.requests (title, description, location, category, created_by)
+     values ('Lamba yanmıyor', 'Koridordaki lamba iki gündür yanmıyor.', 'A Blok 2. kat', 'electrical', $1)
+     returning id, status, priority`,
+    [createdBy],
+  );
+  return rows[0];
+}
+
+// Sıralı tarama ve ayrıca sıralama kapalıyken planın hangi indeksi kullandığını verir.
+export async function planOf(tx: Transaction, sql: string) {
+  await tx.exec("set local enable_seqscan = off; set local enable_sort = off; set local enable_bitmapscan = off;");
+  const { rows } = await tx.query<{ "QUERY PLAN": string }>(`explain ${sql}`);
+  return rows.map((row) => row["QUERY PLAN"]).join("\n");
+}
