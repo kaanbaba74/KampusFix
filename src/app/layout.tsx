@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { SiteHeader } from "@/components/layout/site-header";
 import { appName } from "@/lib/app-info";
 import "./globals.css";
@@ -8,7 +9,10 @@ export const metadata: Metadata = {
   description: "Kampüs arıza ve talep sistemi",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // CSP nonce her istekte değişir; sayfalar bu yüzden istek anında üretilir.
+  await connection();
+
   return (
     // theme-init.js, hydration öncesinde data-theme ekleyebilir.
     <html lang="tr" suppressHydrationWarning>

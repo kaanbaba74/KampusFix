@@ -4,21 +4,21 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] `src/lib/env.ts` içinde Zod ile zorunlu ortam değişkenlerini doğrula.
-- [ ] Değişkenleri sunucu ve tarayıcı olarak ayır; yalnızca `NEXT_PUBLIC_` ile başlaması gereken genel değerleri istemciye aç.
-- [ ] CSP, HSTS (yalnızca HTTPS ortamında), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` ve frame korumasını yapılandır.
-- [ ] `poweredByHeader` kapat.
-- [ ] Hata loglarında env değerlerini, parolaları, tokenları ve kişisel verileri maskele.
-- [ ] Gitleaks veya eşdeğer secret taramasını CI'a ekle.
+- [x] `src/lib/env.ts` içinde Zod ile zorunlu ortam değişkenlerini doğrula.
+- [x] Değişkenleri sunucu ve tarayıcı olarak ayır; yalnızca `NEXT_PUBLIC_` ile başlaması gereken genel değerleri istemciye aç.
+- [x] CSP, HSTS (yalnızca HTTPS ortamında), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` ve frame korumasını yapılandır.
+- [x] `poweredByHeader` kapat.
+- [x] Hata loglarında env değerlerini, parolaları, tokenları ve kişisel verileri maskele.
+- [x] Gitleaks veya eşdeğer secret taramasını CI'a ekle.
 
 ## Güvenlik kapısı
-- [ ] Eksik env durumunda anlaşılır hata veriliyor; değerler loglanmıyor.
-- [ ] CSP gerçek uygulama kaynaklarıyla test edilmiş; rastgele `unsafe-eval`/`*` açılmamış.
-- [ ] Üretimde HTTPS zorunlu.
+- [x] Eksik env durumunda anlaşılır hata veriliyor; değerler loglanmıyor.
+- [x] CSP gerçek uygulama kaynaklarıyla test edilmiş; rastgele `unsafe-eval`/`*` açılmamış.
+- [x] Üretimde HTTPS zorunlu.
 
 ## Kabul kriterleri
-- [ ] Güvenlik başlıkları tarayıcı Network panelinde görülüyor.
-- [ ] Secret taraması temiz.
+- [x] Güvenlik başlıkları tarayıcı Network panelinde görülüyor.
+- [x] Secret taraması temiz.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.
@@ -29,7 +29,7 @@
 6. Bu faz dışındaki özelliklere geçme.
 
 ## Faz raporu
-- Yapılanlar:
-- Test komutları ve gerçek sonuçları:
-- Açık kalanlar:
+- Yapılanlar: Ayrıntı `YAPILANLAR.md`, alt faz 3.1-3.6.
+- Test komutları ve gerçek sonuçları: `npm ci`, lint, typecheck, build geçti; 78 test geçti.
+- Açık kalanlar: gerçek HTTPS sunucusunda HSTS ve yönlendirme denemesi (Faz 16); `npm audit` kullanıcı onayı bekliyor.
 - Sonraki faza geçiş: **Yalnızca tüm kabul kriterleri geçerse.**

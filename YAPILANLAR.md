@@ -120,3 +120,102 @@ Tarayıcı kontrolleri elle yapıldı; otomatik E2E Faz 15'te. Deneme dosyaları
 Not: `loading.tsx` yüzünden dinamik sayfalarda `notFound()` HTTP 200 dönebilir (Next.js davranışı); Faz 10'daki talep detayında dikkate alınmalı.
 
 Faz 3 kullanıcı onayı bekliyor.
+
+## Alt faz 3.1: Ortam değişkenlerinin doğrulanması
+
+Tarih: 28 Aralık 2026
+
+- Faz 2 yerel `main` branch'ine birleştirildi, `phase/03-env-guvenlik` açıldı.
+- `src/lib/env.ts` (`server-only`): service role ve Upstash değerleri. `src/lib/public-env.ts`: tarayıcıya açık Supabase adresi ve anon anahtarı. Ortak doğrulama `src/lib/parse-env.ts` içinde, Zod ile.
+- Doğrulama değer kullanılırken yapılır; hesaplar yokken build ve testler çalışır. Hata yalnızca değişken adını ve nedeni yazar, değeri yazmaz.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` alanına yanlışlıkla `service_role` / `sb_secret_` anahtarı konursa reddedilir.
+- Zod'un `new Function` kullanan hızlandırıcısı `parse-env.ts` içinde kapatıldı (`jitless`). Bu modülü yüklemeden tarayıcıda Zod kullanan kod CSP uyarısı üretebilir; Faz 5 ve 8 formlarında dikkate alınmalı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 59 test geçti |
+| Geçici deneme: `env.ts` Client Component'te | build beklendiği gibi durdu |
+
+## Alt faz 3.2: Sabit güvenlik başlıkları ve HTTPS
+
+Tarih: 28 Aralık 2026
+
+- `src/lib/security-headers.ts` ve `next.config.ts`: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` tüm yanıtlarda. `poweredByHeader` kapalı.
+- HSTS (1 yıl) yalnızca `x-forwarded-proto: https` olan isteklere eklenir. Alt alan adları ve preload, alan adı belli olunca Faz 16'da değerlendirilmeli.
+- `src/proxy.ts`: üretimde HTTP ile gelen sayfa istekleri HTTPS'e 308 ile yönlenir; `localhost` ve `127.0.0.1` hariç. Uygulamanın önündeki sunucunun (Vercel) `x-forwarded-proto` göndermesi gerekir.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 62 test geçti |
+| Üretim sunucusu, `curl`: ana sayfa, 404 ve `theme-init.js` | başlıklar var, `X-Powered-By` yok |
+| `x-forwarded-proto` başlığı elle verilerek HSTS ve yönlendirme | geçti (gerçek HTTPS sunucusu Faz 16'da) |
+
+## Alt faz 3.3: Nonce tabanlı CSP
+
+Tarih: 28 Aralık 2026
+
+- `src/proxy.ts` her istekte yeni nonce üretir; Next.js bunu kendi betiklerine ekler. Üretim politikasında `unsafe-inline`, `unsafe-eval` ve `*` yok.
+- Nonce statik sayfaya eklenemediği için kök layout `connection()` çağırır; sayfalar artık istek anında üretilir ve CDN'de önbelleğe alınmaz.
+- Geliştirmede yalnızca `style-src 'unsafe-inline'` eklenir. `unsafe-eval` orada da kapalı; bu yüzden `npm run dev` konsolunda React'in "eval() is not supported" bildirimi görünür, uygulama çalışır.
+- Supabase adresi henüz izinli değil. Tarayıcıdan Supabase'e bağlanınca (`connect-src`) ve imzalı fotoğraf adreslerinde (`img-src`) yalnızca o proje adresi eklenmeli.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 64 test geçti |
+| Tarayıcı, üretim derlemesi: ana sayfa, menü geçişi, 404 | CSP ihlali yok |
+| Tarayıcı: koyu tema seçimi, yenileme sonrası kalıcılık | geçti |
+| Geçici deneme: sayfa hatası, yükleniyor iskeleti, "Tekrar dene" | geçti |
+| Geçici deneme: kök layout hatası | genel hata sayfası açıldı, koyu tema korundu |
+| Sayfaya sonradan eklenen satır içi ve dış kaynaklı betik | ikisi de engellendi |
+
+## Alt faz 3.4: Sunucu loglarında maskeleme
+
+Tarih: 28 Aralık 2026
+
+- Next.js yakalanmayan hatanın metnini olduğu gibi loga yazıyordu. `src/instrumentation.ts` üretimde sunucu başlarken `console` çıktısını `src/lib/redact.ts` üzerinden geçirir.
+- Gizlenenler: gizli env değerleri, parola/token/anahtar alanları, `Authorization`, çerez, JWT, adres içi parola, e-posta, cep telefonu, T.C. kimlik no. Hata türü, yığın izi ve hata kodu kalır.
+- Sınır: ad, öğrenci numarası ve serbest metin (talep açıklaması gibi) kalıpla tanınamaz; bunlar loga hiç verilmemeli. Geliştirme modunda maskeleme yok. `console` dışından yazılan çıktı kapsam dışı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 78 test geçti |
+| Geçici deneme, üretim sunucusu: hata metninde uydurma parola, e-posta ve env değeri | logda ve sayfada görünmedi |
+| Geçici deneme, üretim sunucusu: eksik Upstash değerleri | logda değişken adlarıyla anlaşılır hata, sayfada genel mesaj |
+
+## Alt faz 3.5: Kabul testi
+
+Tarih: 28 Aralık 2026
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci --no-audit --prefer-offline` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 78 test geçti |
+| Tarayıcı, üretim derlemesi, 360 px: başlıklar, Açık/Sistem/Koyu tema, 404, taşma | geçti, CSP ihlali yok |
+| Tarayıcı paketinde `SERVICE_ROLE` / `UPSTASH` adı | yok |
+| Tüm Git geçmişinde anahtar kalıbı araması (`git log -p` + `grep`) | eşleşme yok; geçmişteki tek env dosyası `.env.example` |
+| `npm audit` | çalıştırılmadı: paket listesini npm sunucusuna gönderir, kullanıcı onayı bekliyor. Bağımlılıklar Faz 2'den beri değişmedi |
+
+- Geçmiş araması Gitleaks'in yerini tutmaz; "Secret taraması temiz" kriteri 3.6'ya kadar açık.
+- 404 sayfasındaki "Ana sayfaya dön" tam sayfa yenileyerek açılıyor. Faz 3 öncesi sürümde de aynı; CSP ile ilgisi yok.
+
+Kalan: 3.6, private GitHub deposu ve gönderim onayı bekliyor.
+
+## Alt faz 3.6: CI'da Gitleaks, Faz 3 tamam
+
+Tarih: 28 Aralık 2026
+
+- `.github/workflows/secret-scan.yml`: her push ve pull request'te tüm Git geçmişini Gitleaks 8.30.1 ile tarar. İndirilen dosya SHA-256 ile doğrulanır, `actions/checkout` commit kimliğiyle sabittir, iş yalnızca okuma yetkisi alır.
+- `main` ve `phase/03-env-guvenlik`, kullanıcı onayıyla private GitHub deposuna gönderildi. Gönderimden önce commit'lerdeki e-posta GitHub noreply adresiyle değiştirildi; commit kimlikleri bu yüzden değişti, içerik aynı kaldı.
+
+| Kontrol | Sonuç |
+|---|---|
+| Gönderim öncesi deponun oturumsuz erişime kapalı olması | geçti |
+| GitHub Actions: "Secret taraması" | yeşil (sonucu kullanıcı bildirdi) |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti, 78 test |
+
+Faz 3 henüz `main`'e birleştirilmedi. Faz 4 kullanıcı onayını bekliyor.
