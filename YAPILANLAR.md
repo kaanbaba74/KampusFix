@@ -1274,3 +1274,12 @@ Sınır: Denemeler Edge ile yapıldı. Gerçek telefonda ve gerçek ekran okuyuc
 | `npm test` | 760 test geçti (9'u yeni) |
 
 13.2, 13.3 ve 13.4 aynı çalışmada yazıldı; kontroller üçünün birleşik hâlinde çalıştırıldı, her commit'te ayrıca tekrarlanmadı.
+
+## Alt faz 13.6: Birleştirme, Faz 13 tamam
+
+Tarih: 29 Aralık 2026
+
+- Bu fazda veritabanı değişmedi; migration yok. Yetki, RLS ve sunucu denetimleri de değişmedi. Yeni paket eklenmedi.
+- Faz 13 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek telefon ve ekran okuyucuyla deneme, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15), gerçek hesapla deneme, Upstash hesabı, `npm audit` onayı.

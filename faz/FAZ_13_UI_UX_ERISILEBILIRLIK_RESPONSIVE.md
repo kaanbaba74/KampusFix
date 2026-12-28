@@ -4,19 +4,19 @@
 **Çalışma kuralı:** Yalnızca bu fazı uygula. Önceki fazın kabul kriterleri geçmeden ilerleme.
 
 ## Görevler
-- [ ] Tutarlı renk, tipografi, boşluk ve bileşen sistemi uygula.
-- [ ] Form hata mesajları alanla ilişkilendirilsin; klavye odağı görünür olsun.
-- [ ] Kontrast, başlık hiyerarşisi, etiketler ve klavye navigasyonunu kontrol et.
-- [ ] Mobil menü, tablolar, formlar ve panelleri küçük ekranlarda test et.
-- [ ] Yükleniyor, boş, başarı ve hata durumlarını her kritik ekranda tamamla.
-- [ ] Kullanıcıya teknik stack trace veya veritabanı hatası gösterme.
+- [x] Tutarlı renk, tipografi, boşluk ve bileşen sistemi uygula.
+- [x] Form hata mesajları alanla ilişkilendirilsin; klavye odağı görünür olsun.
+- [x] Kontrast, başlık hiyerarşisi, etiketler ve klavye navigasyonunu kontrol et.
+- [x] Mobil menü, tablolar, formlar ve panelleri küçük ekranlarda test et.
+- [x] Yükleniyor, boş, başarı ve hata durumlarını her kritik ekranda tamamla.
+- [x] Kullanıcıya teknik stack trace veya veritabanı hatası gösterme.
 
 ## Güvenlik kapısı
-- [ ] UI hiçbir zaman yetkilendirmenin tek katmanı değil.
-- [ ] Hassas veri DOM'a gereksiz yere gönderilmiyor.
+- [x] UI hiçbir zaman yetkilendirmenin tek katmanı değil.
+- [x] Hassas veri DOM'a gereksiz yere gönderilmiyor.
 
 ## Kabul kriterleri
-- [ ] Temel akışlar klavye ile kullanılabiliyor; mobil taşma yok.
+- [x] Temel akışlar klavye ile kullanılabiliyor; mobil taşma yok.
 
 ## Cursor'a çalışma talimatı
 1. Önce mevcut kodu ve ilgili dokümanları incele; dosyaları görmeden varsayım yapma.
@@ -27,7 +27,7 @@
 6. Bu faz dışındaki özelliklere geçme.
 
 ## Faz raporu
-- Yapılanlar:
-- Test komutları ve gerçek sonuçları:
-- Açık kalanlar:
+- Yapılanlar: `YAPILANLAR.md`, alt faz 13.1-13.6
+- Test komutları ve gerçek sonuçları: `YAPILANLAR.md`, alt faz 13.5
+- Açık kalanlar: `YAPILANLAR.md`, alt faz 13.6
 - Sonraki faza geçiş: **Yalnızca tüm kabul kriterleri geçerse.**

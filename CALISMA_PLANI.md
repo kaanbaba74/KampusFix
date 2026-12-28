@@ -183,7 +183,7 @@ Branch: `phase/13-arayuz-kalite`.
 - [x] 13.3 Formlarda gönderimden sonra odak: giriş, kayıt, parola, profil (29.12.2026)
 - [x] 13.4 Yükleniyor işaretleri, ana sayfa metni, küçük erişilebilirlik eksikleri (29.12.2026)
 - [x] 13.5 Yerel kabul testi: klavye, 360/768/1280 px, açık ve koyu tema, %200 yakınlaştırma, belgeler (29.12.2026)
-- [ ] 13.6 `main`'e birleştirme, GitHub'a gönderme
+- [x] 13.6 `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Ölçümde çıkan sorunlar:
 - [x] Telefonda üst menü ve panel menüsü birlikte 242 px yer kaplıyor (yönetici ve öğrenci, 360 px).
