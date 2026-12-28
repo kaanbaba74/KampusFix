@@ -1228,3 +1228,11 @@ Tarih: 29 Aralık 2026
 - Açılıp kapanmayı tarayıcının kendi `details` öğesi yapar; JavaScript kapalıyken de çalışır. JavaScript açıkken sayfa değişince, Esc ile, dışarı dokununca ve sekme tuşuyla çıkınca kapanır.
 - Alt sayfalarda da bölüm işaretlenir (örneğin talep detayında "Talepler"). Okunmamış sayısı kapalı menüde de görünür ve yine tek istekle yenilenir.
 - JavaScript kapalıyken listelerin neden gelmediği panelde yazar.
+
+## Alt faz 13.3: Formlarda gönderimden sonra odak
+
+Tarih: 29 Aralık 2026
+
+- Giriş, kayıt, parola ve profil formunda gönderimden sonra odak ilk hatalı alana, yoksa sonuç mesajına gider. Önceden sayfanın başına düşüyordu.
+- Talep ve yorum formu aynı işi ayrı ayrı yapıyordu; hepsi ortak `useResultFocus` kullanıyor.
+- Hata ekranında "Tekrar dene" denince odak sayfa içeriğinde kalır.

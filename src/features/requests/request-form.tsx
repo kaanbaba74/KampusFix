@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/text-field";
+import { useResultFocus } from "@/components/ui/use-result-focus";
 import { requestCategories, requestPriorities } from "@/lib/db-enums";
 import { createRequest } from "./actions";
 import type { RequestFormState } from "./form-state";
@@ -27,12 +28,7 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
   const photoError = pending ? "" : (clientPhotoError ?? state.photoError);
   const problem: Problem = pending ? {} : (clientProblem ?? state);
 
-  // Hatada odak ilk hatalı alana, yoksa mesaja gider.
-  useEffect(() => {
-    if (pending || !(clientProblem ?? state).message) return;
-    const target = form.current?.querySelector<HTMLElement>("[aria-invalid=true]");
-    (target ?? form.current?.querySelector<HTMLElement>("[data-message]"))?.focus();
-  }, [state, clientProblem, pending]);
+  useResultFocus(form, clientProblem ?? state, pending);
 
   function putPhoto(file: File | null) {
     const input = form.current?.querySelector<HTMLInputElement>("[name=photo]");

@@ -1,8 +1,10 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useId, useRef } from "react";
 import { buttonClass } from "@/components/ui/button-class";
+import { FocusedNotice } from "@/components/ui/focused-notice";
 import { TextField } from "@/components/ui/text-field";
+import { useResultFocus } from "@/components/ui/use-result-focus";
 import type { AuthFormAction } from "./form-state";
 
 export type AuthField = {
@@ -24,21 +26,17 @@ export function AuthForm({
   hidden?: Record<string, string>;
 }) {
   const id = useId();
+  const form = useRef<HTMLFormElement>(null);
   const [state, submit, pending] = useActionState(action, {});
+  useResultFocus(form, state, pending);
 
-  if (state.done) {
-    return (
-      <p role="status" className="rounded-card border border-border bg-card p-4 text-card-foreground">
-        {state.done}
-      </p>
-    );
-  }
+  if (state.done) return <FocusedNotice>{state.done}</FocusedNotice>;
 
   return (
     // Doğrulama sunucuda yapılır; tarayıcının kendi uyarıları yerine Türkçe mesajlar gösterilir.
-    <form action={submit} noValidate className="flex flex-col gap-4">
+    <form ref={form} action={submit} noValidate className="flex flex-col gap-4">
       {state.message && (
-        <p role="alert" className="rounded-control border border-destructive p-3 text-destructive">
+        <p role="alert" tabIndex={-1} data-message className="rounded-control border border-destructive p-3 text-destructive">
           {state.message}
         </p>
       )}
