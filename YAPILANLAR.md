@@ -1300,3 +1300,5 @@ Tarih: 29 Aralık 2026
 | lint, typecheck, build (env değerleri boşken), 760 test | geçti |
 
 Açık: gerçek telefon, gerçek ekran okuyucu, Safari ve Firefox denenmedi.
+
+`npm audit` (29 Aralık 2026, kullanıcı onayıyla): geliştirme paketleri dahil bilinen güvenlik açığı yok.
