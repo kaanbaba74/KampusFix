@@ -219,3 +219,107 @@ Tarih: 28 Aralık 2026
 | `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti, 78 test |
 
 Faz 3 henüz `main`'e birleştirilmedi. Faz 4 kullanıcı onayını bekliyor.
+
+## Alt faz 4.1: Veritabanı test altyapısı
+
+Tarih: 28 Aralık 2026
+
+- `phase/04-supabase-sema` branch'i `main`'den açıldı; çalışma alanı temizdi ve `main` GitHub ile aynıydı.
+- `@electric-sql/pglite` 0.3.16 geliştirme bağımlılığı olarak kuruldu (gerekçe `CALISMA_PLANI.md` içinde). Daha yeni sürümler PostgreSQL 19 içeriyor; Supabase'e yakın olması için PostgreSQL 17.5 içeren son sürüm seçildi.
+- `tests/db/test-db.ts`: boş veritabanı açar, Supabase'in hazır rollerini ve geniş varsayılan yetkilerini taklit eder, `supabase/migrations` altındaki dosyaları sırayla uygular.
+- Sınır: Bu bir taklit. Auth, Data API ve Storage davranışı burada denenmez; gerçek proje 4.7'de denetlenecek.
+
+Komut sonuçları 4.2 ile birlikte alındı.
+
+## Alt faz 4.2: Enum'lar ve `profiles`
+
+Tarih: 28 Aralık 2026
+
+- İlk migration: rol, kategori, öncelik ve durum enum'ları, `updated_at` trigger'ı, `profiles` tablosu.
+- `src/lib/db-enums.ts` enum'ların tek TypeScript karşılığı; durum rozeti de tipini buradan alır. Test, iki tarafın aynı olduğunu denetler.
+- E-posta `profiles` içinde tekrarlanmaz. Ad boş bırakılabilir. Auth kullanıcısı silinince profil de silinir.
+- RLS açık, politika yok. `anon` ve `authenticated` yetkileri ayrıca geri alındı; yalnızca `service_role` erişebilir. Yetkiler açık yazıldı, çünkü Supabase'in yeni tablolara verdiği varsayılan yetki projeye göre değişebiliyor.
+- `tests/db/security.test.ts` tabloları kendisi bulur; RLS'siz veya yetkisi açık kalan yeni bir tablo eklenirse test kalır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 93 test geçti |
+
+## Alt faz 4.3: `requests`
+
+Tarih: 28 Aralık 2026
+
+- Başlık 5-120, açıklama 10-2000, konum 2-120 karakter; başta ve sonda boşluk kabul edilmez. Faz 8'deki Zod şeması aynı sınırları kullanmalı.
+- Hesap silinince talep silinmez; `created_by` ve `assigned_to` boşalır. Bu yüzden `created_by` boş olabilir; talebin sahipsiz açılmasını Faz 6 politikası ve Faz 8 sunucu kodu engellemeli.
+- Atanan kişinin personel olması henüz denetlenmiyor (Faz 11). Durum geçiş kuralları Faz 10'da.
+- Dört liste sorgusu için dört indeks. Test, sorguların bu indeksleri kullanabildiğini denetler; gerçek veriyle hız ölçümü Faz 14'te.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 114 test geçti |
+
+## Alt faz 4.4: `request_comments` ve `audit_log`
+
+Tarih: 28 Aralık 2026
+
+- Yorum 1-1000 karakter. Talep silinince yorumları da silinir; yazar silinince yorum kalır, yazar bilgisi boşalır. Düzenleme kapsamda olmadığı için yorumda `updated_at` yok.
+- `audit_log` yalnızca eklenir: `service_role` bile güncelleyemez, silemez. Talep silinse de kaydı kalır.
+- `audit_log.details` en fazla 2000 bayt; yalnızca değişen alanlar yazılmalı. Kişisel veri yazılmaması kod kuralıdır, veritabanı bunu tanıyamaz.
+- Kayıtları yazan kod veya trigger henüz yok (Faz 11 ve 12).
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 128 test geçti |
+
+## Alt faz 4.5: `docs/DATABASE.md`
+
+Tarih: 28 Aralık 2026
+
+- Şema diyagramı, enum değerleri, metin sınırları, silme davranışı, erişim, indeksler ve yeni migration adımları yazıldı.
+- Geliştirme ve üretim ayrı Supabase projeleri olacak; üretim projesi Faz 16'da açılacak.
+
+Yalnızca belge değişti; kod komutları yeniden çalıştırılmadı.
+
+## Alt faz 4.6: Uzak kontrol komutu ve yerel kabul testi
+
+Tarih: 28 Aralık 2026
+
+- `npm run db:check`: `.env.local` değerleriyle gerçek projeye bağlanır; tabloların varlığını, `anon` erişiminin reddini ve `audit_log`'un değiştirilemediğini denetler. Anahtar veya satır içeriği yazdırmaz, veri değiştirmez. `npm test` kapsamında değildir.
+- `supabase/.temp` ve `supabase/.branches` Git dışında bırakıldı.
+- CSP değişmedi: tarayıcı henüz Supabase'e bağlanmıyor.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm ci` | geçti |
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 128 test geçti; tüm migration'lar boş PostgreSQL 17.5'e sırayla uygulandı |
+| `npm run db:check`, yerel sahte sunucu | doğru anahtarla geçti; yanlış anahtar ve eksik değerlerde beklendiği gibi kaldı |
+| Tarayıcı paketinde `SERVICE_ROLE` / `pglite` | yok |
+| Branch değişikliklerinde anahtar kalıbı araması | eşleşme yok |
+| `npm audit` | çalıştırılmadı: paket listesini npm sunucusuna gönderir, kullanıcı onayı bekliyor. Bu fazda bir geliştirme paketi eklendi |
+
+Kalan: 4.7. Gerçek Supabase projesine henüz bağlanılmadı.
+
+## Alt faz 4.7: Supabase projesi, Faz 4 tamam
+
+Tarih: 28 Aralık 2026
+
+- Kullanıcının izniyle Supabase'de `KampusFix` organizasyonu açıldı; `kampusfix-dev` geliştirme projesi (Frankfurt, PostgreSQL 17) oluşturuldu. Veritabanı parolasını ve `.env.local` değerlerini kullanıcı girdi.
+- Üç migration, kullanıcı onayıyla Supabase CLI 3.8.0 ile uygulandı. Bu sürümde `db push` varsayılan olarak yerel veritabanını hedefler; uzak proje için `--remote` gerekir.
+- CLI, projeyi "production" diye etiketliyor; bu bizim geliştirme projemiz. Üretim projesi Faz 16'da ayrı açılacak.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run`, uygulama sonrası | uygulanacak migration kalmadı |
+| `migration list --remote` | üç migration yerelde ve uzakta aynı |
+| `npm run db:check`, gerçek proje | 9 test geçti |
+| Uzak yetki sorgusu (salt okunur) | `anon` ve `authenticated` yetkisiz; `service_role` için `audit_log` yalnızca okuma ve ekleme; RLS dört tabloda açık |
+| `db advisors --remote` | uyarı veya hata yok, 12 bilgi notu |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti, 128 test |
+
+Bilgi notları: 4 tabloda politika yok (bilerek, Faz 6'ya kadar), 6 indeks henüz kullanılmadı (tablolar boş), `request_comments.author_id` ve `audit_log.actor_id` indekssiz. Son ikisi yalnızca hesap silinirken aranıyor; gerekirse Faz 14'te ölçülüp eklenir.
+
+Açık: `npm audit` kullanıcı onayı bekliyor. Branch GitHub'a gönderilmedi ve `main`'e birleştirilmedi. Faz 5 kullanıcı onayını bekliyor.

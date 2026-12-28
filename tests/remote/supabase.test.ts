@@ -1,0 +1,34 @@
+import { createClient } from "@supabase/supabase-js";
+import { describe, expect, it } from "vitest";
+import { getSupabaseAdminEnv } from "@/lib/env";
+import { getPublicEnv } from "@/lib/public-env";
+
+const tables = ["profiles", "requests", "request_comments", "audit_log"];
+const noId = "00000000-0000-4000-8000-000000000000";
+const permissionDenied = "42501";
+
+// Env değerleri her testte okunur; eksikse hata yalnızca değişken adını yazar.
+function connect(kind: "anon" | "service") {
+  const { NEXT_PUBLIC_SUPABASE_URL: url, NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey } = getPublicEnv();
+  const key = kind === "anon" ? anonKey : getSupabaseAdminEnv().SUPABASE_SERVICE_ROLE_KEY;
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+// Hiçbir test veri yazmaz veya satır içeriği yazdırmaz.
+describe("uzak Supabase projesi", () => {
+  it.each(tables)("%s: tablo var ve service_role okuyabiliyor", async (table) => {
+    const { error } = await connect("service").from(table).select("id").limit(1);
+    expect(error?.code ?? "hata yok").toBe("hata yok");
+  });
+
+  it.each(tables)("%s: anon erişimi reddediliyor", async (table) => {
+    const { error } = await connect("anon").from(table).select("id").limit(1);
+    expect(error?.code).toBe(permissionDenied);
+  });
+
+  it("audit_log service_role ile bile değiştirilemiyor", async () => {
+    // Eşleşen kayıt yok; yetki verilmiş olsa bile veri değişmez.
+    const { error } = await connect("service").from("audit_log").update({ action: "a.b" }).eq("record_id", noId);
+    expect(error?.code).toBe(permissionDenied);
+  });
+});

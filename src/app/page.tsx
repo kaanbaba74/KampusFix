@@ -1,4 +1,5 @@
-import { StatusBadge, type RequestStatus } from "@/features/requests/status-badge";
+import { StatusBadge } from "@/features/requests/status-badge";
+import type { RequestStatus } from "@/lib/db-enums";
 
 const steps = [
   { title: "Bildir", text: "Arızanın yerini ve ne olduğunu yaz, istersen fotoğraf ekle." },
