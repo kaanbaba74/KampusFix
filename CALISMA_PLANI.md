@@ -149,7 +149,7 @@ Branch: `phase/11-personel-paneli`.
 - [x] 11.3 Arayüz: personel listesi ve süzgeçler, personelin özet sayfası (29.12.2026)
 - [x] 11.4 Arayüz: detayda durum, öncelik ve atama işlemleri, kapatma onayı (29.12.2026)
 - [x] 11.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler (29.12.2026)
-- [ ] 11.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
+- [x] 11.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Kararlar:
 - **Görünüm:** Süzgeçli ve sayfalı liste; kanban yok. Faz dosyası ikisinden birini yeterli sayıyor, liste 360 px'e de uyuyor.
