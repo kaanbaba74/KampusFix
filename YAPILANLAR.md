@@ -705,3 +705,17 @@ Tarih: 29 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 419 test geçti |
+
+## Alt faz 8.5: Talep formu
+
+Tarih: 29 Aralık 2026
+
+- `/panel/talepler/yeni` artık talep formu: kategori, konum, başlık, açıklama, öncelik. Yanlış alanlar göndermeden önce tarayıcıda gösterilir; asıl denetim sunucudadır. Form JavaScript kapalıyken de çalışır.
+- Hatada odak ilk hatalı alana, alana bağlı olmayan sorunda mesaja gider. Yazılanlar ve seçimler korunur. Gönderirken düğme kapanır.
+- Talep açılınca `Taleplerim` sayfasında bildirim görünür ve odak ona gider.
+- Etiketli çok satırlı alan ve seçim listesi `src/components/ui/text-field.tsx` dosyasına eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 419 test geçti |
