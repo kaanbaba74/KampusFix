@@ -1393,3 +1393,12 @@ Tarih: 29 Aralık 2026
 | `npm run db:check` | 26 test geçti (sağlık denetimi gerçek geliştirme projesinde) |
 
 Kontroller 14.3-14.6'nın birleşik hâlinde çalıştırıldı, her commit'te ayrıca tekrarlanmadı.
+
+## Alt faz 14.7: Birleştirme, Faz 14 tamam
+
+Tarih: 29 Aralık 2026
+
+- Veritabanı değişmedi, migration yok. Yetki, RLS ve CSP değişmedi, yeni paket eklenmedi.
+- Faz 14 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek sunucuda ölçüm ve uptime servisi (Faz 16), Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15).

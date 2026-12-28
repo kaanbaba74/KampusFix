@@ -15,7 +15,7 @@
 - [x] [FAZ 11 — Personel Paneli, Atama ve İş Akışı](faz/FAZ_11_PERSONEL_PANELI_ATAMA_VE_IS_AKISI.md)
 - [x] [FAZ 12 — Bildirimler, Yönetim ve Audit](faz/FAZ_12_BILDIRIMLER_VE_ADMIN_AUDIT.md)
 - [x] [FAZ 13 — UI/UX, Erişilebilirlik ve Responsive Kalite](faz/FAZ_13_UI_UX_ERISILEBILIRLIK_RESPONSIVE.md)
-- [ ] [FAZ 14 — Performans, Loglama ve Gözlemlenebilirlik](faz/FAZ_14_PERFORMANS_LOG_VE_GOZLEMLENEBILIRLIK.md)
+- [x] [FAZ 14 — Performans, Loglama ve Gözlemlenebilirlik](faz/FAZ_14_PERFORMANS_LOG_VE_GOZLEMLENEBILIRLIK.md)
 - [ ] [FAZ 15 — Otomatik Test, Güvenlik ve Regresyon](faz/FAZ_15_OTOMATIK_TEST_GUVENLIK_REGRESYON.md)
 - [ ] [FAZ 16 — Staging, Production Yayını ve Teslim](faz/FAZ_16_STAGING_PRODUCTION_YAYIN_VE_TESLIM.md)
 
