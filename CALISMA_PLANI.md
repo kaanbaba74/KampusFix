@@ -16,7 +16,7 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 
 ## Faz 3: Ortam değişkenleri ve güvenlik başlıkları
 Branch: `phase/03-env-guvenlik`. Yeni paket gerekmiyor.
-- [ ] 3.1 Zod ile env doğrulama; sunucu ve tarayıcı değişkenlerinin ayrılması
+- [x] 3.1 Zod ile env doğrulama; sunucu ve tarayıcı değişkenlerinin ayrılması (28.12.2026)
 - [ ] 3.2 Sabit güvenlik başlıkları, HSTS ve HTTPS yönlendirmesi, `poweredByHeader` kapalı
 - [ ] 3.3 Nonce tabanlı CSP; üretim derlemesinde tarayıcı denemesi
 - [ ] 3.4 Sunucu loglarında gizli değer ve kişisel veri maskeleme

@@ -120,3 +120,19 @@ Tarayıcı kontrolleri elle yapıldı; otomatik E2E Faz 15'te. Deneme dosyaları
 Not: `loading.tsx` yüzünden dinamik sayfalarda `notFound()` HTTP 200 dönebilir (Next.js davranışı); Faz 10'daki talep detayında dikkate alınmalı.
 
 Faz 3 kullanıcı onayı bekliyor.
+
+## Alt faz 3.1: Ortam değişkenlerinin doğrulanması
+
+Tarih: 28 Aralık 2026
+
+- Faz 2 yerel `main` branch'ine birleştirildi, `phase/03-env-guvenlik` açıldı.
+- `src/lib/env.ts` (`server-only`): service role ve Upstash değerleri. `src/lib/public-env.ts`: tarayıcıya açık Supabase adresi ve anon anahtarı. Ortak doğrulama `src/lib/parse-env.ts` içinde, Zod ile.
+- Doğrulama değer kullanılırken yapılır; hesaplar yokken build ve testler çalışır. Hata yalnızca değişken adını ve nedeni yazar, değeri yazmaz.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` alanına yanlışlıkla `service_role` / `sb_secret_` anahtarı konursa reddedilir.
+- Zod'un `new Function` kullanan hızlandırıcısı `parse-env.ts` içinde kapatıldı (`jitless`). Bu modülü yüklemeden tarayıcıda Zod kullanan kod CSP uyarısı üretebilir; Faz 5 ve 8 formlarında dikkate alınmalı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 59 test geçti |
+| Geçici deneme: `env.ts` Client Component'te | build beklendiği gibi durdu |
