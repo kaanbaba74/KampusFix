@@ -1369,3 +1369,27 @@ Tarih: 29 Aralık 2026
 - Denetim veri okumaz: veritabanının oturumsuz sorguyu reddetmesi çalıştığını gösterir. Auth servisini ve fotoğraf deposunu ayrıca denetlemez.
 - Sonuç 10 saniye saklanır; aynı anda gelen 30 istek Supabase'e tek çağrı olarak gider.
 - Adresi düzenli yoklayacak uptime servisi yayından sonra (Faz 16) bağlanır; hesap gerektirir.
+
+## Alt faz 14.6: Sızıntı, kesinti ve yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Üretim derlemesi, sahte Supabase, uydurma hesaplar ve Edge ile denendi.
+
+| Deneme | Sonuç |
+|---|---|
+| İki hesap ve oturumsuz ziyaretçi, aynı anda 72 sayfa isteği | kimse başkasının verisini görmedi; yanıtlar `private, no-store` |
+| Fotoğraf adresi | `private, no-store`; başkası 404 alır |
+| Supabase yanıt vermiyor, bağlantı yok, HTTP 500 | süre sınırında genel hata; oturum silinmedi |
+| Upstash yok, yanlış anahtar, hata, bozuk yanıt, yanıt vermiyor | aynı sınırlar bellekte sayıldı, en çok 1 sn beklendi |
+| Kayıtlarda e-posta, ad, talep metni, parola, anahtar, token | yok |
+| Faz 13 menü, klavye, odak ve telefon denemeleri | 64 denemenin hepsi geçti |
+| CSP | değişmedi |
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 780 test geçti (20'si yeni) |
+| `npm run db:check` | 26 test geçti (sağlık denetimi gerçek geliştirme projesinde) |
+
+Kontroller 14.3-14.6'nın birleşik hâlinde çalıştırıldı, her commit'te ayrıca tekrarlanmadı.
