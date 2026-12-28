@@ -49,14 +49,19 @@ describe("tüm tablolar", () => {
         "execute private.can_attach_photo",
         "profiles SELECT",
         "profiles.full_name UPDATE",
-        "requests SELECT",
+        "execute public.get_request_comments",
+        "execute public.get_request_history",
+        // assigned_to ve author_id bilerek yok: öğrenci personelin kimlik numarasını göremez.
+        ...[
+          "id", "title", "description", "location", "category", "priority", "status",
+          "created_by", "submission_id", "photo_id", "created_at", "updated_at",
+        ].map((column) => `requests.${column} SELECT`),
         ...["title", "description", "location", "category", "priority", "submission_id", "photo_id"].map(
           (column) => `requests.${column} INSERT`,
         ),
         ...["status", "priority", "assigned_to"].map((column) => `requests.${column} UPDATE`),
-        "request_comments SELECT",
-        "request_comments.request_id INSERT",
-        "request_comments.body INSERT",
+        ...["id", "request_id", "body", "submission_id", "created_at"].map((column) => `request_comments.${column} SELECT`),
+        ...["request_id", "body", "submission_id"].map((column) => `request_comments.${column} INSERT`),
         "audit_log SELECT",
       ],
     ],

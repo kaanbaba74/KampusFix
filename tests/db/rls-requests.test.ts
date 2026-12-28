@@ -40,6 +40,9 @@ describe("talep ve yorum erişimi", () => {
     });
   const count = async (tx: Transaction, sql: string, params: unknown[] = []) => (await tx.query(sql, params)).rows.length;
 
+  const authorsOf = async (tx: Transaction, body: string) =>
+    (await tx.query("select author_id from public.request_comments where body = $1", [body])).rows;
+
   it("student yalnızca kendi talebini ve yorumlarını görür", async () => {
     await scenario(async (tx, { own, other }) => {
       await actAs(tx, student);
@@ -71,7 +74,12 @@ describe("talep ve yorum erişimi", () => {
   it("student talebi kendi adına, yeni ve atanmamış açılır", async () => {
     await scenario(async (tx) => {
       await actAs(tx, student);
-      const { rows } = await tx.query(`${newRequest} returning created_by, status, assigned_to, priority`);
+      await tx.query(newRequest);
+      // assigned_to kullanıcı oturumuyla okunamaz.
+      await actAsOwner(tx);
+      const { rows } = await tx.query(
+        "select created_by, status, assigned_to, priority from public.requests where title = 'Musluk akıtıyor'",
+      );
       expect(rows).toEqual([{ created_by: student, status: "new", assigned_to: null, priority: "high" }]);
     });
   });
@@ -117,11 +125,12 @@ describe("talep ve yorum erişimi", () => {
   it.each([staff, admin])("personel ve admin durum, öncelik ve atamayı değiştirir (%s)", async (id) => {
     await scenario(async (tx, { own }) => {
       await actAs(tx, id);
-      const { rows } = await tx.query(
-        `update public.requests set status = 'progress', priority = 'high', assigned_to = $1 where id = $2
-         returning status, priority, assigned_to`,
-        [staff, own],
-      );
+      await tx.query("update public.requests set status = 'progress', priority = 'high', assigned_to = $1 where id = $2", [
+        staff,
+        own,
+      ]);
+      await actAsOwner(tx);
+      const { rows } = await tx.query("select status, priority, assigned_to from public.requests where id = $1", [own]);
       expect(rows).toEqual([{ status: "progress", priority: "high", assigned_to: staff }]);
     });
   });
@@ -156,16 +165,19 @@ describe("talep ve yorum erişimi", () => {
       await tx.query("update public.requests set assigned_to = $1 where id = $2", [staff, own]);
       await tx.query("update public.profiles set role = 'student' where id = $1", [staff]);
       await actAs(tx, admin);
-      const sql = "update public.requests set status = 'progress', assigned_to = assigned_to where id = $1 returning id";
-      expect(await count(tx, sql, [own])).toBe(1);
+      const sql = "update public.requests set status = 'progress', assigned_to = $2 where id = $1 returning id";
+      expect(await count(tx, sql, [own, staff])).toBe(1);
     });
   });
 
   it("student kendi talebine kendi adıyla yorum yazar, başkasınınkine yazamaz", async () => {
     await scenario(async (tx, { own, other }) => {
       await actAs(tx, student);
-      const add = "insert into public.request_comments (request_id, body) values ($1, 'Teşekkürler') returning author_id";
-      expect((await tx.query(add, [own])).rows).toEqual([{ author_id: student }]);
+      const add = "insert into public.request_comments (request_id, body) values ($1, 'Teşekkürler')";
+      await tx.query(add, [own]);
+      await actAsOwner(tx);
+      expect(await authorsOf(tx, "Teşekkürler")).toEqual([{ author_id: student }]);
+      await actAs(tx, student);
       await expect(tx.query(add, [other])).rejects.toThrow(/row-level security/);
     });
   });
@@ -173,11 +185,9 @@ describe("talep ve yorum erişimi", () => {
   it.each([staff, admin])("personel ve admin her talebe kendi adıyla yorum yazar (%s)", async (id) => {
     await scenario(async (tx, { own }) => {
       await actAs(tx, id);
-      const { rows } = await tx.query(
-        "insert into public.request_comments (request_id, body) values ($1, 'Bakıyoruz') returning author_id",
-        [own],
-      );
-      expect(rows).toEqual([{ author_id: id }]);
+      await tx.query("insert into public.request_comments (request_id, body) values ($1, 'Bakıyoruz')", [own]);
+      await actAsOwner(tx);
+      expect(await authorsOf(tx, "Bakıyoruz")).toEqual([{ author_id: id }]);
     });
   });
 

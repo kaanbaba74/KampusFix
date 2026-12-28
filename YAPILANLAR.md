@@ -868,3 +868,19 @@ Tarih: 29 Aralık 2026
 Açık: gerçek hesapla fotoğraf denemesi, fotoğraf saklama süresi, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
 
 Faz 9 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 10.1: Durum geçişleri, yorum kuralları ve kısıtlı okuma
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/10-talep-detayi` açıldı, Faz 10 alt fazlara bölündü.
+- Yeni migration: `20261229150000_request_detail.sql`. Eski migration'lar değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- Durum yalnızca izinli geçiş tablosuna göre değişir; kural sunucu anahtarı için de geçerlidir. Uygulamadaki liste (`status-transitions.ts`) testte veritabanıyla karşılaştırılır.
+- Kapalı talebe yorum yazılamaz, aynı yorum iki kez kaydedilmez, öğrenci günde en çok 100 yorum yazar.
+- Yorum ve geçmiş iki veritabanı fonksiyonundan sayfalı okunur; öğrenciye personelin adı veya kimlik numarası gelmez. `audit_log` yine yalnızca yöneticiye açık.
+- `request_comments.author_id` ve `requests.assigned_to` artık kullanıcı oturumuyla okunamaz. Bunları okuyan 7 eski test yeni kurala göre düzeltildi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 524 test geçti |

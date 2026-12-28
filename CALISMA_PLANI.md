@@ -124,7 +124,25 @@ Kararlar:
 - **Gösterim yeri:** Bu fazda `Taleplerim` listesindeki kartta, açılınca yüklenen bölüm. Faz 10'da aynı bileşen talep detayına taşınır. Personel için adres hazırdır, ekranı Faz 11'dedir.
 - **Silme ve kapama:** Talep kapanınca fotoğraf kalır. Talep silinirse (bugün yalnızca sunucu anahtarı yapabilir) fotoğraf sahipsiz kalır ve sonraki temizlikte silinir. Fotoğrafı sonradan değiştirme veya silme bu fazda yok.
 
-## Faz 10-16
+## Faz 10: Talep detayı, yorumlar ve durum geçmişi
+Branch: `phase/10-talep-detayi`.
+- [x] 10.1 Veritabanı: durum geçiş tablosu, yorum kuralları, kişi bilgisi sızdırmayan okuma (yeni migration) (29.12.2026)
+- [ ] 10.2 Sunucu: talep detayı, sayfalı yorum ve geçmiş okuma, durum değiştirme
+- [ ] 10.3 Yorum ekleme: doğrulama, istek sınırı, çift gönderim koruması
+- [ ] 10.4 Arayüz: detay sayfası, yorumlar, geçmiş; fotoğraf listeden detaya taşınır
+- [ ] 10.5 Yerel kabul testi: 360 px ve masaüstü, üretim derlemesi, belgeler
+- [ ] 10.6 Gerçek geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
+
+Kararlar:
+- **Durum geçişleri:** Yeni → Devam ediyor, Kapandı · Devam ediyor → Çözüldü, Kapandı · Çözüldü → Devam ediyor, Kapandı · Kapandı → Devam ediyor (yanlış kapatmayı düzeltmek için). Başka geçiş yok. Aynı liste veritabanında da denetlenir; öğrenci hiçbir geçişi yapamaz. Durum düğmeleri Faz 11'de.
+- **Kapalı talebe yorum:** Kimse yazamaz, eski yorumlar okunur. "Çözüldü" durumunda yazılabilir; öğrenci sorunun sürdüğünü bildirebilsin diye. Kapanan talep yeniden açılırsa yorum da açılır.
+- **Öğrencinin gördüğü geçmiş:** Yalnızca durum değişiklikleri: zaman, eski ve yeni durum, "Destek ekibi". Kişi adı, öncelik ve atama değişikliği gösterilmez. Personel de aynı görünümü alır; kişi adı, öncelik ve atama yalnızca yöneticiye görünür.
+- **Yorum yazarı:** Öğrenci "Sen" ve "Destek ekibi" görür. Personel çalışanların adını, yönetici herkesin adını görür.
+- **Kimlik numarası:** Yorumun yazar numarası ve talebin atanan kişi numarası kullanıcı oturumuyla okunamaz. Öğrenci uygulamayı atlayıp veritabanına sorsa da personeli ayırt edemez. Faz 11, atanan kişiyi personele özel bir okuma yoluyla almalıdır.
+- **Personel notu:** Bu fazda yok. Her yorumu talebin sahibi görür; ekran bunu personele de yazar.
+- **Detay sayfası:** Talebin sahibi, personel ve yönetici açabilir. Personelin talep listesi Faz 11'dedir, o zamana kadar yalnızca adresle açılır.
+
+## Faz 11-16
 Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |
