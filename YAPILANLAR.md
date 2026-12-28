@@ -445,4 +445,4 @@ Tarih: 29 Aralık 2026
 - Oturum süresinin dolması gerçek projede beklenmedi; sahte sunucuyla otomatik test edildi.
 - Hazır e-posta servisi yalnızca proje ekibine gönderir. Gerçek öğrenciler için Faz 16'dan önce kendi SMTP'miz gerekir.
 
-Açık: `npm audit` kullanıcı onayı bekliyor. Branch GitHub'a gönderilmedi ve `main`'e birleştirilmedi. Faz 6 kullanıcı onayını bekliyor.
+Açık: `npm audit` kullanıcı onayı bekliyor. Faz 5, kullanıcı onayıyla `main`'e birleştirildi ve private GitHub deposuna gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Faz 6 kullanıcı onayını bekliyor.
