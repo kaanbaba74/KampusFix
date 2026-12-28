@@ -18,7 +18,7 @@ Ana liste `TODO.md`, faz ayrıntıları `faz/`, yapılan işin kaydı `YAPILANLA
 Branch: `phase/03-env-guvenlik`. Yeni paket gerekmiyor.
 - [x] 3.1 Zod ile env doğrulama; sunucu ve tarayıcı değişkenlerinin ayrılması (28.12.2026)
 - [x] 3.2 Sabit güvenlik başlıkları, HSTS ve HTTPS yönlendirmesi, `poweredByHeader` kapalı (28.12.2026)
-- [ ] 3.3 Nonce tabanlı CSP; üretim derlemesinde tarayıcı denemesi
+- [x] 3.3 Nonce tabanlı CSP; üretim derlemesinde tarayıcı denemesi (28.12.2026)
 - [ ] 3.4 Sunucu loglarında gizli değer ve kişisel veri maskeleme
 - [ ] 3.5 Kabul testi: tüm komutlar, başlıklar, tema ve hata sayfaları, yerel secret kontrolü
 - [ ] 3.6 Gitleaks'i CI'a ekleme (private GitHub deposu ve gönderim için kullanıcı onayı gerekir)

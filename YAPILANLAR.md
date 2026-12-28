@@ -151,3 +151,22 @@ Tarih: 28 Aralık 2026
 | `npm test` | 62 test geçti |
 | Üretim sunucusu, `curl`: ana sayfa, 404 ve `theme-init.js` | başlıklar var, `X-Powered-By` yok |
 | `x-forwarded-proto` başlığı elle verilerek HSTS ve yönlendirme | geçti (gerçek HTTPS sunucusu Faz 16'da) |
+
+## Alt faz 3.3: Nonce tabanlı CSP
+
+Tarih: 28 Aralık 2026
+
+- `src/proxy.ts` her istekte yeni nonce üretir; Next.js bunu kendi betiklerine ekler. Üretim politikasında `unsafe-inline`, `unsafe-eval` ve `*` yok.
+- Nonce statik sayfaya eklenemediği için kök layout `connection()` çağırır; sayfalar artık istek anında üretilir ve CDN'de önbelleğe alınmaz.
+- Geliştirmede yalnızca `style-src 'unsafe-inline'` eklenir. `unsafe-eval` orada da kapalı; bu yüzden `npm run dev` konsolunda React'in "eval() is not supported" bildirimi görünür, uygulama çalışır.
+- Supabase adresi henüz izinli değil. Tarayıcıdan Supabase'e bağlanınca (`connect-src`) ve imzalı fotoğraf adreslerinde (`img-src`) yalnızca o proje adresi eklenmeli.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
+| `npm test` | 64 test geçti |
+| Tarayıcı, üretim derlemesi: ana sayfa, menü geçişi, 404 | CSP ihlali yok |
+| Tarayıcı: koyu tema seçimi, yenileme sonrası kalıcılık | geçti |
+| Geçici deneme: sayfa hatası, yükleniyor iskeleti, "Tekrar dene" | geçti |
+| Geçici deneme: kök layout hatası | genel hata sayfası açıldı, koyu tema korundu |
+| Sayfaya sonradan eklenen satır içi ve dış kaynaklı betik | ikisi de engellendi |

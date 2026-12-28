@@ -20,3 +20,16 @@ export function getHttpsRedirect(headers: Headers, path: string) {
   if (protocol !== "http" || !host || localHost.test(host)) return null;
   return `https://${host}${path}`;
 }
+
+// Bu politika hiçbir ortamda unsafe-eval içermez. Geliştirmede yalnızca Next.js hata katmanının satır içi stiline izin verilir.
+export function buildCsp(nonce: string, isDev = false) {
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}'`,
+    `style-src 'self'${isDev ? " 'unsafe-inline'" : ""}`,
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+}
