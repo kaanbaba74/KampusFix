@@ -115,6 +115,6 @@ describe("profil", () => {
     const state = await updateProfile({}, form({ fullName: "Ayşe Yılmaz" }));
     fake.state.calls.push = original;
     expect(state).toEqual({ fullName: "Ayşe Yılmaz", message: "Profilin kaydedilemedi. Biraz sonra tekrar dene." });
-    expect(log.mock.calls).toEqual([["[profile] updateProfile: XX000"]]);
+    expect(log).toHaveBeenLastCalledWith(expect.stringContaining('"event":"profile.updateProfile","code":"XX000"'));
   });
 });

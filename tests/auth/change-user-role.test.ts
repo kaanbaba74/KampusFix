@@ -140,6 +140,6 @@ describe("changeUserRole", () => {
     await loginAs("admin");
     fake.state.failNext = { path: rpc, status, code };
     expect(await run()).toBe(expected);
-    expect(log).toHaveBeenCalledWith(`[admin] changeUserRole: ${code}`);
+    expect(log).toHaveBeenCalledWith(expect.stringContaining(`"event":"admin.changeUserRole","code":"${code}"`));
   });
 });

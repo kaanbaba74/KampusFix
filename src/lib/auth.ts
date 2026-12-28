@@ -6,12 +6,14 @@ import { cache } from "react";
 import { userRoles, type UserRole } from "./db-enums";
 import { hasSessionCookie } from "./supabase/session-cookie";
 import { createSupabaseServerClient } from "./supabase/server";
+import { withSessionLimit } from "./supabase/timed-fetch";
 
 // Kimliği her istekte Supabase'e doğrulatır (getUser); çerezdeki bilgiye güvenilmez.
 export const getCurrentUser = cache(async () => {
   if (!hasSessionCookie((await cookies()).getAll())) return null;
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.auth.getUser();
+  const result = await withSessionLimit(async (fetch) => (await createSupabaseServerClient(fetch)).auth.getUser());
+  if (!result) throw new Error("Supabase Auth zamanında yanıt vermedi");
+  const { data, error } = result;
   // Supabase'e ulaşılamadıysa kullanıcı çıkış yapmış sayılmaz; hata sayfası açılır.
   if (isAuthRetryableFetchError(error)) throw new Error("Supabase Auth'a ulaşılamadı");
   return data.user ? { id: data.user.id, email: data.user.email ?? "" } : null;

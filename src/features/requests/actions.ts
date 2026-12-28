@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
+import { errorCode, logEvent } from "@/lib/log";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { RequestFormState } from "./form-state";
@@ -77,7 +78,7 @@ export async function createRequest(_state: RequestFormState, formData: FormData
   const input = requestSchema.safeParse(fields);
   if (!input.success) {
     if (input.error.issues.some(({ code }) => code === "unrecognized_keys")) {
-      console.error("[requests] createRequest: formda olmayan alan reddedildi");
+      logEvent("warn", "requests.createRequest", { code: "unknown_field" });
       return failed(requestMessages.invalidForm);
     }
     return failed(requestMessages.checkFields, { fieldErrors: requestFieldErrors(input.error), photoError });
@@ -117,6 +118,6 @@ export async function createRequest(_state: RequestFormState, formData: FormData
     if (copy === "same") finish();
     if (copy === "different") return failed(requestMessages.usedForm, { submissionId: randomUUID() });
   }
-  console.error(`[requests] createRequest: ${error.code || "bağlantı"}`);
+  logEvent("error", "requests.createRequest", { code: errorCode(error) });
   return failed(requestMessages.unavailable);
 }

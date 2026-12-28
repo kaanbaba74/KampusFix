@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
+import { errorCode, logEvent } from "@/lib/log";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { profileSchema } from "./schemas";
 
@@ -22,7 +23,7 @@ export async function updateProfile(_state: ProfileFormState, formData: FormData
     .eq("id", user.id)
     .select("id");
   if (error || data.length !== 1) {
-    console.error(`[profile] updateProfile: ${error ? error.code || "bağlantı" : "satır bulunamadı"}`);
+    logEvent("error", "profile.updateProfile", { code: error ? errorCode(error) : "no_row" });
     return { fullName, message: "Profilin kaydedilemedi. Biraz sonra tekrar dene." };
   }
   revalidatePath("/panel/profil");

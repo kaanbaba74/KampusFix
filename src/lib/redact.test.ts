@@ -1,10 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { redactConsole, redactText } from "./redact";
+import { redactText } from "./redact";
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.restoreAllMocks();
-});
+afterEach(() => vi.unstubAllEnvs());
 
 describe("log maskeleme", () => {
   it.each([
@@ -35,16 +32,5 @@ describe("log maskeleme", () => {
     expect(redactText(text)).toBe(text);
     const env = "Ortam değişkenleri hatalı:\n- UPSTASH_REDIS_REST_TOKEN (eksik)\n- SUPABASE_SERVICE_ROLE_KEY (eksik)";
     expect(redactText(env)).toBe(env);
-  });
-
-  it("console'a verilen Error nesnesini nedeniyle birlikte gizler", () => {
-    const methods = ["log", "info", "warn", "error", "debug"] as const;
-    const spies = methods.map((method) => vi.spyOn(console, method).mockImplementation(() => {}));
-    redactConsole();
-    console.error("⨯", new Error("dış", { cause: new Error("token=abc12345") }));
-    const output = String(spies[3].mock.calls[0][0]);
-    expect(output).toContain("dış");
-    expect(output).toContain("token=[gizli]");
-    expect(output).not.toContain("abc12345");
   });
 });

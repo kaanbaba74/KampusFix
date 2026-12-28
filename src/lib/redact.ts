@@ -1,5 +1,4 @@
 import "server-only";
-import { format } from "node:util";
 
 const mask = "[gizli]";
 const secretEnvName = /KEY|SECRET|TOKEN|PASS|SUPABASE|UPSTASH|DATABASE/i;
@@ -29,12 +28,4 @@ export function redactText(text: string) {
     }
   }
   return rules.reduce((current, [pattern, replacement]) => current.replace(pattern, replacement), result);
-}
-
-// Next.js yakalanmayan sunucu hatalarını doğrudan console'a yazar; maskeleme bu yüzden burada yapılır.
-export function redactConsole() {
-  for (const method of ["log", "info", "warn", "error", "debug"] as const) {
-    const write = console[method].bind(console);
-    console[method] = (...args: unknown[]) => write(redactText(format(...args)));
-  }
 }

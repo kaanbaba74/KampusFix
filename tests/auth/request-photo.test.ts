@@ -226,7 +226,7 @@ describe("çift gönderim ve yarım yükleme", () => {
     fake.state.failNext = { path: storagePath, status: 500, code: "XX000" };
     await send(file(await picture(), "gizli-ad.jpg"));
     const lines = log.mock.calls.flat().map(String).join("\n");
-    expect(lines).toContain("[photos] yükleme");
+    expect(lines).toContain('"event":"photos.store"');
     expect(lines).not.toMatch(/gizli-ad|sb_secret|Lamba/);
   });
 });

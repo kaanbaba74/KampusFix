@@ -78,6 +78,13 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 
 **Gizlilik (KVKK):** Gereksiz kişisel veri toplama · fotoğraf yalnızca yetkili kişiye · silme/anonimleştirme planı.
 
+**Kayıtlar ve kesinti:** Sunucu kaydının tek yolu `src/lib/log.ts` dosyasıdır; her satır JSON'dur.
+- Yalnızca olay adı, hata kodu, süre ve sayfa yolu yazılır. Parola, token, anahtar, e-posta, ad, kimlik numarası ve talep metni yazılmaz; Next.js'in kendi satırları da maskelenir.
+- Kullanıcının gördüğü hata kodu, `request.failed` satırındaki `digest` ile aranır.
+- Supabase çağrıları süre sınırlıdır (`src/lib/supabase/time-limits.ts`). Supabase'e ulaşılamazsa yetki verilmez, oturum da silinmez.
+- `/saglik` herkese açıktır; yalnızca "calisiyor" (200) veya "sorun-var" (503) der. Sonuç 10 saniye saklanır, bu yüzden Supabase'e istek yağdırmak için kullanılamaz.
+- Kullanıcı verisi istekler arasında paylaşılan önbelleğe konmaz (`tests/auth/two-accounts.test.ts`).
+
 ## 4. OWASP Top 10 eşlemesi
 A01 Erişim kontrolü → RLS + `requireRole` · A02 Kriptografi → HTTPS/HSTS, Supabase Auth · A03 Enjeksiyon → Zod + parametreli sorgu · A04 Güvensiz tasarım → bu tehdit modeli · A05 Yanlış yapılandırma → başlıklar, env kontrolü · A06 Eski bileşenler → `npm audit` · A07 Kimlik hataları → rate limit, oturum kuralları · A08 Bütünlük → lockfile, gitleaks · A09 Loglama → `audit_log` · A10 SSRF → kullanıcıdan URL alıp sunucuda çekme **yok**.
 

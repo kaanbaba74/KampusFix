@@ -1302,3 +1302,103 @@ Tarih: 29 Aralık 2026
 Açık: gerçek telefon, gerçek ekran okuyucu, Safari ve Firefox denenmedi.
 
 `npm audit` (29 Aralık 2026, kullanıcı onayıyla): geliştirme paketleri dahil bilinen güvenlik açığı yok.
+
+## Alt faz 14.1: Ölçüm
+
+Tarih: 29 Aralık 2026
+
+Üretim derlemesi, sahte Supabase (istek başına 40 ms gecikme) ve Edge ile 13 sayfa ölçüldü. Tarayıcıda yavaş ağ (1,6 Mbit/sn, 150 ms) ve 4 kat yavaş işlemci taklit edildi. Yerel ölçümdür; gerçek sunucu ve gerçek telefon değildir.
+
+| Ölçüm | Sonuç | Hedef |
+|---|---|---|
+| LCP | en çok 0,81 sn | 2,5 sn |
+| CLS | 0 | 0,1 |
+| INP | en çok 48 ms | 200 ms |
+| Sunucu süresi | 155-208 ms | |
+| Sayfa başına Supabase isteği | 3-8, satır sayısıyla artmıyor (N+1 yok) | |
+| JavaScript (sıkıştırılmış) | açık sayfalar 145 KB, panel 179-183 KB | |
+
+Sorgu planları: 5.000 kişi, 50.000 talep, 100.000'den fazla yorum ve denetim kaydı, 2.000 talebi olan bir öğrenci. 21 sorgunun hepsi 10 ms'nin altında; en yavaşı listenin 500. sayfası (9,8 ms) ve 2.000 bildirimli kişinin bildirim sayfası (7,2 ms). Yeni indeks ve migration gerekmedi.
+
+Bulunan beş sorun `CALISMA_PLANI.md` dosyasında.
+
+## Alt faz 14.2: Gereksiz JavaScript ve art arda bekleyen istekler
+
+Tarih: 29 Aralık 2026
+
+- Menüdeki bildirim sayacı, sayfa adresini Zod kullanan bir dosyadan aldığı için 30 KB'lık kütüphane her panel sayfasına gidiyordu. Adres ayrı dosyaya taşındı. Zod artık yalnızca yeni talep ve yorum formunda yükleniyor; `src/lib/client-bundle.test.ts` bunu korur.
+- Personel listesi ve denetim kaydında asıl liste, süzgeçteki çalışan listesini beklemeden istenir. İstek sayısı ve rol denetimi değişmedi.
+
+| Ölçüm | Önce | Sonra |
+|---|---|---|
+| Panel sayfalarının JavaScript'i | 179-181 KB | 148-151 KB |
+| Personel listesi, sunucu süresi | 207 ms | 156 ms |
+| Denetim kaydı, sunucu süresi | 201 ms | 157 ms |
+
+## Alt faz 14.3: Zaman aşımı
+
+Tarih: 29 Aralık 2026
+
+- Supabase'e giden her çağrı en çok 5 saniye bekler, fotoğraf yükleme 20 saniye. Süreler `src/lib/supabase/time-limits.ts` içinde.
+- Oturum denetiminin bütün denemeleri birlikte 5 saniyeyle sınırlı. Kütüphane, süresi dolmuş oturumu 30 saniye boyunca yeniden deniyordu.
+- Kesintide kullanıcı çıkış yapmış sayılmaz ve yetki verilmez; genel hata ekranı veya form mesajı çıkar. Formda yazılanlar durur, aynı numarayla tekrar gönderilebilir.
+- Bütün Supabase çağrıları `no-store` ile gider; kullanıcı verisi ortak önbelleğe giremez.
+
+| Üretim derlemesinde ölçüm | Önce | Sonra |
+|---|---|---|
+| Supabase yanıt vermiyor, `/panel` | açılmadı (45 sn'de kesildi) | 5,1 sn, hata ekranı |
+| Bağlantı yok, süresi dolmuş oturum, ana sayfa | 25,6 sn | 5,1 sn, sayfa açılır |
+| Bağlantı yok, süresi dolmuş oturum, `/panel` | 45 sn'den uzun | 10 sn, hata ekranı |
+| Servis düzelince aynı oturum | | çıkış olmadan sürüyor |
+
+## Alt faz 14.4: Kayıtlar ve hata kaydı
+
+Tarih: 29 Aralık 2026
+
+- Uygulama kayıtlarının her satırı bir JSON nesnesi: zaman, düzey, olay adı ve kod. Tek yol `src/lib/log.ts`; başka dosyada `console` kullanılırsa test düşer.
+- Next.js'in ve kütüphanelerin yazdığı satırlar da aynı biçime çevrilir. Nesnelerin içeriği değil yalnızca alan adları yazılır.
+- Yakalanmayan her hatada `request.failed` satırı düşer. Kullanıcının ekranda gördüğü hata kodunu sayfanın yoluyla eşleştirir; adresteki kimlik, süzgeç ve çerez yazılmaz.
+- Yavaş (2 saniyeden uzun), zaman aşımına uğrayan ve başarısız Supabase çağrıları kısa adıyla yazılır.
+- Dış hata izleme hesabı açılmadı. Next.js'in açılışta yazdığı birkaç satır, düzenleyici devreye girmeden çıktığı için düz metindir.
+
+## Alt faz 14.5: Sağlık adresi
+
+Tarih: 29 Aralık 2026
+
+- `/saglik`: uygulama, Data API ve veritabanı çalışıyorsa 200, sorun varsa 503 döner. Neyin bozulduğunu, sürümü veya adresi söylemez; ayrıntı yalnızca kayıttadır.
+- Denetim veri okumaz: veritabanının oturumsuz sorguyu reddetmesi çalıştığını gösterir. Auth servisini ve fotoğraf deposunu ayrıca denetlemez.
+- Sonuç 10 saniye saklanır; aynı anda gelen 30 istek Supabase'e tek çağrı olarak gider.
+- Adresi düzenli yoklayacak uptime servisi yayından sonra (Faz 16) bağlanır; hesap gerektirir.
+
+## Alt faz 14.6: Sızıntı, kesinti ve yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Üretim derlemesi, sahte Supabase, uydurma hesaplar ve Edge ile denendi.
+
+| Deneme | Sonuç |
+|---|---|
+| İki hesap ve oturumsuz ziyaretçi, aynı anda 72 sayfa isteği | kimse başkasının verisini görmedi; yanıtlar `private, no-store` |
+| Fotoğraf adresi | `private, no-store`; başkası 404 alır |
+| Supabase yanıt vermiyor, bağlantı yok, HTTP 500 | süre sınırında genel hata; oturum silinmedi |
+| Upstash yok, yanlış anahtar, hata, bozuk yanıt, yanıt vermiyor | aynı sınırlar bellekte sayıldı, en çok 1 sn beklendi |
+| Kayıtlarda e-posta, ad, talep metni, parola, anahtar, token | yok |
+| Faz 13 menü, klavye, odak ve telefon denemeleri | 64 denemenin hepsi geçti |
+| CSP | değişmedi |
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 780 test geçti (20'si yeni) |
+| `npm run db:check` | 26 test geçti (sağlık denetimi gerçek geliştirme projesinde) |
+
+Kontroller 14.3-14.6'nın birleşik hâlinde çalıştırıldı, her commit'te ayrıca tekrarlanmadı.
+
+## Alt faz 14.7: Birleştirme, Faz 14 tamam
+
+Tarih: 29 Aralık 2026
+
+- Veritabanı değişmedi, migration yok. Yetki, RLS ve CSP değişmedi, yeni paket eklenmedi.
+- Faz 14 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek sunucuda ölçüm ve uptime servisi (Faz 16), Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15).

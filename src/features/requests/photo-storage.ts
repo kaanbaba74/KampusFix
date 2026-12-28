@@ -1,4 +1,5 @@
 import "server-only";
+import { logEvent } from "@/lib/log";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export const photoBucket = "request-photos";
@@ -8,8 +9,8 @@ export const photoFileName = (id: string) => `${id}.webp`;
 const files = (admin: ReturnType<typeof createSupabaseAdminClient>) => admin.storage.from(photoBucket);
 
 function logFailure(step: string, error: unknown) {
-  const code = error && typeof error === "object" && "code" in error && error.code;
-  console.error(`[photos] ${step}: ${code || (error instanceof Error ? error.name : "bağlantı")}`);
+  const code = error && typeof error === "object" && "code" in error ? String(error.code ?? "") : "";
+  logEvent("error", `photos.${step}`, { code: code || (error instanceof Error ? error.name : "baglanti") });
 }
 
 /**
@@ -33,7 +34,7 @@ export async function storePhoto(ownerId: string, content: Buffer, sourceHash: s
     if (upload.error) throw upload.error;
     return data.id;
   } catch (error) {
-    logFailure("yükleme", error);
+    logFailure("store", error);
     return null;
   }
 }
@@ -54,7 +55,7 @@ export async function discardPhoto(id: string) {
     if (error) throw error;
     if (data.length === 0) await remove(admin, [id]);
   } catch (error) {
-    logFailure("geri alma", error);
+    logFailure("discard", error);
   }
 }
 
@@ -67,7 +68,7 @@ export async function removeStalePhotos() {
     const ids: string[] = data ?? [];
     if (ids.length > 0) await remove(admin, ids);
   } catch (error) {
-    logFailure("temizlik", error);
+    logFailure("cleanup", error);
   }
 }
 
@@ -82,7 +83,7 @@ export async function isPhotoFrom(id: string, sourceHash: string) {
     if (error) throw error;
     return data[0]?.source_hash === sourceHash;
   } catch (error) {
-    logFailure("karşılaştırma", error);
+    logFailure("compare", error);
     return false;
   }
 }

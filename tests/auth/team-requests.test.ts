@@ -176,7 +176,7 @@ describe("değiştirme", () => {
     await login("admin");
     expect(await change.assignee({ to: student })).toBe("notAllowed");
     expect(request().assigned_to).toBeNull();
-    expect(log).toHaveBeenCalledWith("[requests] changeRequestAssignee: 23514");
+    expect(log).toHaveBeenCalledWith(expect.stringContaining('"event":"requests.changeRequestAssignee","code":"23514"'));
   });
 
   it("değer bu arada değiştiyse üzerine yazmaz, ekranı yeniler", async () => {
@@ -202,6 +202,6 @@ describe("değiştirme", () => {
     await login();
     fake.state.failNext = { path, status: 500, code: "XX000" };
     expect(await change[kind]()).toBe("failed");
-    expect(log).toHaveBeenCalledWith(expect.stringMatching(/^\[requests\] changeRequest\w+: XX000$/));
+    expect(log).toHaveBeenCalledWith(expect.stringMatching(/"event":"requests\.changeRequest\w+","code":"XX000"/));
   });
 });

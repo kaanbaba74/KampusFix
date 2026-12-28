@@ -1,7 +1,7 @@
 import { PanelNav } from "@/components/layout/panel-nav";
 import { auditHref } from "@/features/admin/audit-filter";
 import { userListHref } from "@/features/admin/user-filter";
-import { notificationsPath } from "@/features/notifications/notification-pages";
+import { notificationsPath } from "@/features/notifications/notifications-path";
 import { getUnreadCount } from "@/features/notifications/own-notifications";
 import { requestListHref } from "@/features/requests/request-filter";
 import { teamListHref } from "@/features/requests/team-filter";

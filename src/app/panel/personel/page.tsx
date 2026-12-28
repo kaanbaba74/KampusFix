@@ -26,13 +26,18 @@ export default async function TeamRequestsPage({
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-title">Talepler</h1>
-      <TeamFilterForm filter={filter} members={await getTeamMembers()} viewerId={user.id} />
+      <Filters filter={filter} viewerId={user.id} />
       {/* key: süzgeç veya sayfa değişince iskelet yeniden gösterilir. */}
       <Suspense key={teamListHref(filter)} fallback={<RequestListSkeleton />}>
         <RequestPage filter={filter} />
       </Suspense>
     </div>
   );
+}
+
+// Kendi bileşenindedir: çalışan listesi beklenirken talepler de istenir.
+async function Filters({ filter, viewerId }: { filter: TeamFilter; viewerId: string }) {
+  return <TeamFilterForm filter={filter} members={await getTeamMembers()} viewerId={viewerId} />;
 }
 
 async function RequestPage({ filter }: { filter: TeamFilter }) {

@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { errorCode, logEvent } from "@/lib/log";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { CommentFormState } from "./form-state";
@@ -33,7 +34,7 @@ export async function addComment(_state: CommentFormState, formData: FormData): 
   const input = commentSchema.safeParse(fields);
   if (!input.success) {
     if (input.error.issues.some(({ path }) => path[0] !== "body")) {
-      console.error("[requests] addComment: form reddedildi");
+      logEvent("warn", "requests.addComment", { code: "unknown_field" });
       return failed(commentMessages.invalidForm);
     }
     return failed(commentMessages.checkBody, { bodyError: input.error.issues[0].message });
@@ -70,6 +71,6 @@ export async function addComment(_state: CommentFormState, formData: FormData): 
     if (copy === "same") return done();
     if (copy === "different") return failed(commentMessages.usedForm, { submissionId: randomUUID() });
   }
-  console.error(`[requests] addComment: ${error.code || "bağlantı"}`);
+  logEvent("error", "requests.addComment", { code: errorCode(error) });
   return failed(commentMessages.unavailable);
 }

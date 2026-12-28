@@ -1,4 +1,5 @@
 import { isAuthRetryableFetchError, type AuthError } from "@supabase/supabase-js";
+import { logEvent } from "@/lib/log";
 
 export const authMessages = {
   tooManyRequests: "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.",
@@ -28,5 +29,5 @@ export function accountNeutralProblem(error: AuthError) {
 
 // Supabase'in hata metni e-posta içerebilir; loga yalnızca kod yazılır.
 export function logAuthError(operation: string, error: AuthError) {
-  console.error(`[auth] ${operation}: ${error.code ?? error.name} (HTTP ${error.status ?? "-"})`);
+  logEvent("error", `auth.${operation}`, { code: error.code ?? error.name, http: error.status });
 }

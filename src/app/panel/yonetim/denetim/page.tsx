@@ -32,13 +32,18 @@ export default async function AuditPage({
         <h1 className="text-title">Denetim kaydı</h1>
         <p className="text-muted-foreground">Bu kayıtlar değiştirilemez ve silinemez.</p>
       </div>
-      <AuditFilterForm filter={filter} members={await getTeamMembers()} />
+      <Filters filter={filter} />
       {/* key: süzgeç veya sayfa değişince iskelet yeniden gösterilir. */}
       <Suspense key={auditHref(filter)} fallback={<TimelineSkeleton label="Denetim kaydı yükleniyor" />}>
         <AuditList filter={filter} />
       </Suspense>
     </div>
   );
+}
+
+// Kendi bileşenindedir: çalışan listesi beklenirken kayıtlar da istenir.
+async function Filters({ filter }: { filter: AuditFilter }) {
+  return <AuditFilterForm filter={filter} members={await getTeamMembers()} />;
 }
 
 async function AuditList({ filter }: { filter: AuditFilter }) {

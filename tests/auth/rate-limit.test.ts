@@ -30,7 +30,7 @@ beforeEach(() => {
   vi.stubEnv("SITE_URL", "http://localhost:3000");
   vi.stubEnv("UPSTASH_REDIS_REST_URL", upstash.url);
   vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", token);
-  log = vi.spyOn(console, "error").mockImplementation(() => {});
+  log = vi.spyOn(console, "warn").mockImplementation(() => {});
   supabase.state.calls.length = 0;
   upstash.counters.clear();
   upstash.state.mode = "ok";
@@ -119,9 +119,13 @@ describe("servis yokken", () => {
     vi.setSystemTime(new Date("2026-12-29T11:00:00Z"));
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "yanlis-gizli");
     await allowedCount(3);
-    expect(log.mock.calls).toEqual([
-      ["[rate-limit] sayaç servisi kullanılamıyor, bellek sayacı devrede: Error HTTP 401"],
-    ]);
+    expect(log).toHaveBeenCalledOnce();
+    expect(JSON.parse(String(log.mock.calls[0][0]))).toEqual({
+      time: "2026-12-29T11:00:00.000Z",
+      level: "warn",
+      event: "rateLimit.memoryFallback",
+      reason: "Error HTTP 401",
+    });
   });
 });
 

@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSiteUrl } from "@/lib/env";
+import { logEvent } from "@/lib/log";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseDetachedClient, createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSessionCookie, sessionCookieOptions } from "@/lib/supabase/session-cookie";
@@ -21,7 +22,7 @@ export async function signUp(_state: AuthFormState, formData: FormData): Promise
     ...input.data,
     options: { emailRedirectTo: `${getSiteUrl()}/kayit/onay` },
   });
-  if (data.session) console.error("[auth] signUp: Supabase panelinde e-posta onayı kapalı görünüyor");
+  if (data.session) logEvent("error", "auth.signUp", { code: "email_confirmation_off" });
   if (error) {
     logAuthError("signUp", error);
     if (error.code === "weak_password") return failedForm(formData, authMessages.weakPassword);
