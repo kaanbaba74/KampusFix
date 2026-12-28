@@ -219,7 +219,7 @@ Sorun çıkmayanlar: LCP, CLS, INP; 50.000 talepte sorgu planları (yeni indeks 
 ## Faz 15: Otomatik test, güvenlik ve regresyon
 Branch: `phase/15-test-guvenlik`.
 - [x] 15.1 Eksik haritası (29.12.2026)
-- [ ] 15.2 Tarayıcı testi altyapısı ve rol x sayfa/işlem/fotoğraf matrisi
+- [x] 15.2 Tarayıcı testi altyapısı ve rol x sayfa/işlem/fotoğraf matrisi (29.12.2026)
 - [ ] 15.3 Güvenlik denetimi, düzeltmeler ve regresyon testleri
 - [ ] 15.4 Hesap, öğrenci, personel ve yönetici akışları; menü, klavye, 320 px, koyu tema, erişilebilirlik
 - [ ] 15.5 Korumaları bozarak testlerin kanıtlanması, kararlılık
@@ -228,8 +228,8 @@ Branch: `phase/15-test-guvenlik`.
 
 Eksik haritası:
 - [ ] Kalıcı tarayıcı testi yok; Faz 13-14 denemeleri elle yapılmıştı.
-- [ ] Yetki testleri fonksiyonları çağırıyor; gerçek sunucuya doğrudan gelen istek sınanmıyor.
-- [ ] Denetimi unutulmuş yeni bir sayfa veya işlemi yakalayan test yok.
+- [x] Yetki testleri fonksiyonları çağırıyor; gerçek sunucuya doğrudan gelen istek sınanmıyor.
+- [x] Denetimi unutulmuş yeni bir sayfa veya işlemi yakalayan test yok.
 - [ ] CSP, başlık, çerez, yabancı köken, açık yönlendirme ve XSS üretim derlemesinde otomatik sınanmıyor.
 - [ ] Menü, klavye, 320 px, koyu tema ve erişilebilirlik otomatik sınanmıyor.
 - [ ] CI yalnızca sır taraması yapıyor.

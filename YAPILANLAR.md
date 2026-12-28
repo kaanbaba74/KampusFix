@@ -1410,3 +1410,12 @@ Tarih: 29 Aralık 2026
 
 - 780 test okundu ve sayfa, işlem, rol, hata listesiyle karşılaştırıldı. RLS, doğrulama, çift gönderim ve kesinti testleri yeterli; bunlara ekleme yapılmadı.
 - Bulunan altı eksik `CALISMA_PLANI.md` dosyasında.
+
+## Alt faz 15.2: Tarayıcı testi altyapısı ve yetki matrisi
+
+Tarih: 29 Aralık 2026
+
+- `npm run test:e2e` boş port bulur, üretim derlemesini alır, sahte Supabase ve uydurma hesaplarla sistemdeki Edge üzerinde çalışır. Bütün ortam değişkenlerini kendisi verir; `.env.local` içindeki gerçek adres kullanılmaz. Yeni paket yok: Playwright Faz 1'den beri kurulu.
+- `e2e/access.spec.ts`: oturumsuz, öğrenci, personel, yönetici ve rolü bilinmeyen kişi için 19 adres ve 15 işlem. İşlemler arayüz olmadan, kimlikleriyle doğrudan çağrılır; yetkisiz çağrının veriyi değiştirmediği denetlenir.
+- Sayfa ve işlem listesi derlemeden okunur. Matrise yazılmayan yeni bir sayfa veya işlem testi düşürür.
+- Bilinen durum: personel ve yönetici `/panel/talepler` ve `/panel/talepler/yeni` adresinde "Sayfa bulunamadı" görür ama kod 200'dür, çünkü bu iki klasörde `loading.tsx` var. Veri veya form gelmez. Başkasının talebi ve yönetim adresleri 404 verir.
