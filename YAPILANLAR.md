@@ -446,3 +446,18 @@ Tarih: 29 Aralık 2026
 - Hazır e-posta servisi yalnızca proje ekibine gönderir. Gerçek öğrenciler için Faz 16'dan önce kendi SMTP'miz gerekir.
 
 Açık: `npm audit` kullanıcı onayı bekliyor. Faz 5, kullanıcı onayıyla `main`'e birleştirildi ve private GitHub deposuna gönderildi; öncesinde deponun oturumsuz erişime kapalı olduğu denetlendi. Faz 6 kullanıcı onayını bekliyor.
+
+## Alt faz 6.1: `requireRole()`
+
+Tarih: 29 Aralık 2026
+
+- Çalışma alanı temizdi, `main` GitHub ile aynıydı; `phase/06-rol-rls` açıldı ve Faz 6 alt fazlara bölündü.
+- `src/lib/auth.ts`: `requireRole("staff", "admin")` önce kimliği `getUser()` ile doğrular, sonra rolü `profiles` tablosundan okur. Token'daki veya istekteki rol bilgisine bakılmaz; alınan rol hemen geçersiz olur.
+- Admin, personel yetkisini kendiliğinden almaz; izinli roller her yerde açıkça yazılır.
+- Yetkisiz rol "bulunamadı" sayfasını görür. Rol okunamazsa yetki verilmez, hata sayfası açılır.
+- Henüz hiçbir sayfa bunu kullanmıyor: rol okuma, 6.2'deki migration gerçek projeye uygulanana kadar çalışmaz. `/panel` şimdilik `requireUser()` ile açılır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 188 test geçti |
