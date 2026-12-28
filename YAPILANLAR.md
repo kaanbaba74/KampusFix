@@ -273,3 +273,12 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti |
 | `npm test` | 128 test geçti |
+
+## Alt faz 4.5: `docs/DATABASE.md`
+
+Tarih: 28 Aralık 2026
+
+- Şema diyagramı, enum değerleri, metin sınırları, silme davranışı, erişim, indeksler ve yeni migration adımları yazıldı.
+- Geliştirme ve üretim ayrı Supabase projeleri olacak; üretim projesi Faz 16'da açılacak.
+
+Yalnızca belge değişti; kod komutları yeniden çalıştırılmadı.
