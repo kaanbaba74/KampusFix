@@ -325,3 +325,20 @@ Bilgi notları: 4 tabloda politika yok (bilerek, Faz 6'ya kadar), 6 indeks henü
 Faz 4 `main`'e birleştirildi ve GitHub'a gönderildi (`main` ile `origin/main` aynı commit: `8996538`). Proje kalıcı klasöre taşındı: `C:\Users\kaan6\Projeler\KampusFix`. Scratch klasöründeki eski kopya artık kullanılmıyor.
 
 Açık: `npm audit` kullanıcı onayı bekliyor.
+
+## Alt faz 5.1: Supabase istemcisi ve oturum yenileme
+
+Tarih: 28 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/05-auth` açıldı. `@supabase/ssr` 0.12.7 kuruldu (gerekçe `CALISMA_PLANI.md` içinde).
+- `src/lib/supabase/server.ts`: Server Component ve Server Action için istemci. `refresh-session.ts`: `proxy.ts` içinde süresi dolan oturumu yeniler, yeni çerezi hem sayfaya hem tarayıcıya iletir.
+- Oturum çerezi `httpOnly`, `SameSite=Lax`, üretimde `Secure`. Süresi 7 gün; her yenilemede uzar, yani 7 gün girilmezse oturum düşer.
+- Tarayıcı Supabase'e bağlanmadığı için ayrı tarayıcı istemcisi yazılmadı, CSP değişmedi.
+- Oturum çerezi olmayan ziyarette Supabase'e gidilmez; env değerleri boşken ana sayfa çalışır.
+- `SITE_URL` değişkeni eklendi (`src/lib/env.ts`, `.env.example`). Yalnızca e-posta gönderen işlemlerde gerekir.
+- `tests/auth/fake-supabase.ts`: Supabase Auth uçlarının yerel taklidi. Uygulama kodunu sınar, gerçek servisin davranışını kanıtlamaz.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 135 test geçti |

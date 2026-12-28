@@ -1,0 +1,203 @@
+import { createHash, generateKeyPairSync, randomUUID, sign } from "node:crypto";
+import { createServer, type IncomingMessage } from "node:http";
+import type { AddressInfo } from "node:net";
+
+// Supabase Auth'un bu projede kullanılan uçlarının bellekte çalışan taklidi. Gerçek e-posta göndermez.
+// Gerçek servisin davranışını kanıtlamaz; uygulama kodunun yanıtlara tepkisini sınar.
+type User = { id: string; email: string; password: string; confirmed: boolean };
+type Session = { userId: string; id: string };
+type Mail = { kind: "signup" | "recovery"; email: string; link: string };
+
+const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
+const kid = "test";
+const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
+
+async function readBody(request: IncomingMessage) {
+  let text = "";
+  for await (const chunk of request) text += chunk;
+  return text ? JSON.parse(text) : {};
+}
+
+export async function startFakeSupabase(port = 0) {
+  const users = new Map<string, User>();
+  const refreshTokens = new Map<string, Session>();
+  const sessions = new Map<string, Session>();
+  const links = new Map<string, { kind: Mail["kind"]; userId: string; challenge?: string; redirectTo: string }>();
+  const codes = new Map<string, { userId: string; challenge?: string }>();
+  const state = {
+    tokenLifetime: 3600,
+    /** Dolu ise bir sonraki eşleşen istek bu hatayı alır. */
+    failNext: null as null | { path: string; status: number; code: string },
+    calls: [] as { path: string; body: Record<string, unknown> }[],
+    mails: [] as Mail[],
+  };
+  const byId = (id: string) => [...users.values()].find((user) => user.id === id)!;
+  const publicUser = (user: User) => ({
+    id: user.id,
+    aud: "authenticated",
+    role: "authenticated",
+    email: user.email,
+    app_metadata: {},
+    user_metadata: {},
+    created_at: "2026-01-01T00:00:00Z",
+  });
+
+  function issue(session: Session) {
+    const now = Math.floor(Date.now() / 1000);
+    const unsigned = `${encode({ alg: "ES256", typ: "JWT", kid })}.${encode({
+      sub: session.userId,
+      session_id: session.id,
+      role: "authenticated",
+      aud: "authenticated",
+      iat: now,
+      exp: now + state.tokenLifetime,
+    })}`;
+    const signature = sign("sha256", Buffer.from(unsigned), { key: privateKey, dsaEncoding: "ieee-p1363" });
+    const refresh_token = randomUUID();
+    refreshTokens.set(refresh_token, session);
+    sessions.set(session.id, session);
+    return {
+      access_token: `${unsigned}.${signature.toString("base64url")}`,
+      token_type: "bearer",
+      expires_in: state.tokenLifetime,
+      expires_at: now + state.tokenLifetime,
+      refresh_token,
+      user: publicUser(byId(session.userId)),
+    };
+  }
+  const newSession = (userId: string) => issue({ userId, id: randomUUID() });
+  const endSessions = (match: (session: Session) => boolean) => {
+    for (const [token, session] of refreshTokens) if (match(session)) refreshTokens.delete(token);
+    for (const [id, session] of sessions) if (match(session)) sessions.delete(id);
+  };
+
+  const server = createServer(async (request, response) => {
+    const url = new URL(request.url!, `http://${request.headers.host}`);
+    const path = url.pathname.replace("/auth/v1", "");
+    const send = (status: number, body: unknown) => {
+      response.writeHead(status, { "content-type": "application/json", "x-supabase-api-version": "2024-01-01" });
+      response.end(JSON.stringify(body));
+    };
+    const fail = (status: number, code: string) => send(status, { code, message: `sahte ${code}` });
+    const body = await readBody(request);
+    state.calls.push({ path, body });
+
+    if (state.failNext?.path === path) {
+      const { status, code } = state.failNext;
+      state.failNext = null;
+      return fail(status, code);
+    }
+    const sendMail = (kind: Mail["kind"], user: User) => {
+      const token = randomUUID();
+      const redirectTo = url.searchParams.get("redirect_to") ?? "";
+      links.set(token, { kind, userId: user.id, challenge: body.code_challenge, redirectTo });
+      state.mails.push({ kind, email: user.email, link: `${url.origin}/auth/v1/verify?token=${token}` });
+    };
+    const current = () => {
+      try {
+        const claims = JSON.parse(
+          Buffer.from(request.headers.authorization!.split(".")[1], "base64url").toString(),
+        );
+        return sessions.get(claims.session_id);
+      } catch {
+        return undefined;
+      }
+    };
+
+    if (path === "/.well-known/jwks.json") {
+      return send(200, { keys: [{ ...publicKey.export({ format: "jwk" }), kid, alg: "ES256", use: "sig" }] });
+    }
+    if (path === "/signup") {
+      const existing = users.get(body.email);
+      // Gerçek servis de onaylı hesap için hata yerine uydurma bir kullanıcı döndürür.
+      if (existing?.confirmed) return send(200, { ...publicUser(existing), id: randomUUID(), identities: [] });
+      const user = existing ?? { id: randomUUID(), email: body.email, password: body.password, confirmed: false };
+      users.set(user.email, user);
+      sendMail("signup", user);
+      return send(200, publicUser(user));
+    }
+    if (path === "/recover") {
+      const user = users.get(body.email);
+      if (user) sendMail("recovery", user);
+      return send(200, {});
+    }
+    if (path === "/verify") {
+      const token = url.searchParams.get("token") ?? "";
+      const link = links.get(token);
+      links.delete(token);
+      const target = new URL(link?.redirectTo || url.searchParams.get("redirect_to") || "http://localhost:3000");
+      if (link) {
+        const code = randomUUID();
+        codes.set(code, { userId: link.userId, challenge: link.challenge });
+        byId(link.userId).confirmed = true;
+        target.searchParams.set("code", code);
+      } else {
+        target.searchParams.set("error", "access_denied");
+        target.searchParams.set("error_code", "otp_expired");
+      }
+      response.writeHead(303, { location: target.toString() });
+      return response.end();
+    }
+    if (path === "/token") {
+      const grant = url.searchParams.get("grant_type");
+      if (grant === "password") {
+        const user = users.get(body.email);
+        if (!user || user.password !== body.password) return fail(400, "invalid_credentials");
+        if (!user.confirmed) return fail(400, "email_not_confirmed");
+        return send(200, newSession(user.id));
+      }
+      if (grant === "refresh_token") {
+        const session = refreshTokens.get(body.refresh_token);
+        if (!session) return fail(400, "refresh_token_not_found");
+        refreshTokens.delete(body.refresh_token);
+        return send(200, issue(session));
+      }
+      const code = codes.get(body.auth_code);
+      if (!code) return fail(404, "flow_state_not_found");
+      const hash = createHash("sha256").update(String(body.code_verifier)).digest("base64url");
+      if (hash !== code.challenge) return fail(400, "bad_code_verifier");
+      codes.delete(body.auth_code);
+      return send(200, newSession(code.userId));
+    }
+    if (path === "/user") {
+      const session = current();
+      if (!session) return fail(403, "session_not_found");
+      const user = byId(session.userId);
+      if (request.method === "PUT") {
+        if (body.password === user.password) return fail(422, "same_password");
+        user.password = body.password;
+      }
+      return send(200, publicUser(user));
+    }
+    if (path === "/logout") {
+      const session = current();
+      if (!session) return fail(403, "session_not_found");
+      const scope = url.searchParams.get("scope");
+      endSessions((other) => (scope === "local" ? other.id === session.id : other.userId === session.userId));
+      response.writeHead(204);
+      return response.end();
+    }
+    return fail(404, "not_found");
+  });
+
+  await new Promise<void>((resolve) => server.listen(port, "127.0.0.1", resolve));
+  return {
+    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    state,
+    users,
+    sessions,
+    addUser(email: string, password: string, confirmed = true) {
+      const user = { id: randomUUID(), email, password, confirmed };
+      users.set(email, user);
+      return user;
+    },
+    endAllSessions: () => endSessions(() => true),
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.close(() => resolve());
+        server.closeAllConnections();
+      }),
+  };
+}
+
+export type FakeSupabase = Awaited<ReturnType<typeof startFakeSupabase>>;

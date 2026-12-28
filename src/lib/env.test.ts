@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getRateLimitEnv, getSupabaseAdminEnv } from "./env";
+import { getRateLimitEnv, getSiteUrl, getSupabaseAdminEnv } from "./env";
 import { getPublicEnv } from "./public-env";
 
 function messageOf(run: () => unknown) {
@@ -19,6 +19,7 @@ describe("ortam değişkenleri", () => {
       "NEXT_PUBLIC_SUPABASE_URL",
       "NEXT_PUBLIC_SUPABASE_ANON_KEY",
       "SUPABASE_SERVICE_ROLE_KEY",
+      "SITE_URL",
       "UPSTASH_REDIS_REST_URL",
       "UPSTASH_REDIS_REST_TOKEN",
     ]) {
@@ -54,6 +55,14 @@ describe("ortam değişkenleri", () => {
     });
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
     expect(getPublicEnv().NEXT_PUBLIC_SUPABASE_URL).toBe("http://127.0.0.1:54321");
+  });
+
+  it("site adresinin yalnızca kökünü verir, http'yi yalnızca yerelde kabul eder", () => {
+    expect(messageOf(getSiteUrl)).toContain("SITE_URL (eksik)");
+    vi.stubEnv("SITE_URL", "http://localhost:3000/");
+    expect(getSiteUrl()).toBe("http://localhost:3000");
+    vi.stubEnv("SITE_URL", "http://kampusfix.example");
+    expect(messageOf(getSiteUrl)).toContain("SITE_URL (https://");
   });
 
   it.each([jwt("service_role"), "sb_secret_ornek"])("tarayıcı değişkeninde gizli anahtarı reddeder", (key) => {
