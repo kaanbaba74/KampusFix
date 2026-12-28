@@ -7,7 +7,8 @@ import { createSupabaseDetachedClient, createSupabaseServerClient } from "@/lib/
 import { isSessionCookie, sessionCookieOptions } from "@/lib/supabase/session-cookie";
 import { failedForm, invalidForm, type AuthFormState } from "./form-state";
 import { accountNeutralProblem, authMessages, logAuthError } from "./messages";
-import { signInSchema, signUpSchema } from "./schemas";
+import { changePasswordWithCode, requestResetEmail } from "./password-reset";
+import { newPasswordSchema, passwordResetRequestSchema, signInSchema, signUpSchema } from "./schemas";
 
 export async function signUp(_state: AuthFormState, formData: FormData): Promise<AuthFormState> {
   // Yalnızca bu iki alan okunur; istekle gelen rol veya başka bir alan Supabase'e iletilmez.
@@ -44,6 +45,13 @@ export async function signIn(_state: AuthFormState, formData: FormData): Promise
   redirect("/panel");
 }
 
+async function clearSessionCookies() {
+  const store = await cookies();
+  for (const { name } of store.getAll()) {
+    if (isSessionCookie(name)) store.set(name, "", { ...sessionCookieOptions, maxAge: 0 });
+  }
+}
+
 export async function signOut() {
   const supabase = await createSupabaseServerClient();
   // Yalnızca bu cihazdaki oturum kapanır.
@@ -51,10 +59,32 @@ export async function signOut() {
   if (error) {
     logAuthError("signOut", error);
     // Supabase'e ulaşılamasa da bu tarayıcıda oturum kalmamalı.
-    const store = await cookies();
-    for (const { name } of store.getAll()) {
-      if (isSessionCookie(name)) store.set(name, "", { ...sessionCookieOptions, maxAge: 0 });
-    }
+    await clearSessionCookies();
   }
   redirect("/giris?durum=cikis");
+}
+
+export async function requestPasswordReset(_state: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const input = passwordResetRequestSchema.safeParse({ email: formData.get("email") });
+  if (!input.success) return invalidForm(formData, input.error);
+
+  const error = await requestResetEmail(input.data.email);
+  if (error) {
+    logAuthError("requestPasswordReset", error);
+    const problem = accountNeutralProblem(error);
+    if (problem) return failedForm(formData, problem);
+  }
+  return { done: authMessages.resetRequested };
+}
+
+export async function resetPassword(_state: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  // Önce parola denetlenir; kural hatasında tek kullanımlık kod harcanmaz.
+  const input = newPasswordSchema.safeParse({ password: formData.get("password") });
+  if (!input.success) return invalidForm(formData, input.error);
+
+  const result = await changePasswordWithCode(String(formData.get("code") ?? ""), input.data.password);
+  if (result.error) logAuthError("resetPassword", result.error);
+  if (result.status !== "changed") return failedForm(formData, authMessages[result.status]);
+  await clearSessionCookies();
+  redirect("/giris?durum=parola-yenilendi");
 }

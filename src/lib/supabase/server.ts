@@ -1,6 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupportedStorage } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getPublicEnv } from "@/lib/public-env";
 import { limitLifetime, sessionCookieOptions } from "./session-cookie";
@@ -24,11 +24,18 @@ export async function createSupabaseServerClient() {
   });
 }
 
-// Çerez okumaz ve yazmaz; oturum açmadan yapılan işlemler (kayıt) içindir.
+// Çerez okumaz ve yazmaz; oturumu tarayıcıya verilmeyen işlemler (kayıt, parola sıfırlama) içindir.
 // PKCE: onay sonrası token'lar adres çubuğuna yazılmaz, yalnızca bu istemci olmadan işe yaramayan bir kod gelir.
-export function createSupabaseDetachedClient() {
+export function createSupabaseDetachedClient(auth: { storage?: SupportedStorage; storageKey?: string } = {}) {
   const env = getPublicEnv();
   return createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
-    auth: { flowType: "pkce", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    auth: {
+      ...auth,
+      flowType: "pkce",
+      // Depo verilmezse her şey bellekte kalır ve istekle birlikte silinir.
+      persistSession: Boolean(auth.storage),
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
   });
 }

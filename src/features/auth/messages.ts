@@ -6,6 +6,11 @@ export const authMessages = {
   weakPassword: "Bu parola kolay tahmin edilebilir. Daha uzun veya farklı bir parola seç.",
   // Hesap yok, parola yanlış ve e-posta onaysız durumlarında aynı metin
   signInFailed: "E-posta veya parola hatalı. Yeni kayıt olduysan önce e-postandaki onay bağlantısına tıkla.",
+  resetRequested:
+    "İsteğini aldık. Bu adresle bir hesap varsa birkaç dakika içinde parola yenileme bağlantısı gelecek. " +
+    "Bağlantıyı bu tarayıcıda aç. Gelmezse istenmeyen klasörüne bak.",
+  resetLinkInvalid: "Bağlantı geçersiz, süresi dolmuş ya da başka bir tarayıcıda istenmiş. Aşağıdan yeni bağlantı iste.",
+  resetFailed: "Parola değiştirilemedi. Aşağıdan yeni bağlantı isteyip farklı bir parola dene.",
   signUpDone:
     "İsteğini aldık. Bu adresle onaylanmış bir hesap yoksa birkaç dakika içinde bir onay bağlantısı gelecek. " +
     "Gelmezse istenmeyen klasörüne bak. Hesabın zaten varsa giriş yap veya parolanı sıfırla.",

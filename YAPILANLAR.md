@@ -388,3 +388,17 @@ Tarih: 28 Aralık 2026
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 168 test geçti: süresi dolan, iptal edilen ve içeriği değiştirilen oturum dahil |
+
+## Alt faz 5.5: Parola sıfırlama
+
+Tarih: 29 Aralık 2026
+
+- `/parolami-unuttum` ve `/parola-yenile`. Kayıtlı ve kayıtsız e-posta aynı metni ve aynı çerezi alır.
+- PKCE doğrulayıcısı kütüphanenin değil, uygulamanın `httpOnly` çerezinde (2 saat) durur. Kütüphane, e-posta sınırına takılan istekte çerezini siliyordu; bu yalnızca kayıtlı hesapta olduğu için hesabın varlığını belli ederdi.
+- Sıfırlama oturumu yalnızca sunucuda, tek istek boyunca yaşar. Parola değişince bütün cihazlardaki oturumlar kapanır ve kullanıcı yeni parolayla giriş yapar.
+- Kısıtlar: Bağlantı, istendiği tarayıcıda açılmalıdır. Açıldıktan sonra parolayı kaydetmek için yaklaşık 5 dakika vardır (Supabase kod süresi; gerçek projede denenmedi). Yanıt süresi 5.3'teki gibi eşitlenmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 179 test geçti |

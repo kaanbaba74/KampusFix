@@ -12,6 +12,7 @@ export const metadata: Metadata = { title: "Giriş yap" };
 const notices = new Map([
   ["giris-gerekli", "Bu sayfayı görmek için giriş yap. Daha önce giriş yaptıysan oturumunun süresi dolmuş olabilir."],
   ["cikis", "Çıkış yaptın."],
+  ["parola-yenilendi", "Parolan değişti ve bütün cihazlardaki oturumların kapandı. Yeni parolanla giriş yap."],
 ]);
 
 export default async function SignInPage({
@@ -37,6 +38,9 @@ export default async function SignInPage({
           { name: "password", label: "Parola", autoComplete: "current-password" },
         ]}
       />
+      <Link href="/parolami-unuttum" className={textLinkClass}>
+        Parolamı unuttum
+      </Link>
       <p>
         Hesabın yok mu?{" "}
         <Link href="/kayit" className={textLinkClass}>

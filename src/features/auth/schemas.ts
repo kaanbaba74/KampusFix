@@ -21,5 +21,7 @@ const currentPassword = z
   .min(1, { error: "Parolanı yaz." })
   .max(1000, { error: "Parola çok uzun." });
 
+export const passwordResetRequestSchema = z.object({ email });
+export const newPasswordSchema = z.object({ password: newPassword });
 export const signInSchema = z.object({ email, password: currentPassword });
 export const signUpSchema = z.object({ email, password: newPassword });
