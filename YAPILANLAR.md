@@ -764,3 +764,18 @@ Tarih: 29 Aralık 2026
 Açık: Upstash hesabı (yayından önce gerekli), ilk admin ataması, `npm audit` onayı.
 
 Faz 8 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 9.1: Fotoğraf deposu ve kuralları
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/09-fotograf-yukleme` açıldı, Faz 9 alt fazlara bölündü.
+- Yeni migration: `20261229140000_request_photos.sql`. Private `request-photos` deposu, `request_photos` tablosu ve `requests.photo_id`. Eski migration'lar değişmedi, veri silinmiyor.
+- Fotoğrafı talebi görebilen görür. Kullanıcı oturumuyla depoya yazma, silme ve ad değiştirme kapalı; yalnızca sunucu yükler.
+- Öğrenci başkasının fotoğrafını talebine bağlayamaz, aynı fotoğraf iki talepte kullanılamaz.
+- Testler yerel PostgreSQL'de, Supabase depolama tablolarının taklidiyle yapıldı.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 438 test geçti |
