@@ -1190,3 +1190,25 @@ Belgeler: `docs/DATABASE.md` ve `docs/SECURITY.md`. `npm run db:check` yeni tabl
 |---|---|
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
 | `npm test` | 751 test geçti |
+
+## Alt faz 12.7: Gerçek Supabase projesi, Faz 12 tamam
+
+Tarih: 29 Aralık 2026
+
+- İki yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Veri silinmedi.
+- `db advisors --remote` 6 uyarı verdi: sızdırılmış parola koruması kapalı (Faz 6'dan beri) ve beş okuma fonksiyonu `security definer` (biri yeni: `get_users`). Bunlar bilerek bırakıldı: rolü kendileri denetler, testleri `tests/db/` içinde.
+- Faz 12 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+
+Açık: gerçek hesapla deneme (ilk admin ve personel hesabı atanmadı), Upstash hesabı, `npm audit` onayı, eski bildirimlerin saklama süresi, kullanıcı listesinde arama yok.
+
+| Uzak denetim | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca iki yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 25 test geçti (2'si yeni) |
+| Uzak yetki sorgusu (salt okunur) | yedi indeks ve bildirim trigger'ı var; kullanıcı bildirim ekleyemez, silemez, alıcısını değiştiremez; `assigned_to` ve `author_id` kapalı |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 751 test geçti |
