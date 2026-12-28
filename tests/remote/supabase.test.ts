@@ -31,6 +31,16 @@ describe("uzak Supabase projesi", () => {
     expect(error?.code ?? "hata yok").toBe("hata yok");
   });
 
+  it("request_comments.submission_id kolonu var", async () => {
+    const { error } = await connect("service").from("request_comments").select("submission_id").limit(1);
+    expect(error?.code ?? "hata yok").toBe("hata yok");
+  });
+
+  it.each(["get_request_comments", "get_request_history"])("%s: anon çağıramıyor", async (name) => {
+    const { error } = await connect("anon").rpc(name, { for_request: noId, skip_rows: 0, take_rows: 1 });
+    expect(error?.code).toBe(permissionDenied);
+  });
+
   it("fotoğraf deposu özel, yalnızca 3 MB'a kadar WebP alıyor", async () => {
     const { data, error } = await connect("service").storage.getBucket("request-photos");
     expect(error?.name ?? "hata yok").toBe("hata yok");

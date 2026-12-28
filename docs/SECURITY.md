@@ -39,6 +39,7 @@ Kullanıcı hesapları · talep içerikleri (konum, açıklama) · yüklenen fot
 | Yeni parola kaydı | 60 | yok | yok |
 | Talep açma | yok | 5 (ayrıca veritabanında günde 20) | yok |
 | Fotoğraf yükleme | yok | 10 | yok |
+| Yorum yazma | yok | 15 (ayrıca veritabanında öğrenciye günde 100) | yok |
 
 Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; her sunucu kopyası ayrı sayar, bu yüzden toplam sınır gevşer. IP, `x-forwarded-for` başlığının son değeridir. Vercel bu başlığı kendisi yazar; başka bir barındırmada başlığı yazan güvenilir bir ara sunucu gerekir. Sınıra takılan form HTTP 429 değil, formdaki hata mesajıyla yanıt alır.
 
@@ -49,6 +50,12 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 - Yüklemeyi sunucu anahtarı yapar, çünkü kullanıcının oturumuna yazma izni vermek denetimi atlatırdı. Anahtar yalnızca `requireRole("student")` ve dosya denetiminden sonra kullanılır.
 - Fotoğraf `/panel/talepler/<id>/foto` adresinden açılır: rol ve sahiplik denetlenir, 60 saniyelik imzalı adrese yönlendirilir. Bu süre içinde imzalı adresi ele geçiren de fotoğrafı açabilir.
 - Talebe bağlanamayan fotoğraf hemen, kesilen işlemden kalan dosya bir saat sonraki ilk yüklemede silinir. Talep kapanınca fotoğraf kalır; saklama süresi yayından önce belirlenmeli.
+
+**Talep detayı, yorum ve geçmiş:** Kurallar `src/features/requests/` içindeki `request-detail.ts`, `comment-actions.ts` ve `change-request-status.ts` dosyalarında, veritabanı tarafı `docs/DATABASE.md` içindedir.
+- Olmayan, başkasına ait ve kimliği bozuk talep aynı 404 yanıtını verir. Bu yüzden `loading.tsx` detay sayfasının üst klasörlerine konmaz; konursa kod 200 olur.
+- Yorumun yazarı formdan alınmaz. Yorum düz metin gösterilir; HTML çalışmaz.
+- Kapalı talebe yorum yazılamaz. Durumu yalnızca personel ve yönetici, yalnızca izinli geçişlerle değiştirir.
+- Öğrenciye personelin adı veya kimlik numarası gönderilmez. `audit_log` tablosunu yalnızca yönetici okur; diğerleri kısıtlı geçmişi görür.
 
 **HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
 

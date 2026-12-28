@@ -23,6 +23,16 @@ export type FakeRequest = {
   updated_at: string;
 };
 
+export type FakeComment = {
+  id: string;
+  request_id: string;
+  author_id: string;
+  body: string;
+  submission_id: string | null;
+  created_at: string;
+};
+type FakeChange = { request_id: string; actor_id: string | null; action: string; from: string | null; to: string | null; created_at: string };
+
 export const fakeSecretKey = "sb_secret_test";
 
 const pick = (row: object, columns: string | null) =>
@@ -49,6 +59,8 @@ export async function startFakeSupabase(port = 0) {
   const roles = new Map<string, string>();
   const names = new Map<string, string | null>();
   const requests: FakeRequest[] = [];
+  const comments: FakeComment[] = [];
+  const history: FakeChange[] = [];
   const photos: { id: string; owner_id: string; source_hash: string; created_at: string }[] = [];
   /** Dosya adı -> içerik */
   const files = new Map<string, Buffer>();
@@ -176,6 +188,7 @@ export async function startFakeSupabase(port = 0) {
         response.writeHead(201);
         return response.end();
       }
+      if (request.method === "PATCH" && (!session || roles.get(session.userId) === "student")) return send(200, []);
       const query = url.searchParams;
       const rows = requests.filter((row) =>
         Object.entries(row).every(([column, value]) => {
@@ -183,6 +196,18 @@ export async function startFakeSupabase(port = 0) {
           return !operator || (operator === "in" ? wanted.split(",").includes(String(value)) : wanted === value);
         }),
       );
+      if (request.method === "PATCH") {
+        if (Object.keys(body).some((column) => !["status", "priority", "assigned_to"].includes(column))) return fail(403, "42501");
+        for (const row of rows) {
+          const time = new Date().toISOString();
+          if (body.status && body.status !== row.status) {
+            const change = { from: row.status, to: body.status, created_at: time };
+            history.push({ request_id: row.id, actor_id: session!.userId, action: "request.status_changed", ...change });
+          }
+          Object.assign(row, body, { updated_at: time });
+        }
+        return send(200, rows.map((row) => pick(row, query.get("select"))));
+      }
       const order = (query.get("order") ?? "").split(",").map((part) => part.split("."));
       rows.sort((a, b) => {
         for (const [column, direction] of order) {
@@ -195,6 +220,66 @@ export async function startFakeSupabase(port = 0) {
       const page = rows.slice(offset, offset + Number(query.get("limit") ?? 1000));
       response.setHeader("content-range", `${offset}-${offset + page.length}/${rows.length}`);
       return send(200, page.map((row) => pick(row, query.get("select"))));
+    }
+    // Talebi görme kuralı burada da bilerek taklit edilmez: uygulama denetlemezse yorum kaydedilir ve test düşer.
+    if (path === "/rest/v1/request_comments") {
+      const session = current();
+      if (!session) return fail(401, "42501");
+      if (request.method === "POST") {
+        const { request_id, body: text, submission_id = null, ...forbidden } = body;
+        if (Object.keys(forbidden).length > 0) return fail(403, "42501");
+        const author_id = session.userId;
+        if (submission_id && comments.some((row) => row.author_id === author_id && row.submission_id === submission_id)) {
+          return fail(409, "23505");
+        }
+        if (requests.find(({ id }) => id === request_id)?.status === "closed") return fail(409, "PT409");
+        comments.push({ id: randomUUID(), request_id, author_id, body: text, submission_id, created_at: new Date().toISOString() });
+        if (state.loseNextInsertReply) {
+          state.loseNextInsertReply = false;
+          return response.destroy();
+        }
+        response.writeHead(201);
+        return response.end();
+      }
+      const select = url.searchParams.get("select");
+      if (select?.includes("author_id")) return fail(403, "42501");
+      const wanted = url.searchParams.get("submission_id");
+      return send(200, comments.filter((row) => `eq.${row.submission_id}` === wanted).map((row) => pick(row, select)));
+    }
+    if (path === "/rest/v1/rpc/get_request_comments" || path === "/rest/v1/rpc/get_request_history") {
+      const viewer = current()?.userId;
+      if (!viewer) return fail(401, "42501");
+      const role = roles.get(viewer);
+      const owner = requests.find(({ id }) => id === body.for_request)?.created_by;
+      const kind = (id: string | null) =>
+        id === viewer ? "self" : id === owner ? "owner" : id === null && role !== "student" ? "unknown" : "team";
+      const name = (id: string | null, seen: boolean) => (seen && id ? (names.get(id) ?? null) : null);
+      const newestFirst = <Row extends { request_id: string; created_at: string }>(rows: Row[]) =>
+        rows
+          .filter(({ request_id }) => request_id === body.for_request)
+          .reverse()
+          .sort((a, b) => b.created_at.localeCompare(a.created_at))
+          .slice(body.skip_rows, body.skip_rows + body.take_rows);
+      if (path.endsWith("comments")) {
+        const rows = newestFirst(comments).map(({ id, body: text, created_at, author_id }) => ({
+          id,
+          body: text,
+          created_at,
+          author_kind: kind(author_id),
+          author_name: name(author_id, role === "admin" || (role === "staff" && roles.get(author_id) !== "student")),
+        }));
+        return send(200, rows);
+      }
+      const visible = history.filter(({ action }) => role === "admin" || action === "request.status_changed");
+      const rows = newestFirst(visible).map(({ created_at, action, from, to, actor_id }) => ({
+        changed_at: created_at,
+        action,
+        old_value: from,
+        new_value: to,
+        actor_kind: kind(actor_id),
+        actor_name: name(actor_id, role === "admin"),
+      }));
+      return send(200, rows);
     }
     if (path === "/rest/v1/request_photos") {
       if (!isServer) return fail(403, "42501");
@@ -338,6 +423,8 @@ export async function startFakeSupabase(port = 0) {
     /** Kullanıcı kimliği -> profiles.full_name */
     names,
     requests,
+    comments,
+    history,
     photos,
     files,
     /** n arttıkça talep yenileşir. */

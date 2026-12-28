@@ -9,3 +9,14 @@ export const requestMessages = {
   usedForm: "Bu formla az önce başka bir talep açıldı. Bunu da ayrı bir talep olarak açmak istiyorsan yeniden gönder.",
   unavailable: "Talebin kaydedilemedi. Yazdıkların duruyor; biraz sonra tekrar gönder.",
 };
+
+export const commentMessages = {
+  sent: "Yorumun eklendi.",
+  checkBody: "Yorum gönderilmedi. Metni düzeltip tekrar gönder.",
+  invalidForm: "Form okunamadı. Tekrar gönder; olmazsa sayfayı yenile.",
+  closed: "Bu talep kapandığı için yeni yorum yazılamaz.",
+  tooMany: "Kısa sürede çok fazla yorum gönderdin. 15 dakika sonra tekrar dene.",
+  dailyLimit: "Bir günde yazabileceğin yorum sayısına ulaştın. Yarın tekrar dene.",
+  usedForm: "Bu formla az önce başka bir yorum gönderildi. Bunu da eklemek istiyorsan yeniden gönder.",
+  unavailable: "Yorumun kaydedilemedi. Yazdığın duruyor; biraz sonra tekrar gönder.",
+};

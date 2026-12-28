@@ -1,4 +1,6 @@
-export default function Loading() {
+// loading.tsx dosyaları bunu kullanır. Üst klasöre konmaz: orada olursa talep detayı 404 yerine 200 koduyla açılır,
+// çünkü iskelet, talebin bulunup bulunmadığı anlaşılmadan gönderilir.
+export default function LoadingSkeleton() {
   return (
     <div role="status" className="flex max-w-2xl flex-col gap-3">
       <span className="sr-only">Yükleniyor</span>

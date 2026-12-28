@@ -10,12 +10,11 @@ export type RequestSummary = {
   location: string;
   category: RequestCategory;
   status: RequestStatus;
-  photo_id: string | null;
   created_at: string;
   updated_at: string;
 };
 
-const columns = "id, title, location, category, status, photo_id, created_at, updated_at";
+const columns = "id, title, location, category, status, created_at, updated_at";
 export const requestPageSize = 20;
 const overviewSize = 5;
 

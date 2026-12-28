@@ -868,3 +868,113 @@ Tarih: 29 Aralık 2026
 Açık: gerçek hesapla fotoğraf denemesi, fotoğraf saklama süresi, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
 
 Faz 9 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).
+
+## Alt faz 10.1: Durum geçişleri, yorum kuralları ve kısıtlı okuma
+
+Tarih: 29 Aralık 2026
+
+- `main` temizdi ve GitHub ile aynıydı; `phase/10-talep-detayi` açıldı, Faz 10 alt fazlara bölündü.
+- Yeni migration: `20261229150000_request_detail.sql`. Eski migration'lar değişmedi, veri silinmiyor. Gerekçesi dosyanın başında.
+- Durum yalnızca izinli geçiş tablosuna göre değişir; kural sunucu anahtarı için de geçerlidir. Uygulamadaki liste (`status-transitions.ts`) testte veritabanıyla karşılaştırılır.
+- Kapalı talebe yorum yazılamaz, aynı yorum iki kez kaydedilmez, öğrenci günde en çok 100 yorum yazar.
+- Yorum ve geçmiş iki veritabanı fonksiyonundan sayfalı okunur; öğrenciye personelin adı veya kimlik numarası gelmez. `audit_log` yine yalnızca yöneticiye açık.
+- `request_comments.author_id` ve `requests.assigned_to` artık kullanıcı oturumuyla okunamaz. Bunları okuyan 7 eski test yeni kurala göre düzeltildi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 524 test geçti |
+
+## Alt faz 10.2: Detay, yorum ve geçmiş okuma, durum değiştirme
+
+Tarih: 29 Aralık 2026
+
+- `request-detail.ts`: talebi sahibi, personel ve yönetici okur. Başkasının, olmayan ve bozuk kimlikli talep aynı "bulunamadı" sonucunu verir. Yorumlar 20'şer, geçmiş 10'ar kayıt gelir.
+- `change-request-status.ts`: yalnızca personel ve yönetici, yalnızca izinli geçiş. Durum bu arada değiştiyse üzerine yazmaz. Düğmesi Faz 11'de; şimdilik hiçbir ekrana bağlı değil.
+- Sahte Supabase'e yorum, geçmiş ve durum güncelleme eklendi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 556 test geçti |
+
+## Alt faz 10.3: Yorum ekleme
+
+Tarih: 29 Aralık 2026
+
+- `addComment`: önce oturum ve talebi görme yetkisi, sonra form denetimi, talebin durumu, istek sınırı ve kayıt. Yazar formdan alınmaz; formda olmayan bir alan gelirse istek reddedilir.
+- Yorum 1-1000 karakter ve en az bir harf veya rakam. 15 dakikada en çok 15 yorum. HTML düz metin olarak saklanır.
+- Aynı form tekrar gelirse ikinci yorum açılmaz. Yanıt kaybolduysa veya talep bu arada kapandıysa da kaydedilmiş yorumun tekrarı başarı sayılır.
+- Testler: başkasının talebi, oturumsuz istek, sahte yazar, boş, uzun ve HTML yorum, kapalı talep, sınır, çift gönderim, veritabanı hatası.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 586 test geçti |
+
+## Alt faz 10.4: Talep detayı ekranı
+
+Tarih: 29 Aralık 2026
+
+- `/panel/talepler/<id>`: talep bilgileri, fotoğraf, yorum formu, yorumlar ve durum geçmişi. Listedeki başlık buraya açılır; `RequestPhoto` listeden detaya taşındı.
+- Kapalı talepte form yerine açıklama görünür. Personele, yorumunu talep sahibinin de gördüğü ve personele özel not olmadığı yazılır.
+- Yorum ve geçmiş sayfaları birbirinden bağımsız ilerler; yorum formu ilk sayfadadır.
+- Yükleniyor iskeleti üst klasörlerden sayfaların kendi klasörlerine taşındı. Üstteyken bulunamayan talep 404 sayfasını 200 koduyla açıyordu; şimdi kod da 404. Bunun için özet ve liste sayfaları `(ozet)` ve `(liste)` klasörlerine girdi, adresleri değişmedi.
+- Bunun bedeli: listeden detaya geçerken iskelet görünmez, eski sayfa detay hazır olana kadar ekranda kalır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 589 test geçti |
+
+## Alt faz 10.5: Yerel kabul testi
+
+Tarih: 29 Aralık 2026
+
+Deneme üretim derlemesi, sahte Supabase, uydurma hesaplar ve sistemdeki Edge ile yapıldı; gerçek projeye bağlanılmadı.
+
+| Tarayıcı denemesi | Sonuç |
+|---|---|
+| 360 px ve 1280 px: liste, detay, açılan fotoğraf (öğrenci); 360 px detay (personel, yönetici) | yatay taşma ve 44 px'ten küçük alan yok |
+| Başkasının, olmayan ve bozuk kimlikli talep | aynı sayfa, HTTP 404 |
+| Oturumsuz | girişe yönlendirme |
+| Formdaki talep numarasını başkasınınkiyle değiştirme, sahte yazar ekleme | yorum yazılmadı |
+| Boş yorum | sunucuya gitmedi, odak hatalı alana geldi |
+| HTML içeren yorum | düz metin göründü |
+| Art arda üç tıklama | tek yorum |
+| Veritabanı hatası | yazılan metin korundu |
+| 15 dakikada 16. yorum | reddedildi |
+| Kapalı talep | form yok, açıklama var |
+| Öğrencinin sayfa kaynağı | personelin adı ve numarası, öncelik değişikliği yok |
+| Personel ve yönetici geçmişi | personel kısıtlı, yönetici adla ve öncelik değişikliğiyle görür |
+| CSP | `unsafe-eval` ve `*` yok, ihlal oluşmadı |
+| Tarayıcı paketinde gizli anahtar adı | yok |
+
+Belgeler: `docs/DATABASE.md` (geçişler, okuma fonksiyonları, kişi numarası kuralı) ve `docs/SECURITY.md`. `npm run db:check` yeni kolon ve fonksiyonları da denetler.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri boşken) |
+| `npm test` | 589 test geçti |
+
+## Alt faz 10.6: Gerçek Supabase projesi, Faz 10 tamam
+
+Tarih: 29 Aralık 2026
+
+- Yeni migration, kalıcı onayla `kampusfix-dev` projesine Supabase CLI 3.8.0 ile uygulandı. Projede talep yoktu, veri silinmedi.
+
+| Kontrol | Sonuç |
+|---|---|
+| `db push --remote --dry-run` | önce yalnızca yeni migration bekliyordu, sonra bekleyen kalmadı |
+| `npm run db:check` | 22 test geçti (3'ü yeni) |
+| Uzak yetki sorgusu (salt okunur) | 7 geçiş kayıtlı, iki yeni trigger etkin; `assigned_to` ve `author_id` kullanıcıya kapalı, okuma fonksiyonları `anon` rolüne kapalı |
+| `db advisors --remote` | 3 uyarı: sızdırılmış parola koruması kapalı (Faz 6'dan beri) ve iki okuma fonksiyonu `security definer` |
+| `npm run lint` / `npm run typecheck` / `npm run build` / `npm test` | geçti (env değerleri boşken, 589 test) |
+| Deponun oturumsuz erişimi | kapalı (HTTP 404) |
+| Gerçek hesapla yorum ve durum değişikliği | denenmedi; sahte sunucuyla ve kurallar yerel PostgreSQL'de sınandı |
+
+İki `security definer` uyarısı bilerek bırakıldı: fonksiyonlar RLS'yi atlayıp yazar bilgisini kısıtlayarak verir, talebi görme kuralını kendileri denetler. Testleri `tests/db/request-detail.test.ts` içinde.
+
+Açık: durum düğmeleri ve personel talep listesi (Faz 11), gerçek hesapla deneme, Upstash hesabı, ilk admin ataması, `npm audit` onayı.
+
+Faz 10 `main`'e birleştirildi ve GitHub'a gönderildi (29.12.2026 tarihli kalıcı onayla).

@@ -1,4 +1,4 @@
-/** Kapalıyken görsel indirilmez. Faz 10'da talep detayında da kullanılacak. */
+/** Kapalıyken görsel indirilmez. */
 export function RequestPhoto({ requestId, title }: { requestId: string; title: string }) {
   return (
     <details className="w-full">

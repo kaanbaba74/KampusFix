@@ -1,7 +1,9 @@
+import Link from "next/link";
+import { textLinkClass } from "@/components/ui/text-link-class";
 import { formatDate } from "@/lib/format-date";
+import { requestDetailHref } from "./detail-pages";
 import { categoryLabels } from "./labels";
 import type { RequestSummary } from "./own-requests";
-import { RequestPhoto } from "./request-photo";
 import { StatusBadge } from "./status-badge";
 
 const listClass = "flex flex-col gap-3";
@@ -13,7 +15,12 @@ export function RequestList({ requests }: { requests: RequestSummary[] }) {
       {requests.map((request) => (
         <li key={request.id} className={`${cardClass} flex flex-col items-start gap-2`}>
           <StatusBadge status={request.status} />
-          <h3 className="max-w-full font-semibold wrap-anywhere">{request.title}</h3>
+          <h3 className="max-w-full font-semibold wrap-anywhere">
+            {/* prefetch kapalı: 20 satırlık liste 20 ek istek göndermesin. */}
+            <Link href={requestDetailHref(request.id)} prefetch={false} className={`${textLinkClass} max-w-full`}>
+              {request.title}
+            </Link>
+          </h3>
           <p className="max-w-full text-sm text-muted-foreground wrap-anywhere">
             {categoryLabels[request.category]} · {request.location}
           </p>
@@ -21,7 +28,6 @@ export function RequestList({ requests }: { requests: RequestSummary[] }) {
             Açılış: <time dateTime={request.created_at}>{formatDate(request.created_at)}</time> · Son güncelleme:{" "}
             <time dateTime={request.updated_at}>{formatDate(request.updated_at)}</time>
           </p>
-          {request.photo_id && <RequestPhoto requestId={request.id} title={request.title} />}
         </li>
       ))}
     </ul>
