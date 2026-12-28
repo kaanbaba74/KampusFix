@@ -1402,3 +1402,11 @@ Tarih: 29 Aralık 2026
 - Faz 14 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
 
 Açık: gerçek sunucuda ölçüm ve uptime servisi (Faz 16), Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15).
+
+
+## Alt faz 15.1: Eksik haritası
+
+Tarih: 29 Aralık 2026
+
+- 780 test okundu ve sayfa, işlem, rol, hata listesiyle karşılaştırıldı. RLS, doğrulama, çift gönderim ve kesinti testleri yeterli; bunlara ekleme yapılmadı.
+- Bulunan altı eksik `CALISMA_PLANI.md` dosyasında.
