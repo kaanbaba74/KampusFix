@@ -230,3 +230,18 @@ Tarih: 28 Aralık 2026
 - Sınır: Bu bir taklit. Auth, Data API ve Storage davranışı burada denenmez; gerçek proje 4.7'de denetlenecek.
 
 Komut sonuçları 4.2 ile birlikte alındı.
+
+## Alt faz 4.2: Enum'lar ve `profiles`
+
+Tarih: 28 Aralık 2026
+
+- İlk migration: rol, kategori, öncelik ve durum enum'ları, `updated_at` trigger'ı, `profiles` tablosu.
+- `src/lib/db-enums.ts` enum'ların tek TypeScript karşılığı; durum rozeti de tipini buradan alır. Test, iki tarafın aynı olduğunu denetler.
+- E-posta `profiles` içinde tekrarlanmaz. Ad boş bırakılabilir. Auth kullanıcısı silinince profil de silinir.
+- RLS açık, politika yok. `anon` ve `authenticated` yetkileri ayrıca geri alındı; yalnızca `service_role` erişebilir. Yetkiler açık yazıldı, çünkü Supabase'in yeni tablolara verdiği varsayılan yetki projeye göre değişebiliyor.
+- `tests/db/security.test.ts` tabloları kendisi bulur; RLS'siz veya yetkisi açık kalan yeni bir tablo eklenirse test kalır.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (env değerleri yokken) |
+| `npm test` | 93 test geçti |
