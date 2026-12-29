@@ -57,4 +57,4 @@ $env:VERCEL_BYPASS = Read-Host "Bypass değeri"
 
 | Tarih | Ortam | Sürüm | Otomatik | Elle | Yapan | Kalan sorun |
 |---|---|---|---|---|---|---|
-| 29.12.2026 | Staging | 4ab331c | bekliyor | üç rol ve parola yenileme geçti | proje sahibi | otomatik denetim, telefon, ikinci öğrenci, yeni kayıt, 11 yanlış parola, çerez, sahte fotoğraf, ekip dışı e-posta |
+| 29.12.2026 | Staging | e7ed2eb | 31/32 (uydurma çerez maddesi yalnızca yerelde) | üç rol (4ab331c), parola yenileme, 11 yanlış parola, telefon boyutunda açık sayfalar geçti | proje sahibi, Claude | gerçek telefon, yeni kayıt ve ekip dışı e-posta; ikinci öğrenci, sahte fotoğraf ve çerez yalnızca otomatik testlerde denendi |

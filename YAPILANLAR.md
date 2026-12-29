@@ -1566,4 +1566,5 @@ Tarih: 29 Aralık 2026
 - Smoke denetimi, kapalı görsel küçültme için Vercel'in 400 yanıtını da kabul ediyor (Next.js sunucusu 404 verir).
 - Kullanıcı deneme sitesinde parola yeniledi: hazır Supabase e-postasındaki bağlantı deneme sitesine döndü, yeni parolayla giriş yaptı. Supabase ekibi dışındaki adrese gönderim denenmedi; SMTP hizmeti alan adı kararını bekliyor.
 - Kullanıcı deneme sitesinde öğrenci, personel ve yönetici akışlarını denedi, hepsi geçti. Veritabanında atama ve durum kayıtları oluştu, roller değişmedi; Vercel'in son 30 dakikalık çalışma kayıtlarında satır yok.
+- Yayındaki otomatik maddeler, geçiş anahtarı açmadan Vercel'e girişli tarayıcıdan denendi: 30/30, ayrıca HTTP'den HTTPS'e yönlendirme. Var olmayan bir hesapla 11. yanlış parola "Çok fazla deneme" ile durdu. 375 piksel genişlikte giriş, kayıt, aydınlatma ve ana sayfada yatay kayma yok. İkinci öğrenci, sahte fotoğraf ve çerez testleri yerelde yeniden geçti (115 test).
 - Kontrol: lint, typecheck, 816 test ve 51 tarayıcı testi geçti.
