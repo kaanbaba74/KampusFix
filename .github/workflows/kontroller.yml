@@ -1,5 +1,4 @@
-# HAZIR AMA KAPALI. Açmak için bu dosya .github/workflows/ klasörüne taşınır; kota etkisi docs/TEST.md içinde.
-# Gizli değer kullanmaz: birim testleri ve derleme boş ortamla, tarayıcı testleri sahte Supabase ile çalışır.
+# Gizli değer kullanmaz: birim testleri ve derleme boş ortamla, tarayıcı testleri sahte Supabase ile çalışır. Kota: docs/TEST.md
 name: Kontroller
 
 on:

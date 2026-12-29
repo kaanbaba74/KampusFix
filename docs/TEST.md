@@ -17,8 +17,7 @@
 Sahte Supabase gerçek servisin davranışını kanıtlamaz. RLS `tests/db` içinde, gerçek proje ayarları `npm run db:check` ile sınanır.
 
 ## GitHub Actions
-Bugün yalnızca sır taraması çalışır. `docs/ci/kontroller.yml` hazır ama kapalıdır; GitHub üzerinde henüz denenmedi.
-- Açmak için dosya `.github/workflows/` klasörüne taşınır. Gizli değer gerekmez.
+`secret-scan.yml` her gönderimde sır arar. `kontroller.yml`, `main`'e her gönderimde ve her pull request'te `npm audit`, lint, typecheck, test, derleme ve tarayıcı testini çalıştırır. Gizli değer gerekmez.
 - Tahmini kullanım: gönderim başına iki iş, toplam yaklaşık 4-6 dakika. GitHub Free, private depoda ayda 2.000 dakika verir; bu yaklaşık 300-500 gönderim eder. Raporlar 7 gün saklanır ve ücretsiz depolama alanından düşer. Hesabın planı ve harcama sınırı GitHub'da **Settings → Billing** altında kontrol edilmeli.
 - `npm audit`, paket adlarını ve sürümlerini npm'e gönderir.
 - Testler geçmeden yayını engellemek için Vercel'deki yayın denetimi veya dal koruması gerekir (Faz 16). Private depoda dal koruması ücretli plan isteyebilir.
