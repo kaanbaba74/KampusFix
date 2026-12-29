@@ -1466,3 +1466,10 @@ Proje klasörünün `.env` içermeyen kopyalarında 27 koruma tek tek bozuldu; 2
 | `npm run lint` / `npm run typecheck` / `npm run build` | geçti (derleme env değerleri boşken) |
 | `npm test` | 780 test geçti (yeni testler tarayıcı tarafında) |
 | `npm run test:e2e` | 49 test geçti, derlemeyle yaklaşık 50 saniye |
+
+## Alt faz 15.6: CI hazırlığı ve belgeler
+
+Tarih: 29 Aralık 2026
+
+- `docs/ci/kontroller.yml` hazır ama kapalı: `npm audit`, lint, typecheck, test, derleme, tarayıcı testi ve 7 gün saklanan rapor. Gizli değer kullanmaz. GitHub üzerinde denenmedi; açılması kullanıcının kararıdır. Kota etkisi `docs/TEST.md` içinde.
+- `docs/SECURITY.md` kontrol listesi, maddeyi sınayan test dosyalarıyla dolduruldu.

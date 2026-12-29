@@ -74,7 +74,7 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 - Yönetici kendi rolünü değiştiremez, onaylanmamış e-postaya yetki veremez, bu arada değişmiş rolün üzerine yazamaz; üçünü de veritabanı denetler.
 - Denetim kaydı ekranı salt okunurdur; `audit_log` için değiştirme ve silme yetkisi uygulamanın hiçbir rolünde yoktur. Kayıtlarda ad, e-posta veya talep metni tutulmaz.
 
-**HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`).
+**HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`), `Cross-Origin-Opener-Policy` ve `Cross-Origin-Resource-Policy: same-origin`. Kullanılmayan `/_next/image` ucu kapalıdır.
 
 **Gizlilik (KVKK):** Gereksiz kişisel veri toplama · fotoğraf yalnızca yetkili kişiye · silme/anonimleştirme planı.
 
@@ -88,14 +88,15 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 ## 4. OWASP Top 10 eşlemesi
 A01 Erişim kontrolü → RLS + `requireRole` · A02 Kriptografi → HTTPS/HSTS, Supabase Auth · A03 Enjeksiyon → Zod + parametreli sorgu · A04 Güvensiz tasarım → bu tehdit modeli · A05 Yanlış yapılandırma → başlıklar, env kontrolü · A06 Eski bileşenler → `npm audit` · A07 Kimlik hataları → rate limit, oturum kuralları · A08 Bütünlük → lockfile, gitleaks · A09 Loglama → `audit_log` · A10 SSRF → kullanıcıdan URL alıp sunucuda çekme **yok**.
 
-## 5. Teslim öncesi güvenlik kontrol listesi (Faz 6)
-- [ ] `npm audit` yüksek/kritik açık yok
-- [ ] gitleaks temiz; repoda gerçek anahtar yok
-- [ ] `service_role` hiçbir `"use client"` dosyasında/pakette yok
-- [ ] Tüm tablolarda RLS açık; student başkasının talebini okuyamıyor/değiştiremiyor (test var)
-- [ ] student kendi rolünü/durumunu değiştiremiyor (test var)
-- [ ] Giriş yapmadan `/panel`, `/taleplerim` erişilemiyor
-- [ ] Güvenlik başlıkları dönüyor (tarayıcı DevTools ile kontrol)
-- [ ] Rate limit çalışıyor (tekrarlı istek 429)
-- [ ] Zararlı dosya (örn. `.exe`/`.svg` adı değiştirilmiş) reddediliyor
-- [ ] Hata ekranlarında yığın izi / SQL / anahtar görünmüyor
+## 5. Teslim öncesi güvenlik kontrol listesi
+Faz 15'te dolduruldu. Ayraç içindeki dosya maddeyi her çalıştırmada sınar (`docs/TEST.md`).
+- [ ] `npm audit` yüksek/kritik açık yok (son çalıştırma Faz 13, açık yok; Faz 15'te yeni paket eklenmedi)
+- [ ] gitleaks temiz; repoda gerçek anahtar yok (geçmiş Faz 15'te kalıplarla arandı, temiz; gitleaks her gönderimde GitHub'da çalışır, sonucu orada görülür)
+- [x] `service_role` hiçbir `"use client"` dosyasında/pakette yok (`e2e/security.spec.ts`, `src/lib/client-bundle.test.ts`)
+- [x] Tüm tablolarda RLS açık; student başkasının talebini okuyamıyor/değiştiremiyor (`tests/db`, `e2e/access.spec.ts`)
+- [x] student kendi rolünü/durumunu değiştiremiyor (`tests/db/rls-profiles.test.ts`, `e2e/access.spec.ts`)
+- [x] Giriş yapmadan `/panel` ve altındaki hiçbir sayfaya erişilemiyor (`e2e/access.spec.ts`)
+- [x] Güvenlik başlıkları dönüyor (`e2e/security.spec.ts`)
+- [x] Rate limit çalışıyor; form 429 yerine hata mesajı alır (`e2e/security.spec.ts`, `tests/auth/rate-limit.test.ts`)
+- [x] Zararlı dosya (örn. `.exe`/`.svg` adı değiştirilmiş) reddediliyor (`e2e/security.spec.ts`)
+- [x] Hata ekranlarında yığın izi / SQL / anahtar görünmüyor (`e2e/security.spec.ts`)
