@@ -10,7 +10,7 @@ Bu proje için hedeflenen kararlı sürüm tabanı (15.12.2026 kontrolü):
 | UI runtime | React / React DOM | 19.3.1 |
 | Dil | TypeScript | 6.0.3, `strict: true` |
 | CSS | Tailwind CSS | 4.3.5 |
-| Bileşenler | shadcn/ui | CLI ve bileşen çıktıları lockfile ile sabitlenir |
+| Bileşenler | Kendi bileşenlerimiz (`src/components/ui`) | Ek paket yok; shadcn/ui planlanmıştı, kullanılmadı |
 | İkon | Lucide React | Kararlı sürüm; lockfile ile sabitlenir |
 | Backend | Supabase | PostgreSQL + Auth + Storage; `@supabase/supabase-js` 2.120.0 |
 | Şema doğrulama | Zod | 4.x; tam patch lockfile'da |

@@ -250,11 +250,13 @@ Hesap gerektirmeyen işler:
 - [x] 16.7 Geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Hesap ve kullanıcı gerektiren işler (sırayla):
-- [ ] 16.8 Staging: Vercel, e-posta (SMTP), Upstash; hepsi `kampusfix-dev` ile
-- [ ] 16.9 Staging smoke testi, üç rol (parola yenileme e-postası ve giriş denendi; üç rol geçti; kalanlar docs/SMOKE_TEST.md kaydında)
-- [ ] 16.10 Üretim: `vercel.json` içindeki `main` yayın engelini kaldırma, Vercel korumasını "All Deployments"tan "Standard Protection"a döndürme, staging'de kullanılan Upstash anahtarını yenileme, ayrı Supabase projesi, Upstash kararı (ücretsiz plan tek veritabanı veriyor), ayarlar, ilk yönetici (onay gerekir)
-- [ ] 16.11 Üretim smoke testi, uptime izleme, geri alma denemesi
-- [ ] 16.12 Danışman onayı, sürüm etiketi, teslim ZIP'i ve raporu
+- [x] 16.8 Staging: Vercel ve Upstash, `kampusfix-dev` ile (29.12.2026). SMTP kapsam dışı
+- [x] 16.9 Staging smoke testi, üç rol (parola yenileme e-postası ve giriş denendi; üç rol geçti; kalanlar docs/SMOKE_TEST.md kaydında)
+- [ ] 16.10 (kapsam dışı) Üretim: `vercel.json` içindeki `main` yayın engelini kaldırma, Vercel korumasını "All Deployments"tan "Standard Protection"a döndürme, staging'de kullanılan Upstash anahtarını yenileme, ayrı Supabase projesi, Upstash kararı (ücretsiz plan tek veritabanı veriyor), ayarlar, ilk yönetici (onay gerekir)
+- [ ] 16.11 (kapsam dışı) Üretim smoke testi, uptime izleme, geri alma denemesi
+- [ ] 16.12 Teslim ZIP'i ve sunum özeti (`docs/SUNUM.md`) hazır; danışman onayı ve sürüm etiketi bekliyor
+
+Kapsam kararı (kullanıcı, 29.12.2026): Proje yalnızca hocaya, kullanıcının bilgisayarından ve deneme sitesinden gösterilecek. SMTP, alan adı ve ayrı üretim ortamı yapılmadı. Site gerçek kullanıma açılacaksa 16.10 ve 16.11 yapılır.
 
 Eksik haritası:
 - [x] Site simgesi yok.

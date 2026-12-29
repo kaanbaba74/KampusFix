@@ -14,7 +14,7 @@ takip edip çözdüğü, **güvenlik öncelikli** ve **token dostu** planlanmı�
 | ⚡ Hız / Performans | `.cursor/rules/02-performance.mdc`, `faz/FAZ_5` |
 | 🎨 UI / Kullanıcı deneyimi | `.cursor/rules/03-ui-ux.mdc`, `faz/FAZ_4`, `faz/FAZ_5` |
 | 🪙 Token dostu yol haritası | Her faz = 1 küçük dosya, `TODO.md`, `.cursorignore`, `00-core.mdc` |
-| 🧩 Modern şablon | Next.js App Router + Tailwind + shadcn/ui + Supabase (`docs/TECH_STACK.md`) |
+| 🧩 Modern şablon | Next.js App Router + Tailwind + Supabase (`docs/TECH_STACK.md`) |
 
 ## Tahtadaki yapı → Dosyalar
 
@@ -26,7 +26,8 @@ takip edip çözdüğü, **güvenlik öncelikli** ve **token dostu** planlanmı�
 4. **Teknoloji ve sürümler** → `docs/TECH_STACK.md`
 5. **GitHub iş akışı** → `docs/GIT_WORKFLOW.md`
 6. **Testler** → `docs/TEST.md`
-7. **Yayın, geri alma, ilk yönetici** → `docs/YAYIN.md`, canlı deneme listesi `docs/SMOKE_TEST.md`, yedek `docs/YEDEKLEME.md`
+7. **Hocaya sunum: özet, gösterim sırası, sınırlar** → `docs/SUNUM.md`
+8. **Yayın, geri alma, ilk yönetici** → `docs/YAYIN.md`, canlı deneme listesi `docs/SMOKE_TEST.md`, yedek `docs/YEDEKLEME.md`
 
 ## Nasıl kullanılır
 1. ZIP'i çıkar, klasörü Cursor'da aç (`Cursor Settings → Rules` altında 5 kural görünmeli).
