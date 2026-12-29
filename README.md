@@ -25,6 +25,7 @@ takip edip çözdüğü, **güvenlik öncelikli** ve **token dostu** planlanmı�
 3. **Rules** (güvenlik, hız/performans, UI deneyimi) → `.cursor/rules/`
 4. **Teknoloji ve sürümler** → `docs/TECH_STACK.md`
 5. **GitHub iş akışı** → `docs/GIT_WORKFLOW.md`
+6. **Testler** → `docs/TEST.md`
 
 ## Nasıl kullanılır
 1. ZIP'i çıkar, klasörü Cursor'da aç (`Cursor Settings → Rules` altında 5 kural görünmeli).

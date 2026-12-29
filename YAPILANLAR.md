@@ -1402,3 +1402,84 @@ Tarih: 29 Aralık 2026
 - Faz 14 `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
 
 Açık: gerçek sunucuda ölçüm ve uptime servisi (Faz 16), Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, tarayıcı denemelerinin otomatik teste çevrilmesi (Faz 15).
+
+
+## Alt faz 15.1: Eksik haritası
+
+Tarih: 29 Aralık 2026
+
+- 780 test okundu ve sayfa, işlem, rol, hata listesiyle karşılaştırıldı. RLS, doğrulama, çift gönderim ve kesinti testleri yeterli; bunlara ekleme yapılmadı.
+- Bulunan altı eksik `CALISMA_PLANI.md` dosyasında.
+
+## Alt faz 15.2: Tarayıcı testi altyapısı ve yetki matrisi
+
+Tarih: 29 Aralık 2026
+
+- `npm run test:e2e` boş port bulur, üretim derlemesini alır, sahte Supabase ve uydurma hesaplarla sistemdeki Edge üzerinde çalışır. Bütün ortam değişkenlerini kendisi verir; `.env.local` içindeki gerçek adres kullanılmaz. Yeni paket yok: Playwright Faz 1'den beri kurulu.
+- `e2e/access.spec.ts`: oturumsuz, öğrenci, personel, yönetici ve rolü bilinmeyen kişi için 19 adres ve 15 işlem. İşlemler arayüz olmadan, kimlikleriyle doğrudan çağrılır; yetkisiz çağrının veriyi değiştirmediği denetlenir.
+- Sayfa ve işlem listesi derlemeden okunur. Matrise yazılmayan yeni bir sayfa veya işlem testi düşürür.
+- Bilinen durum: personel ve yönetici `/panel/talepler` ve `/panel/talepler/yeni` adresinde "Sayfa bulunamadı" görür ama kod 200'dür, çünkü bu iki klasörde `loading.tsx` var. Veri veya form gelmez. Başkasının talebi ve yönetim adresleri 404 verir.
+
+## Alt faz 15.3: Güvenlik denetimi
+
+Tarih: 29 Aralık 2026
+
+Kritik, yüksek ve orta düzeyde bulgu yok.
+
+| Önem | Bulgu | Sonuç |
+|---|---|---|
+| Düşük | Kullanılmayan `/_next/image` ucu herkese açıktı. Oturumsuz istek, `proxy.ts` denetlemeden uygulamanın içine iletiliyor ve istenen adres talep kimliğiyle birlikte kayda düşüyordu. Çerez taşınmadığı için veri sızmıyordu. | kapatıldı, 404 |
+| Düşük | Başka sitenin pencereyi denetlemesini ve yanıtları gömmesini engelleyen iki başlık yoktu. | `Cross-Origin-Opener-Policy` ve `Cross-Origin-Resource-Policy` eklendi |
+| Bilgi | Profil, bildirim ve personel işlemlerinde istek sınırı yok. Yalnızca girişli kişi çağırabilir, yeni kayıt birikmez (personel değişikliği denetim kaydına düşer). | değiştirilmedi |
+| Bilgi | Site simgesi (`favicon.ico`) yok; tarayıcı her ziyarette 404 alır. | Faz 16 |
+
+- `e2e/security.spec.ts` üretim derlemesinde sınar: başlıklar, nonce, HSTS, çerez, uydurma oturum, yabancı kökenden form, açık yönlendirme, XSS, zararlı dosya, giriş sınırı, hata ekranı, tarayıcıya giden dosyalar, kayıtlar.
+- CSP gevşetilmedi. Yetki, RLS ve sunucu denetimi değişmedi.
+- Sır taraması: bütün Git geçmişi (107 commit) 13 kalıpla arandı, gerçek anahtar yok; tek eşleşme maskeleme testindeki uydurma adres. Gitleaks bu bilgisayarda çalıştırılmadı, gönderimde GitHub üzerinde çalışır.
+
+## Alt faz 15.4: Ana akışlar ve arayüz
+
+Tarih: 29 Aralık 2026
+
+- `e2e/auth.spec.ts`: kayıt, e-posta onayı, giriş, çıkış, parola sıfırlama, form doldururken biten oturum.
+- `e2e/flows.spec.ts`: öğrenci (hatalı form, fotoğraflı talep, yorum, süzgeç, profil), personel (süzme, atama, öncelik, durum, kapatma, çakışma, öğrenciye bildirim), yönetici (rol, yanlış parola, denetim kaydı).
+- `e2e/ui.spec.ts`: 23 sayfa ziyareti 320 ve 1280 px, açık ve koyu temada axe-core (WCAG 2.2 AA) ve yatay taşma ile; telefon menüsü, yalnızca klavyeyle giriş, onay penceresi odağı, tema seçimi. Yeni sorun çıkmadı.
+- axe-core ayrıca eklenmedi; `eslint-config-next` ile gelen, lockfile'da sabit sürüm kullanılır.
+- Yalnızca Edge ile denendi; gerçek telefon, ekran okuyucu, Safari ve Firefox denenmedi.
+
+## Alt faz 15.5: Testlerin kanıtlanması ve kararlılık
+
+Tarih: 29 Aralık 2026
+
+Proje klasörünün `.env` içermeyen kopyalarında 27 koruma tek tek bozuldu; 27'sini de testler yakaladı. Asıl klasör bu denemede değişmedi.
+
+| Nerede | Bozulan koruma |
+|---|---|
+| `npm test` (11) | rol denetimi, talep sahipliği, fotoğraf sahipliği, durum işleminde rol, rol değiştirirken parola, istek sınırı, dosya imzası, RLS politikası, kapalı RLS, rol kolonuna yazma, rol fonksiyonunun yetkisi |
+| `npm run test:e2e` (16) | rol denetimi, talep sahipliği, listede olmayan yeni sayfa, detaya `loading.tsx`, satır içi betiğe izin veren CSP, JavaScript'e açık çerez, HTML basılan yorum, açık görsel ucu, yabancı kökene izin, açık yönlendirme, kayıtta e-posta, istek sınırı, ekranda hata ayrıntısı, 320 px taşma, etiketsiz alan, Esc ile kapanmayan menü |
+
+- Kararlılık: 49 tarayıcı testi temiz kopyada üçer kez çalıştı, 147'si de geçti. Atlanan test yok; tekrar deneme kapalı, `test.only` yasak.
+- Aynı kopyada yanlışlıkla üst üste başlatılan bir çalıştırma başarısız oldu. İki tarayıcı testi aynı klasörde birlikte çalıştırılamaz, çünkü ikisi de `.next` klasörüne yazar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (derleme env değerleri boşken) |
+| `npm test` | 780 test geçti (yeni testler tarayıcı tarafında) |
+| `npm run test:e2e` | 49 test geçti, derlemeyle yaklaşık 50 saniye |
+
+## Alt faz 15.6: CI hazırlığı ve belgeler
+
+Tarih: 29 Aralık 2026
+
+- `docs/ci/kontroller.yml` hazır ama kapalı: `npm audit`, lint, typecheck, test, derleme, tarayıcı testi ve 7 gün saklanan rapor. Gizli değer kullanmaz. GitHub üzerinde denenmedi; açılması kullanıcının kararıdır. Kota etkisi `docs/TEST.md` içinde.
+- `docs/SECURITY.md` kontrol listesi, maddeyi sınayan test dosyalarıyla dolduruldu.
+
+## Alt faz 15.7: Birleştirme
+
+Tarih: 29 Aralık 2026
+
+- Veritabanı değişmedi, migration yok. Yetki, RLS ve CSP değişmedi, yeni paket eklenmedi.
+- Dal `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+- **Faz 15'in kabul koşulu "CI yeşil" henüz sağlanmadı**; bu yüzden `TODO.md` işaretlenmedi. Bunun için iki onay gerekir: `npm audit` ve CI'ın açılması.
+
+Açık: Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, gerçek telefon ve ekran okuyucu, site simgesi, fotoğraf saklama süresi (Faz 16).

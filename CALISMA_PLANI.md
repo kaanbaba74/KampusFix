@@ -216,8 +216,28 @@ Branch: `phase/14-performans-log`.
 
 Sorun çıkmayanlar: LCP, CLS, INP; 50.000 talepte sorgu planları (yeni indeks gerekmedi); N+1 sorgu; ortak önbellek.
 
-## Faz 15-16
-Her fazın alt fazları, o faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
+## Faz 15: Otomatik test, güvenlik ve regresyon
+Branch: `phase/15-test-guvenlik`.
+- [x] 15.1 Eksik haritası (29.12.2026)
+- [x] 15.2 Tarayıcı testi altyapısı ve rol x sayfa/işlem/fotoğraf matrisi (29.12.2026)
+- [x] 15.3 Güvenlik denetimi, düzeltmeler ve regresyon testleri (29.12.2026)
+- [x] 15.4 Hesap, öğrenci, personel ve yönetici akışları; menü, klavye, 320 px, koyu tema, erişilebilirlik (29.12.2026)
+- [x] 15.5 Korumaları bozarak testlerin kanıtlanması, kararlılık (29.12.2026)
+- [x] 15.6 Kapalı CI hazırlığı ve test belgesi (29.12.2026)
+- [x] 15.7 `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Eksik haritası:
+- [x] Kalıcı tarayıcı testi yok; Faz 13-14 denemeleri elle yapılmıştı.
+- [x] Yetki testleri fonksiyonları çağırıyor; gerçek sunucuya doğrudan gelen istek sınanmıyor.
+- [x] Denetimi unutulmuş yeni bir sayfa veya işlemi yakalayan test yok.
+- [x] CSP, başlık, çerez, yabancı köken, açık yönlendirme ve XSS üretim derlemesinde otomatik sınanmıyor.
+- [x] Menü, klavye, 320 px, koyu tema ve erişilebilirlik otomatik sınanmıyor.
+- [ ] CI yalnızca sır taraması yapıyor.
+
+Zaten yeterli olanlar (tekrar yazılmadı): RLS ve yetki listesi, doğrulama kuralları, çift gönderim, kesinti, istek sınırının ayrıntıları, fotoğraf temizleme.
+
+## Faz 16
+Alt fazları, faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
 
 | Faz | Kullanıcıdan gereken |
 |---|---|
