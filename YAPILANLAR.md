@@ -1536,3 +1536,20 @@ Tarih: 29 Aralık 2026
 - Kontrol: lint, typecheck, 815 test ve 51 tarayıcı testi geçti.
 
 Açık: yeni bir Supabase projesine geri yükleme denenmedi; boş proje gerekir (16.10). Trigger'ları geçici kapatma izninin Supabase'de çalıştığı da orada görülecek.
+
+## Alt faz 16.6: Yayın belgeleri ve smoke komutu
+
+Tarih: 29 Aralık 2026
+
+- `docs/YAYIN.md`: ortamlar, ayarlar, yayın sırası, geri alma, ilk yönetici, hesap silme, izleme. `docs/SMOKE_TEST.md`: üç rolle elle yapılacak liste.
+- `npm run smoke`: canlı adreste HTTPS, HSTS, başlıklar, CSP, `/saglik`, oturumsuz erişim, `/bakim` ve gizli dosyaları denetler. Tarayıcı testi hem sağlam hem korumasız sitede sonucunu sınar.
+
+## Alt faz 16.7: Geliştirme projesi ve birleştirme
+
+Tarih: 29 Aralık 2026
+
+- `20261229190000_photo_retention.sql`, dry-run sonrası `kampusfix-dev` projesine uygulandı (14 migration).
+- `npm run db:check`: 27 test geçti. Yetki, RLS ve CSP gevşetilmedi, yeni paket eklenmedi.
+- Hesapsız işler `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir. Faz 16 bitmedi; `TODO.md` işaretlenmedi.
+
+Açık (kullanıcı ve hesap gerekir): Vercel, SMTP, Upstash, üretim Supabase projesi, uptime servisi, danışman onayı.

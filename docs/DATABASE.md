@@ -223,7 +223,7 @@ Kayıtta ad, e-posta veya talep metni tutulmaz; yalnızca kimlik numarası ve de
 
 Uygulamada tek yol `public.change_user_role()` fonksiyonudur ve onu yalnızca sunucu çağırabilir. İşlemi yapanın admin olduğunu veritabanı da denetler; admin kendi rolünü değiştiremez. Yöneticinin ekranda gördüğü rol de gönderilir; rol bu arada değiştiyse yazılmaz (`PT409`). E-postası onaylanmamış hesaba personel veya yönetici yetkisi verilmez (`PT412`).
 
-İlk admini proje sahibi Supabase panelindeki SQL Editor'den bir kez atar. Bu değişiklik de denetim kaydına düşer, kişi alanı boş kalır:
+İlk admini proje sahibi Supabase panelindeki SQL Editor'den bir kez atar (adımlar `docs/YAYIN.md` içinde). Bu değişiklik de denetim kaydına düşer, kişi alanı boş kalır:
 
 ```sql
 update public.profiles set role = 'admin'
