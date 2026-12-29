@@ -112,7 +112,8 @@ export const test = base.extend<Fixtures, { app: App }>({
     async ({ context, allowedErrors }, provide) => {
       const problems: string[] = [];
       context.on("console", (message) => {
-        if (message.type() === "error") problems.push(message.text());
+        // Adres, "404" gibi hatalarda hangi isteğin düştüğünü gösterir.
+        if (message.type() === "error") problems.push(`${message.text()} [${message.location().url}]`);
       });
       context.on("weberror", (error) => problems.push(String(error.error())));
       await provide();

@@ -1611,3 +1611,10 @@ Tarih: 29 Aralık 2026
 
 - `README.md` kullanıcı isteğiyle kullanım kılavuzu oldu: roller, talep durumları, adım adım kullanım, sık sorunlar, kurulum. Ödev ölçütleri README'den çıktı; ilgili belgeler `docs/` içinde duruyor.
 - Ekran görüntüleri (`docs/gorseller/`) sahte Supabase ve uydurma hesaplarla alındı. Kod değişmedi.
+
+## Ara sıra düşen tarayıcı testi
+
+Tarih: 29 Aralık 2026
+
+- "personel: süzme, atama…" testi GitHub'da iki kez, tarayıcı konsolundaki 404 satırı yüzünden düştü; testin adımları tamamlanmıştı. Yerelde Chromium ile 76 denemede tekrarlanmadı, nedeni bulunamadı.
+- Test artık hatalı isteğin adresini de yazar (`e2e/app.ts`); tekrar düşerse neden buradan görülür. Denetim gevşetilmedi.
