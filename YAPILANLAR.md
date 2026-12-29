@@ -1604,3 +1604,10 @@ Tarih: 29 Aralık 2026
 - Sınır: e-posta onayı başka sekmede açılırsa taslak oraya taşınmaz; ilk sekmeye dönüp giriş yapmak gerekir.
 - Kontrol: lint, typecheck, 826 test ve 53 tarayıcı testi geçti (tarayıcı testleri Edge yerine Chromium ile).
 - "Giriş yap" düğmeleri (üst menü, giriş formu, e-posta onayı sayfası) yeşil oldu (kullanıcı isteği); renk `globals.css` içindeki `--sign-in` belirtecinden gelir. Kontrol: lint, typecheck, 828 test ve 53 tarayıcı testi (Chromium) geçti.
+
+## Kullanım kılavuzu
+
+Tarih: 29 Aralık 2026
+
+- `README.md` kullanıcı isteğiyle kullanım kılavuzu oldu: roller, talep durumları, adım adım kullanım, sık sorunlar, kurulum. Ödev ölçütleri README'den çıktı; ilgili belgeler `docs/` içinde duruyor.
+- Ekran görüntüleri (`docs/gorseller/`) sahte Supabase ve uydurma hesaplarla alındı. Kod değişmedi.
