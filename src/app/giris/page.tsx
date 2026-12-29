@@ -27,7 +27,7 @@ export default async function SignInPage({
   return (
     <AuthPage title="Giriş yap">
       {notice && (
-        <p role="status" className="rounded-control border border-border bg-card p-3 text-card-foreground">
+        <p role="status" className="rounded-control bg-accent p-3 text-accent-foreground">
           {notice}
         </p>
       )}

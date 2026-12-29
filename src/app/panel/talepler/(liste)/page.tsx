@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
+import { buttonClass, chipClass, currentChipClass } from "@/components/ui/button-class";
+import { Icon } from "@/components/ui/icon";
 import { FocusedNotice } from "@/components/ui/focused-notice";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { statusLabels } from "@/features/requests/labels";
@@ -29,6 +30,7 @@ export default async function RequestsPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-title">Taleplerim</h1>
         <Link href="/panel/talepler/yeni" className={buttonClass}>
+          <Icon name="plus" />
           Yeni talep
         </Link>
       </div>
@@ -42,7 +44,7 @@ export default async function RequestsPage({
                 <Link
                   href={requestListHref({ status })}
                   aria-current={isCurrent ? "true" : undefined}
-                  className={isCurrent ? buttonClass : secondaryButtonClass}
+                  className={isCurrent ? currentChipClass : chipClass}
                 >
                   {status ? statusLabels[status] : "Tümü"}
                 </Link>

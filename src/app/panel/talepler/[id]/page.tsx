@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { CommentForm } from "@/features/requests/comment-form";
 import { parseDetailPages, requestDetailHref } from "@/features/requests/detail-pages";
-import { categoryLabels, priorityLabels } from "@/features/requests/labels";
+import { CategoryChip } from "@/features/requests/category-chip";
+import { priorityLabels } from "@/features/requests/labels";
 import { getRequestDetail } from "@/features/requests/request-detail";
 import { requestListHref } from "@/features/requests/request-filter";
 import { RequestPhoto } from "@/features/requests/request-photo";
@@ -28,7 +29,6 @@ export default async function RequestDetailPage({ params, searchParams }: Props)
   const pages = parseDetailPages(await searchParams);
   const isStudent = viewer.role === "student";
   const facts = [
-    ["Kategori", categoryLabels[request.category]],
     ["Konum", request.location],
     ["Öncelik", priorityLabels[request.priority]],
     ["Açılış", <time key="t" dateTime={request.created_at}>{formatDateTime(request.created_at)}</time>],
@@ -42,15 +42,18 @@ export default async function RequestDetailPage({ params, searchParams }: Props)
           {isStudent ? "Taleplerime dön" : "Taleplere dön"}
         </Link>
         <h1 className="max-w-full text-title wrap-anywhere">{request.title}</h1>
-        <StatusBadge status={request.status} />
+        <div className="flex flex-wrap items-center gap-2">
+          <CategoryChip category={request.category} />
+          <StatusBadge status={request.status} />
+        </div>
       </div>
 
       <section
         aria-label="Talep bilgileri"
-        className="flex flex-col gap-4 rounded-card border border-border bg-card p-4 text-card-foreground"
+        className="flex flex-col gap-4 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm"
       >
         <p className="whitespace-pre-wrap wrap-anywhere">{request.description}</p>
-        <dl className="grid gap-3 sm:grid-cols-2">
+        <dl className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
           {facts.map(([name, value]) => (
             <div key={name}>
               <dt className="text-sm text-muted-foreground">{name}</dt>

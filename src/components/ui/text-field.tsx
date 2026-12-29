@@ -12,7 +12,7 @@ function describe({ id, hint, errors }: FieldProps) {
 function Field({ id, label, hint, errors, children }: FieldProps & { children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="font-medium">
+      <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
       {children}

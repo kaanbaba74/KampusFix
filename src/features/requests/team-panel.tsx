@@ -16,7 +16,7 @@ export async function TeamPanel({ request, viewerId }: { request: RequestDetail;
   return (
     <section
       aria-labelledby="islemler-baslik"
-      className="flex flex-col gap-4 rounded-card border border-border bg-card p-4 text-card-foreground"
+      className="flex flex-col gap-4 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm"
     >
       <h2 id="islemler-baslik" className="text-heading">
         İşlemler

@@ -1578,3 +1578,14 @@ Tarih: 29 Aralık 2026
 - Teslim ZIP'i yalnızca Git'teki dosyalardan üretilir (`git archive`); `.env.local`, anahtar, kullanıcı verisi ve derleme çıktısı girmez.
 - Kontrol: ZIP boş bir klasöre açıldı; `npm ci` temiz, `npm audit` 0 açık, lint ve typecheck temiz, 816 test ve 51 tarayıcı testi (üretim derlemesiyle) geçti.
 - Açık kalan: danışman onayı ve sürüm etiketi.
+
+## Yeni görünüm (`tasarim/yeni` dalı)
+
+Tarih: 29 Aralık 2026
+
+- Kullanıcının Gemini'ye hazırlattığı tasarımın görünümü uygulandı: çivit mavisi renkler, logo, yuvarlak kartlar, simgeli kategoriler, noktalı durum rozetleri, yapışkan üst menü, yeni ana sayfa. Metin, yetki, veritabanı ve CSP değişmedi.
+- Tasarımın kodu alınmadı: dış yazı tipi, simge ve stil dosyaları CSP'ye takılırdı. Simgeler sitenin içinde çizildi (`src/components/ui/icon.tsx`), yeni paket yok.
+- Alınmayanlar: herkesin talebini gösteren liste (gizlilik), harita, oylama, arama ve uydurma istatistikler.
+- "Hareketi azalt" ayarında geçişler tamamen kapandı; kısaltılmış süre, tema değişince yazı rengini birkaç kare geciktiriyordu.
+- Eski görünüm `eski-tasarim` etiketinde duruyor. Yeni görünüm kullanıcı onaylamadan deneme sitesine ve `main`e alınmaz.
+- Kontrol: lint, typecheck, 818 test ve 51 tarayıcı testi geçti.

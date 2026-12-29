@@ -45,7 +45,7 @@ export function MenuDetails({ summary, className = "", children }: Props) {
         if (link && link.pathname === location.pathname && !event.ctrlKey && !event.metaKey && !event.shiftKey) close();
       }}
     >
-      <summary className="flex min-h-touch cursor-pointer list-none gap-2 items-center rounded-control border border-input bg-card px-3 font-medium text-card-foreground [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-touch cursor-pointer list-none gap-2 items-center rounded-control border border-border bg-card px-3 font-medium text-card-foreground shadow-sm [&::-webkit-details-marker]:hidden">
         {summary}
         <span aria-hidden="true" className="ml-auto group-open:rotate-180">
           ▾

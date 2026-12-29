@@ -17,7 +17,7 @@ import { roleLabels } from "@/lib/role-labels";
 
 export const metadata: Metadata = { title: "Kullanıcılar" };
 
-const cardClass = "flex flex-col items-start gap-2 rounded-card border border-border bg-card p-4 text-card-foreground";
+const cardClass = "flex flex-col items-start gap-2 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm";
 
 // Bu klasöre loading.tsx konmaz: konursa yetkisiz istek 404 yerine 200 koduyla yanıtlanır.
 export default async function UsersPage({
@@ -30,7 +30,7 @@ export default async function UsersPage({
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-title">Kullanıcılar</h1>
-      <Form action={userListPath} aria-label="Kullanıcıları süz" className="flex flex-wrap items-end gap-3">
+      <Form action={userListPath} aria-label="Kullanıcıları süz" className="flex flex-wrap items-end gap-3 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
         <SelectField id="suzgec-rol" name="rol" label="Rol" defaultValue={filter.role ?? ""}>
           <option value="">Tümü</option>
           {userRoles.map((role) => (

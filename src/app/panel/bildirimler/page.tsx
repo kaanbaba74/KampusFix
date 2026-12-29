@@ -14,7 +14,7 @@ import { formatDateTime } from "@/lib/format-date";
 
 export const metadata: Metadata = { title: "Bildirimler" };
 
-const cardClass = "flex flex-col items-start gap-3 rounded-card border bg-card p-4 text-card-foreground";
+const cardClass = "flex flex-col items-start gap-3 rounded-card border bg-card p-5 text-card-foreground shadow-sm";
 
 export default async function NotificationsPage({
   searchParams,

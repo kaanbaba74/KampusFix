@@ -10,20 +10,22 @@
   --card-foreground: light-dark(#0f172a, #e6edf6);
   --muted: light-dark(#eef2f6, #1c273b);
   --muted-foreground: light-dark(#475569, #a3b1c6);
-  --primary: light-dark(#1d4ed8, #8ab4ff);
+  --primary: light-dark(#4f46e5, #a5b4fc);
   --primary-foreground: light-dark(#ffffff, #0b1220);
+  --accent: light-dark(#eef2ff, #262b56);
+  --accent-foreground: light-dark(#4338ca, #c7d2fe);
   --destructive: light-dark(#b91c1c, #ff9b9b);
   --destructive-foreground: light-dark(#ffffff, #0b1220);
-  --border: light-dark(#cbd5e1, #2b3a53);
+  --border: light-dark(#e2e8f0, #2b3a53);
   --input: light-dark(#64748b, #7486a3);
-  --ring: light-dark(#1d4ed8, #8ab4ff);
+  --ring: light-dark(#4f46e5, #a5b4fc);
 
   --status-new: light-dark(#dbeafe, #1e3a5f);
   --status-new-foreground: light-dark(#1e40af, #bfdbfe);
   --status-progress: light-dark(#fef3c7, #4a3410);
   --status-progress-foreground: light-dark(#854d0e, #fde68a);
-  --status-resolved: light-dark(#dcfce7, #14432a);
-  --status-resolved-foreground: light-dark(#166534, #bbf7d0);
+  --status-resolved: light-dark(#d1fae5, #0f4434);
+  --status-resolved-foreground: light-dark(#065f46, #a7f3d0);
   --status-closed: light-dark(#e2e8f0, #334155);
   --status-closed-foreground: light-dark(#475569, #cbd5e1);
 }
@@ -47,6 +49,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -63,24 +67,34 @@
 }
 
 @theme {
-  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --text-title: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
   --text-title--line-height: 1.2;
-  --text-title--font-weight: 600;
+  --text-title--font-weight: 700;
+  --text-title--letter-spacing: -0.02em;
+  --text-hero: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+  --text-hero--line-height: 1.15;
+  --text-hero--font-weight: 800;
+  --text-hero--letter-spacing: -0.025em;
   --text-heading: 1.25rem;
   --text-heading--line-height: 1.4;
-  --text-heading--font-weight: 600;
+  --text-heading--font-weight: 700;
 
   --spacing-gutter: 1rem;
   --spacing-section: 2rem;
   --spacing-touch: 2.75rem;
 
-  --radius-control: 0.5rem;
-  --radius-card: 0.75rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
 }
 
 @layer base {
+  html {
+    /* Yapışkan üst menü, odaklanan veya bağlantıyla gidilen öğeyi örtmesin. */
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -97,7 +111,8 @@
     ::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* Süreyi kısaltmak yetmez: tema değişince renk iç içe öğelere kare kare iner. */
+      transition: none !important;
       scroll-behavior: auto !important;
     }
   }

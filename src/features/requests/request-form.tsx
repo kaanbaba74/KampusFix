@@ -79,7 +79,7 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
   };
 
   return (
-    <form ref={form} action={submit} onSubmit={check} noValidate className="flex flex-col gap-4">
+    <form ref={form} action={submit} onSubmit={check} noValidate className="flex flex-col gap-5 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
       {problem.message && (
         <p
           role="alert"

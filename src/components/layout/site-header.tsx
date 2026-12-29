@@ -1,9 +1,9 @@
 import { cookies } from "next/headers";
 import Link from "next/link";
+import { Logo } from "@/components/layout/logo";
 import { MenuDetails } from "@/components/layout/menu-details";
 import { ThemeSelect } from "@/components/theme/theme-select";
 import { signOut } from "@/features/auth/actions";
-import { appName } from "@/lib/app-info";
 import { hasSessionCookie } from "@/lib/supabase/session-cookie";
 
 const links = [
@@ -12,8 +12,9 @@ const links = [
   { href: "/#durumlar", label: "Durumlar" },
 ];
 
-const linkClass = "inline-flex min-h-touch items-center rounded-control px-2";
-const menuItemClass = `${linkClass} w-full underline-offset-4 hover:underline`;
+const linkClass = "inline-flex min-h-touch items-center rounded-control px-3";
+const menuItemClass = `${linkClass} w-full font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground`;
+const mainItemClass = `${linkClass} w-full bg-accent font-semibold text-accent-foreground transition hover:bg-primary hover:text-primary-foreground`;
 
 export async function SiteHeader() {
   // Yalnızca menüyü seçer, yetki vermez; bu yüzden Supabase'e sorulmaz.
@@ -27,7 +28,7 @@ export async function SiteHeader() {
 
   const items = [...links, ...accountLinks].map((link) => (
     <li key={link.href}>
-      <Link href={link.href} className={menuItemClass}>
+      <Link href={link.href} className={link.href === "/panel" || link.href === "/kayit" ? mainItemClass : menuItemClass}>
         {link.label}
       </Link>
     </li>
@@ -45,17 +46,17 @@ export async function SiteHeader() {
   }
 
   return (
-    <header className="relative border-b border-border bg-card text-card-foreground">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 px-gutter py-2">
-        <Link href="/" className={`${linkClass} -ml-2 text-heading`}>
-          {appName}
+    <header className="sticky top-0 z-20 border-b border-border bg-card text-card-foreground">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-gutter py-2">
+        <Link href="/" className="inline-flex min-h-touch items-center text-heading">
+          <Logo />
         </Link>
         <nav aria-label="Ana menü" className="md:flex-1">
           <MenuDetails summary="Menü" className="md:hidden">
-            <ul className="-mx-2 mb-2 flex flex-col">{items}</ul>
+            <ul className="-mx-2 mb-2 flex flex-col gap-1">{items}</ul>
             <ThemeSelect />
           </MenuDetails>
-          <ul className="-mx-2 hidden flex-wrap md:flex">{items}</ul>
+          <ul className="hidden flex-wrap gap-1 md:flex">{items}</ul>
         </nav>
         <div className="hidden md:block">
           <ThemeSelect />

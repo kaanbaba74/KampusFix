@@ -7,7 +7,7 @@ import { getRequestComments, getRequestHistory } from "./request-detail";
 type Props = { requestId: string; pages: DetailPages };
 
 const listClass = "flex flex-col gap-3";
-const cardClass = "rounded-card border border-border bg-card p-4 text-card-foreground";
+const cardClass = "rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm";
 const emptyText = (page: number, text: string) => <p className={cardClass}>{page > 1 ? "Bu sayfada kayıt yok." : text}</p>;
 
 function Entry({ person, time, children }: { person: string; time: string; children: React.ReactNode }) {

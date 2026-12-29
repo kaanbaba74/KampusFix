@@ -11,7 +11,7 @@ export function FocusedNotice({ children }: { children: React.ReactNode }) {
       ref={ref}
       role="status"
       tabIndex={-1}
-      className="rounded-card border border-border bg-card p-4 text-card-foreground"
+      className="rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm"
     >
       {children}
     </p>

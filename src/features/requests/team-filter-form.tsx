@@ -28,7 +28,7 @@ export function TeamFilterForm({ filter, members, viewerId }: Props) {
   const selected = assigneeParam(assignee);
   const known = !selected || selected === assigneeParams.mine || selected === assigneeParams.none || members.some(({ id }) => id === selected);
   return (
-    <Form action={teamListPath} aria-label="Talepleri süz" className="flex flex-col gap-3">
+    <Form action={teamListPath} aria-label="Talepleri süz" className="flex flex-col gap-4 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <SelectField id="suzgec-durum" name="durum" label="Durum" defaultValue={status ?? ""}>
           {options(requestStatuses, statusLabels)}

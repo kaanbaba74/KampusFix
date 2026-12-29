@@ -10,7 +10,8 @@ const classNames: Record<RequestStatus, string> = {
 
 export function StatusBadge({ status }: { status: RequestStatus }) {
   return (
-    <span className={`inline-block rounded-control px-2 py-1 text-sm font-medium ${classNames[status]}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${classNames[status]}`}>
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {statusLabels[status]}
     </span>
   );

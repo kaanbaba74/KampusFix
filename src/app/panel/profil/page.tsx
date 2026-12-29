@@ -16,7 +16,7 @@ export default async function ProfilePage() {
   return (
     <div className="flex w-full max-w-md flex-col gap-6">
       <h1 className="text-title">Profil</h1>
-      <dl className="flex flex-col gap-3 rounded-card border border-border bg-card p-4 text-card-foreground">
+      <dl className="flex flex-col gap-3 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
         {details.map(([term, value]) => (
           <div key={term}>
             <dt className="text-sm text-muted-foreground">{term}</dt>

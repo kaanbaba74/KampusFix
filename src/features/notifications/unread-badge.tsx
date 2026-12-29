@@ -34,7 +34,7 @@ export function useUnreadCount(initial: UnreadCount) {
 export function UnreadBadge({ count }: UnreadCount) {
   if (!count) return null;
   return (
-    <span className="ml-2 inline-flex min-w-6 justify-center rounded-control bg-primary px-1 text-sm font-semibold text-primary-foreground">
+    <span className="ml-2 inline-flex min-w-6 justify-center rounded-full bg-primary px-1.5 text-sm font-semibold text-primary-foreground">
       {count > 99 ? "99+" : count}
       <span className="sr-only"> okunmamış</span>
     </span>

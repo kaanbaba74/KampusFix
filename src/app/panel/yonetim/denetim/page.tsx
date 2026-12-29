@@ -16,7 +16,7 @@ import { formatDateTime } from "@/lib/format-date";
 
 export const metadata: Metadata = { title: "Denetim kaydı" };
 
-const cardClass = "flex flex-col items-start gap-2 rounded-card border border-border bg-card p-4 text-card-foreground";
+const cardClass = "flex flex-col items-start gap-2 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm";
 
 // Bu klasöre loading.tsx konmaz: konursa yetkisiz istek 404 yerine 200 koduyla yanıtlanır.
 export default async function AuditPage({

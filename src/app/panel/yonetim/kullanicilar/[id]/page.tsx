@@ -25,7 +25,7 @@ export default async function UserPage({ params }: { params: Promise<{ id: strin
         </Link>
         <h1 className="max-w-full text-title wrap-anywhere">{name}</h1>
       </div>
-      <dl className="flex flex-col gap-3 rounded-card border border-border bg-card p-4 text-card-foreground">
+      <dl className="flex flex-col gap-3 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
         {facts.map(([term, value]) => (
           <div key={term}>
             <dt className="text-sm text-muted-foreground">{term}</dt>
@@ -35,7 +35,7 @@ export default async function UserPage({ params }: { params: Promise<{ id: strin
       </dl>
       <section
         aria-labelledby="rol-baslik"
-        className="flex flex-col gap-4 rounded-card border border-border bg-card p-4 text-card-foreground"
+        className="flex flex-col gap-4 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm"
       >
         <h2 id="rol-baslik" className="text-heading">
           Rolü değiştir
