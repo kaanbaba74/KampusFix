@@ -1561,4 +1561,7 @@ Tarih: 29 Aralık 2026
 - Kullanıcı projeyi Vercel'e bağladı. İlk yayın, beklendiği gibi eksik ayarlar yüzünden derlemede durdu; koruma gerçek Vercel'de çalıştı.
 - Vercel yalnızca ana Node sürümünü seçtiriyor; `engines` 24.x oldu. Bilgisayarda ve CI'da 24.22.3 kalır.
 - Upstash'in ücretsiz planı tek veritabanı veriyor. Sayaçlar ortam adıyla ayrıldı; üretimde ikinci veritabanı açılıp açılmayacağı 16.10'da kararlaştırılacak.
+- Ayarlar önce yanlışlıkla Production ortamına girilmişti: `main` geliştirme veritabanıyla kısa süre herkese açık yayınlandı, `staging` ayar bulamayıp durdu. Gerçek site Vercel girişinin arkasına alındı (koruma: All Deployments), dokuz ayar yalnızca Preview ortamına taşındı, `staging` yayına girdi.
+- Yayındaki deneme sitesinde bakıldı: `/saglik` çalışıyor, `/panel` girişe yönleniyor, `/bakim` anahtarsız 401, HSTS ve CSP geliyor; dışarıdan gelen Vercel girişine yönleniyor. Üç rol ve e-posta henüz denenmedi.
+- Smoke denetimi, kapalı görsel küçültme için Vercel'in 400 yanıtını da kabul ediyor (Next.js sunucusu 404 verir).
 - Kontrol: lint, typecheck, 816 test ve 51 tarayıcı testi geçti.

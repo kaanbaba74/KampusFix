@@ -49,7 +49,8 @@ export async function checkSite(base, extraHeaders = {}) {
   const privacy = await get("/aydinlatma");
   check("aydınlatma metninde başvuru adresi var", privacy.status === 200 && (await privacy.text()).includes('href="mailto:'));
   check("site simgesi var", (await get("/icon.svg")).status === 200);
-  check("/_next/image kapalı", (await get("/_next/image?url=%2Ficon.svg&w=64&q=75")).status === 404);
+  // Vercel kapalı görsel küçültmeyi 400, Next.js sunucusu 404 ile reddeder; ikisinde de görsel üretilmez.
+  check("/_next/image kapalı", [400, 404].includes((await get("/_next/image?url=%2Ficon.svg&w=64&q=75")).status));
   for (const path of ["/.env", "/.env.local", "/.git/config"]) check(`${path} yayında değil`, (await get(path)).status === 404);
 
   if (base.startsWith("https://")) {
