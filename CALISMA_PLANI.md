@@ -245,7 +245,7 @@ Hesap gerektirmeyen işler:
 - [x] 16.2 Site simgesi, yayın ayarlarının denetimi (29.12.2026)
 - [x] 16.3 Kapanan talebin fotoğrafı 90 gün sonra silinir (29.12.2026)
 - [x] 16.4 Aydınlatma metni (KVKK) (29.12.2026)
-- [ ] 16.5 Yedek alma ve geri dönme, denemesiyle
+- [x] 16.5 Yedek alma ve geri dönme, denemesiyle (29.12.2026)
 - [ ] 16.6 Yayın, geri alma, ilk yönetici ve smoke test belgeleri; otomatik smoke komutu
 - [ ] 16.7 Geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme
 
@@ -261,7 +261,7 @@ Eksik haritası:
 - [x] Yanlış veya eksik ayarla yayın yapılabiliyor; hata ancak kullanımda görülüyor.
 - [x] Kapanan talebin fotoğrafı süresiz kalıyor.
 - [x] Aydınlatma metni yok.
-- [ ] Ücretsiz Supabase otomatik yedek almıyor; elle yedek ve geri dönüş denenmedi.
+- [x] Ücretsiz Supabase otomatik yedek almıyor; elle yedek ve geri dönüş denenmedi.
 - [ ] Canlı adresi sınayan komut, yayın ve geri alma adımları yok.
 
 Kararlar: Staging, Vercel'in Preview ortamı ve `kampusfix-dev`; üretim, Production ortamı ve yeni bir Supabase projesidir. Ücretsiz Supabase iki etkin projeye izin verir, bu yüzden üçüncü proje açılmaz. Fotoğraf saklama süresi 90 gün (kullanıcı kararı, 29.12.2026).

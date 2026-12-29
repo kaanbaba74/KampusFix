@@ -1525,3 +1525,14 @@ Tarih: 29 Aralık 2026
 - Kontrol: lint, typecheck, 815 test ve 49 tarayıcı testi geçti (320 px, koyu tema ve WCAG denetimi yeni sayfayı kapsar).
 
 Açık: metin hukuki görüş değildir; danışman onayı gerekir.
+
+## Alt faz 16.5: Yedekleme ve geri dönme
+
+Tarih: 29 Aralık 2026
+
+- Ücretsiz Supabase otomatik yedek almıyor, Supabase'in kendi yedek komutu da Docker istiyor. Bunun yerine `npm run yedek` yazıldı: veritabanını tek sorguda ve salt okunur okur, fotoğrafları indirir. Yeni paket yok.
+- `npm run yedek:geri` yalnızca SQL dosyası üretir. Bu SQL dolu veritabanında kendiliğinden durur ve tek işlemdir.
+- Deneme: `kampusfix-dev` yedeği (3 hesap, 2 talep, 2 yorum, 7 denetim kaydı, 1 fotoğraf) bellekteki boş veritabanına yüklendi; uygulama tablolarının hepsi birebir aynı, hesap sayısı aynı. Deneme yedeği silindi.
+- Kontrol: lint, typecheck, 815 test ve 51 tarayıcı testi geçti.
+
+Açık: yeni bir Supabase projesine geri yükleme denenmedi; boş proje gerekir (16.10). Trigger'ları geçici kapatma izninin Supabase'de çalıştığı da orada görülecek.
