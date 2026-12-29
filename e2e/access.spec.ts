@@ -19,6 +19,10 @@ const studentOnly: Row = [signInPage, 200, 200, 200, 404];
 const pages: Record<string, Row> = {
   "/": open,
   "/giris": [200, "/panel", "/panel", "/panel", "/panel"],
+  // Hiçbir oturum açamaz; yalnızca bakım parolası açar.
+  "/bakim": [401, 401, 401, 401, 401],
+  "/aydinlatma": open,
+  "/icon.svg": open,
   "/kayit": open,
   "/kayit/onay": open,
   "/parola-yenile": open,

@@ -40,7 +40,7 @@ function fill(fake: FakeSupabase, owner: string, viewer: string) {
 }
 
 const pagesOf: Record<Role | "anon", (fake: FakeSupabase, viewer: string) => string[]> = {
-  anon: () => ["/", "/giris?durum=giris-gerekli", "/kayit", "/kayit/onay", "/parolami-unuttum", "/parola-yenile?code=x", "/yok"],
+  anon: () => ["/", "/aydinlatma", "/giris?durum=giris-gerekli", "/kayit", "/kayit/onay", "/parolami-unuttum", "/parola-yenile?code=x", "/yok"],
   student: (fake, me) => ["/panel", "/panel/talepler", "/panel/talepler/yeni", "/panel/bildirimler", "/panel/profil", fill(fake, me, me)],
   staff: (fake, me) => ["/panel", "/panel/personel", "/panel/bildirimler", "/panel/profil", fill(fake, addPerson(fake, "student").id, me)],
   admin: (fake, me) => {

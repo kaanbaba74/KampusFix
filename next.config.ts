@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
+import { checkDeployEnv } from "./deploy-env";
 import { hstsHeader, securityHeaders } from "./src/lib/security-headers";
+
+checkDeployEnv();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,

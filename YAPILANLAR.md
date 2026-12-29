@@ -1490,3 +1490,66 @@ Tarih: 29 Aralık 2026
 
 - `npm audit`: 0 açık.
 - `kontroller.yml` `.github/workflows/` klasörüne taşındı. **Kontroller** ve **Secret taraması** işlerinin yeşil olduğunu kullanıcı GitHub'da gördü ve bildirdi.
+
+## Alt faz 16.1: Eksik haritası ve plan
+
+Tarih: 29 Aralık 2026
+
+- Yayın için altı eksik bulundu, Faz 16 on iki alt faza bölündü (`CALISMA_PLANI.md`).
+- Staging ve üretimin ayrımı ile fotoğraf saklama süresi (90 gün) kararlaştırıldı.
+
+## Alt faz 16.2: Site simgesi, yayın ayarlarının denetimi
+
+Tarih: 29 Aralık 2026
+
+- Simge `src/app/icon.svg`. Tarayıcı testindeki `favicon.ico` istisnası kaldırıldı; simge hatası artık testi düşürür.
+- `deploy-env.ts`: Vercel'de derleme başlarken bütün ayarları denetler. Eksik veya hatalı ayar varsa yayın durur, önceki sürüm açık kalır. Yalnızca ayarın adı yazılır.
+- `vercel.json`: sunucu Frankfurt'ta (veritabanıyla aynı yer), günlük bakım 01.00-01.59 UTC arasında.
+- Kontrol: lint, typecheck, 795 test ve 49 tarayıcı testi geçti.
+
+## Alt faz 16.3: Fotoğraf saklama süresi
+
+Tarih: 29 Aralık 2026
+
+- Kapanan talebin fotoğrafı 90 gün sonra kalıcı olarak silinir (kullanıcı kararı). Talep, yorumlar ve geçmiş kalır.
+- Migration `20261229190000_photo_retention.sql`: fotoğrafı yalnızca sunucu anahtarı ayırabilir. Süre, son kapanıştan sayılır; yeniden açılan veya kapanış kaydı olmayan talebe dokunulmaz.
+- `/bakim` adresini Vercel her gün çağırır. Parolasız çağrı 401 alır ve veritabanına ulaşmaz.
+- Kontrol: lint, typecheck, 811 test ve 49 tarayıcı testi geçti. Aynı anda çok fazla test grubu başlatılınca bir sağlık testi zaman aşımına uğradı; tek başına ve sınırlı işçiyle tekrarlarda geçti.
+
+## Alt faz 16.4: Aydınlatma metni
+
+Tarih: 29 Aralık 2026
+
+- `/aydinlatma` sayfası: işlenen bilgiler, amaç, kimlerin gördüğü, saklama süreleri, çerezler, haklar ve başvuru adresi. Alt bilgiden ve kayıt ekranından açılır.
+- Veri sorumlusunun adı ve e-postası kodda değil ayarda durur; eksikse Vercel yayını durdurur.
+- Kontrol: lint, typecheck, 815 test ve 49 tarayıcı testi geçti (320 px, koyu tema ve WCAG denetimi yeni sayfayı kapsar).
+
+Açık: metin hukuki görüş değildir; danışman onayı gerekir.
+
+## Alt faz 16.5: Yedekleme ve geri dönme
+
+Tarih: 29 Aralık 2026
+
+- Ücretsiz Supabase otomatik yedek almıyor, Supabase'in kendi yedek komutu da Docker istiyor. Bunun yerine `npm run yedek` yazıldı: veritabanını tek sorguda ve salt okunur okur, fotoğrafları indirir. Yeni paket yok.
+- `npm run yedek:geri` yalnızca SQL dosyası üretir. Bu SQL dolu veritabanında kendiliğinden durur ve tek işlemdir.
+- Deneme: `kampusfix-dev` yedeği (3 hesap, 2 talep, 2 yorum, 7 denetim kaydı, 1 fotoğraf) bellekteki boş veritabanına yüklendi; uygulama tablolarının hepsi birebir aynı, hesap sayısı aynı. Deneme yedeği silindi.
+- Kontrol: lint, typecheck, 815 test ve 51 tarayıcı testi geçti.
+
+Açık: yeni bir Supabase projesine geri yükleme denenmedi; boş proje gerekir (16.10). Trigger'ları geçici kapatma izninin Supabase'de çalıştığı da orada görülecek.
+
+## Alt faz 16.6: Yayın belgeleri ve smoke komutu
+
+Tarih: 29 Aralık 2026
+
+- `docs/YAYIN.md`: ortamlar, ayarlar, yayın sırası, geri alma, ilk yönetici, hesap silme, izleme. `docs/SMOKE_TEST.md`: üç rolle elle yapılacak liste.
+- `npm run smoke`: canlı adreste HTTPS, HSTS, başlıklar, CSP, `/saglik`, oturumsuz erişim, `/bakim` ve gizli dosyaları denetler. Tarayıcı testi hem sağlam hem korumasız sitede sonucunu sınar.
+
+## Alt faz 16.7: Geliştirme projesi ve birleştirme
+
+Tarih: 29 Aralık 2026
+
+- `20261229190000_photo_retention.sql`, dry-run sonrası `kampusfix-dev` projesine uygulandı (14 migration).
+- `npm run db:check`: 27 test geçti. Yetki, RLS ve CSP gevşetilmedi, yeni paket eklenmedi.
+- Hesapsız işler `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir. Faz 16 bitmedi; `TODO.md` işaretlenmedi.
+
+Açık (kullanıcı ve hesap gerekir): Vercel, SMTP, Upstash, üretim Supabase projesi, uptime servisi, danışman onayı.

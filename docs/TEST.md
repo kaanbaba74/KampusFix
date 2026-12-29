@@ -4,6 +4,7 @@
 |---|---|
 | `npm test` | Kurallar, sunucu işlemleri (sahte Supabase), veritabanı ve RLS (bellekte PostgreSQL) |
 | `npm run test:e2e` | Üretim derlemesi, gerçek HTTP istekleri ve Edge ile ana akışlar, yetki matrisi, güvenlik, erişilebilirlik |
+| `npm run smoke -- https://adres` | Canlı site, oturum açmadan ve veri yazmadan (`docs/SMOKE_TEST.md`) |
 | `npm run db:check` | Gerçek geliştirme projesinin ayarları; `.env.local` gerekir |
 
 ## Tarayıcı testi
@@ -17,7 +18,7 @@
 Sahte Supabase gerçek servisin davranışını kanıtlamaz. RLS `tests/db` içinde, gerçek proje ayarları `npm run db:check` ile sınanır.
 
 ## GitHub Actions
-`secret-scan.yml` her gönderimde sır arar. `kontroller.yml`, `main`'e her gönderimde ve her pull request'te `npm audit`, lint, typecheck, test, derleme ve tarayıcı testini çalıştırır. Gizli değer gerekmez.
+`secret-scan.yml` her gönderimde sır arar. `kontroller.yml`, `main` ve `staging` dallarına her gönderimde ve her pull request'te `npm audit`, lint, typecheck, test, derleme ve tarayıcı testini çalıştırır. Gizli değer gerekmez.
 - Tahmini kullanım: gönderim başına iki iş, toplam yaklaşık 4-6 dakika. GitHub Free, private depoda ayda 2.000 dakika verir; bu yaklaşık 300-500 gönderim eder. Raporlar 7 gün saklanır ve ücretsiz depolama alanından düşer. Hesabın planı ve harcama sınırı GitHub'da **Settings → Billing** altında kontrol edilmeli.
 - `npm audit`, paket adlarını ve sürümlerini npm'e gönderir.
-- Testler geçmeden yayını engellemek için Vercel'deki yayın denetimi veya dal koruması gerekir (Faz 16). Private depoda dal koruması ücretli plan isteyebilir.
+- Testler geçmeden yayının engellenmesi: `docs/YAYIN.md`.

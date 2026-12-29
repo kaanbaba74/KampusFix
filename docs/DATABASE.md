@@ -188,7 +188,7 @@ Dosyalar private `request-photos` deposunda durur; adı `request_photos.id` değ
 - **Bağlama:** Öğrenci yalnızca kendi, 30 dakikadan yeni ve başka talepte kullanılmamış fotoğrafı talebine bağlayabilir. Bağ sonradan değişmez.
 - **Okuma:** Talebi görebilen, fotoğrafını da görür. Storage RLS bunu `requests` tablosunun kuralıyla denetler.
 - **Temizlik:** `public.stale_request_photos()` bir saatten eski ve talebe bağlı olmayan fotoğrafları verir. Sunucu bunları her yeni yüklemeden sonra siler. Dosyalar SQL ile değil Storage API ile silinir.
-- **Kapanan talep:** Fotoğrafı kalır. Saklama süresi henüz belirlenmedi.
+- **Saklama süresi:** Talep kapandıktan 90 gün sonra fotoğraf kalıcı olarak silinir; talep, yorumlar ve geçmiş kalır. `public.release_expired_photos()` fotoğrafı talepten ayırır, sunucu dosyayı siler. Kapanış günü denetim kaydından okunur; yeniden açılan talepte süre son kapanışla baştan başlar. Bunu Vercel her gün `/bakim` adresini çağırarak yapar.
 
 ## Bildirimler
 
@@ -223,7 +223,7 @@ Kayıtta ad, e-posta veya talep metni tutulmaz; yalnızca kimlik numarası ve de
 
 Uygulamada tek yol `public.change_user_role()` fonksiyonudur ve onu yalnızca sunucu çağırabilir. İşlemi yapanın admin olduğunu veritabanı da denetler; admin kendi rolünü değiştiremez. Yöneticinin ekranda gördüğü rol de gönderilir; rol bu arada değiştiyse yazılmaz (`PT409`). E-postası onaylanmamış hesaba personel veya yönetici yetkisi verilmez (`PT412`).
 
-İlk admini proje sahibi Supabase panelindeki SQL Editor'den bir kez atar. Bu değişiklik de denetim kaydına düşer, kişi alanı boş kalır:
+İlk admini proje sahibi Supabase panelindeki SQL Editor'den bir kez atar (adımlar `docs/YAYIN.md` içinde). Bu değişiklik de denetim kaydına düşer, kişi alanı boş kalır:
 
 ```sql
 update public.profiles set role = 'admin'

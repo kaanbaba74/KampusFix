@@ -237,8 +237,34 @@ Eksik haritası:
 
 Zaten yeterli olanlar (tekrar yazılmadı): RLS ve yetki listesi, doğrulama kuralları, çift gönderim, kesinti, istek sınırının ayrıntıları, fotoğraf temizleme.
 
-## Faz 16
-Alt fazları, faza başlanırken kendi `faz/` dosyasından çıkarılıp buraya eklenir.
+## Faz 16: Staging, üretim yayını ve teslim
+Branch: `phase/16-yayin`.
+
+Hesap gerektirmeyen işler:
+- [x] 16.1 Eksik haritası ve plan (29.12.2026)
+- [x] 16.2 Site simgesi, yayın ayarlarının denetimi (29.12.2026)
+- [x] 16.3 Kapanan talebin fotoğrafı 90 gün sonra silinir (29.12.2026)
+- [x] 16.4 Aydınlatma metni (KVKK) (29.12.2026)
+- [x] 16.5 Yedek alma ve geri dönme, denemesiyle (29.12.2026)
+- [x] 16.6 Yayın, geri alma, ilk yönetici ve smoke test belgeleri; otomatik smoke komutu (29.12.2026)
+- [x] 16.7 Geliştirme projesine migration, `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+
+Hesap ve kullanıcı gerektiren işler (sırayla):
+- [ ] 16.8 Staging: Vercel, e-posta (SMTP), Upstash; hepsi `kampusfix-dev` ile
+- [ ] 16.9 Staging smoke testi, üç rol
+- [ ] 16.10 Üretim: ayrı Supabase projesi, ayrı Upstash, ayarlar, ilk yönetici (onay gerekir)
+- [ ] 16.11 Üretim smoke testi, uptime izleme, geri alma denemesi
+- [ ] 16.12 Danışman onayı, sürüm etiketi, teslim ZIP'i ve raporu
+
+Eksik haritası:
+- [x] Site simgesi yok.
+- [x] Yanlış veya eksik ayarla yayın yapılabiliyor; hata ancak kullanımda görülüyor.
+- [x] Kapanan talebin fotoğrafı süresiz kalıyor.
+- [x] Aydınlatma metni yok.
+- [x] Ücretsiz Supabase otomatik yedek almıyor; elle yedek ve geri dönüş denenmedi.
+- [x] Canlı adresi sınayan komut, yayın ve geri alma adımları yok.
+
+Kararlar: Staging, Vercel'in Preview ortamı ve `kampusfix-dev`; üretim, Production ortamı ve yeni bir Supabase projesidir. Ücretsiz Supabase iki etkin projeye izin verir, bu yüzden üçüncü proje açılmaz. Fotoğraf saklama süresi 90 gün (kullanıcı kararı, 29.12.2026).
 
 | Faz | Kullanıcıdan gereken |
 |---|---|

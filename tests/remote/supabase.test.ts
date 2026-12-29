@@ -82,6 +82,13 @@ describe("uzak Supabase projesi", () => {
     expect((await connect("service").rpc("stale_request_photos")).error?.code ?? "hata yok").toBe("hata yok");
   });
 
+  // Yetkili çağrı süresi dolan fotoğrafı ayıracağı için burada yalnızca yetkisiz çağrı denenir.
+  it("fotoğraf saklama süresi: anon çağıramıyor", async () => {
+    const { error } = await connect("anon").rpc("release_expired_photos");
+    expect(error?.code).toBe(permissionDenied);
+    expect(error?.message).toContain("permission denied");
+  });
+
   it("audit_log service_role ile bile değiştirilemiyor", async () => {
     // Eşleşen kayıt yok; yetki verilmiş olsa bile veri değişmez.
     const { error } = await connect("service").from("audit_log").update({ action: "a.b" }).eq("record_id", noId);

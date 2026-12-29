@@ -15,7 +15,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:check": "node --env-file-if-exists=.env.local node_modules/vitest/vitest.mjs run --config vitest.remote.config.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "smoke": "node scripts/smoke.mjs",
+    "yedek": "node --env-file-if-exists=.env.local scripts/yedek.mjs al",
+    "yedek:geri": "node scripts/yedek.mjs geri"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

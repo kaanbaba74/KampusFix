@@ -21,7 +21,7 @@ export function parseEnv<Shape extends z.ZodRawShape>(
   });
   throw new Error(
     `Ortam değişkenleri hatalı:\n${problems.join("\n")}\n` +
-      "Değerleri .env.local dosyasına yazıp sunucuyu yeniden başlat (örnek: .env.example).",
+      "Değerleri .env.local dosyasına, yayında Vercel ayarlarına yazıp yeniden başlat (örnek: .env.example).",
   );
 }
 
