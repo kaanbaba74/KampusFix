@@ -20,15 +20,15 @@
 - [ ] [FAZ 16 — Staging, Production Yayını ve Teslim](faz/FAZ_16_STAGING_PRODUCTION_YAYIN_VE_TESLIM.md)
 
 ## Zorunlu ortak kontrol
-- [ ] `npm ci` temiz kurulum
-- [ ] `npm run lint`
-- [ ] `npm run typecheck`
-- [ ] `npm test`
-- [ ] `npm run build`
+- [x] `npm ci` temiz kurulum
+- [x] `npm run lint`
+- [x] `npm run typecheck`
+- [x] `npm test`
+- [x] `npm run build`
 - [ ] Secret taraması
-- [ ] RLS/rol negatif testleri
-- [ ] Staging smoke test
-- [ ] Production smoke test
+- [x] RLS/rol negatif testleri
+- [x] Staging smoke test
+- [ ] Production smoke test (kapsam dışı: site yalnızca deneme ortamından gösterilecek)
 
 ## Git çalışma düzeni
 - Her faz öncesi temiz bir Git commit oluştur.

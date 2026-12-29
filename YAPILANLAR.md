@@ -1554,7 +1554,7 @@ Tarih: 29 Aralık 2026
 
 Açık (kullanıcı ve hesap gerekir): Vercel, SMTP, Upstash, üretim Supabase projesi, uptime servisi, danışman onayı.
 
-## Alt faz 16.8: Staging (sürüyor)
+## Alt faz 16.8-16.9: Staging
 
 Tarih: 29 Aralık 2026
 
@@ -1568,3 +1568,13 @@ Tarih: 29 Aralık 2026
 - Kullanıcı deneme sitesinde öğrenci, personel ve yönetici akışlarını denedi, hepsi geçti. Veritabanında atama ve durum kayıtları oluştu, roller değişmedi; Vercel'in son 30 dakikalık çalışma kayıtlarında satır yok.
 - Yayındaki otomatik maddeler, geçiş anahtarı açmadan Vercel'e girişli tarayıcıdan denendi: 30/30, ayrıca HTTP'den HTTPS'e yönlendirme. Var olmayan bir hesapla 11. yanlış parola "Çok fazla deneme" ile durdu. 375 piksel genişlikte giriş, kayıt, aydınlatma ve ana sayfada yatay kayma yok. İkinci öğrenci, sahte fotoğraf ve çerez testleri yerelde yeniden geçti (115 test).
 - Kontrol: lint, typecheck, 816 test ve 51 tarayıcı testi geçti.
+
+## Alt faz 16.12: Teslim hazırlığı
+
+Tarih: 29 Aralık 2026
+
+- Kullanıcı kapsamı daralttı: proje yalnızca hocaya gösterilecek. SMTP, alan adı ve ayrı üretim ortamı yapılmadı; site Vercel girişinin arkasındaki deneme ortamında kaldı.
+- `docs/SUNUM.md` eklendi: özet, gösterim sırası, olası sorular, sınırlar. README ve TECH_STACK içindeki kullanılmayan shadcn/ui bilgisi düzeltildi.
+- Teslim ZIP'i yalnızca Git'teki dosyalardan üretilir (`git archive`); `.env.local`, anahtar, kullanıcı verisi ve derleme çıktısı girmez.
+- Kontrol: ZIP boş bir klasöre açıldı; `npm ci` temiz, `npm audit` 0 açık, lint ve typecheck temiz, 816 test ve 51 tarayıcı testi (üretim derlemesiyle) geçti.
+- Açık kalan: danışman onayı ve sürüm etiketi.
