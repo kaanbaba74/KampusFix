@@ -1446,3 +1446,23 @@ Tarih: 29 Aralık 2026
 - `e2e/ui.spec.ts`: 23 sayfa ziyareti 320 ve 1280 px, açık ve koyu temada axe-core (WCAG 2.2 AA) ve yatay taşma ile; telefon menüsü, yalnızca klavyeyle giriş, onay penceresi odağı, tema seçimi. Yeni sorun çıkmadı.
 - axe-core ayrıca eklenmedi; `eslint-config-next` ile gelen, lockfile'da sabit sürüm kullanılır.
 - Yalnızca Edge ile denendi; gerçek telefon, ekran okuyucu, Safari ve Firefox denenmedi.
+
+## Alt faz 15.5: Testlerin kanıtlanması ve kararlılık
+
+Tarih: 29 Aralık 2026
+
+Proje klasörünün `.env` içermeyen kopyalarında 27 koruma tek tek bozuldu; 27'sini de testler yakaladı. Asıl klasör bu denemede değişmedi.
+
+| Nerede | Bozulan koruma |
+|---|---|
+| `npm test` (11) | rol denetimi, talep sahipliği, fotoğraf sahipliği, durum işleminde rol, rol değiştirirken parola, istek sınırı, dosya imzası, RLS politikası, kapalı RLS, rol kolonuna yazma, rol fonksiyonunun yetkisi |
+| `npm run test:e2e` (16) | rol denetimi, talep sahipliği, listede olmayan yeni sayfa, detaya `loading.tsx`, satır içi betiğe izin veren CSP, JavaScript'e açık çerez, HTML basılan yorum, açık görsel ucu, yabancı kökene izin, açık yönlendirme, kayıtta e-posta, istek sınırı, ekranda hata ayrıntısı, 320 px taşma, etiketsiz alan, Esc ile kapanmayan menü |
+
+- Kararlılık: 49 tarayıcı testi temiz kopyada üçer kez çalıştı, 147'si de geçti. Atlanan test yok; tekrar deneme kapalı, `test.only` yasak.
+- Aynı kopyada yanlışlıkla üst üste başlatılan bir çalıştırma başarısız oldu. İki tarayıcı testi aynı klasörde birlikte çalıştırılamaz, çünkü ikisi de `.next` klasörüne yazar.
+
+| Kontrol | Sonuç |
+|---|---|
+| `npm run lint` / `npm run typecheck` / `npm run build` | geçti (derleme env değerleri boşken) |
+| `npm test` | 780 test geçti (yeni testler tarayıcı tarafında) |
+| `npm run test:e2e` | 49 test geçti, derlemeyle yaklaşık 50 saniye |
