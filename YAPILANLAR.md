@@ -1483,3 +1483,10 @@ Tarih: 29 Aralık 2026
 - **Faz 15'in kabul koşulu "CI yeşil" henüz sağlanmadı**; bu yüzden `TODO.md` işaretlenmedi. Bunun için iki onay gerekir: `npm audit` ve CI'ın açılması.
 
 Açık: Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, gerçek telefon ve ekran okuyucu, site simgesi, fotoğraf saklama süresi (Faz 16).
+
+## Alt faz 15.8: CI açıldı, Faz 15 tamam
+
+Tarih: 29 Aralık 2026
+
+- `npm audit`: 0 açık.
+- `kontroller.yml` `.github/workflows/` klasörüne taşındı. **Kontroller** ve **Secret taraması** işlerinin yeşil olduğunu kullanıcı GitHub'da gördü ve bildirdi.

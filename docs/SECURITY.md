@@ -90,8 +90,8 @@ A01 Erişim kontrolü → RLS + `requireRole` · A02 Kriptografi → HTTPS/HSTS,
 
 ## 5. Teslim öncesi güvenlik kontrol listesi
 Faz 15'te dolduruldu. Ayraç içindeki dosya maddeyi her çalıştırmada sınar (`docs/TEST.md`).
-- [ ] `npm audit` yüksek/kritik açık yok (son çalıştırma Faz 13, açık yok; Faz 15'te yeni paket eklenmedi)
-- [ ] gitleaks temiz; repoda gerçek anahtar yok (geçmiş Faz 15'te kalıplarla arandı, temiz; gitleaks her gönderimde GitHub'da çalışır, sonucu orada görülür)
+- [x] `npm audit` yüksek/kritik açık yok (29.12.2026, 0 açık; her gönderimde GitHub'da yeniden çalışır)
+- [x] gitleaks temiz; repoda gerçek anahtar yok (29.12.2026, GitHub'da yeşil; her gönderimde yeniden çalışır)
 - [x] `service_role` hiçbir `"use client"` dosyasında/pakette yok (`e2e/security.spec.ts`, `src/lib/client-bundle.test.ts`)
 - [x] Tüm tablolarda RLS açık; student başkasının talebini okuyamıyor/değiştiremiyor (`tests/db`, `e2e/access.spec.ts`)
 - [x] student kendi rolünü/durumunu değiştiremiyor (`tests/db/rls-profiles.test.ts`, `e2e/access.spec.ts`)

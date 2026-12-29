@@ -225,6 +225,7 @@ Branch: `phase/15-test-guvenlik`.
 - [x] 15.5 Korumaları bozarak testlerin kanıtlanması, kararlılık (29.12.2026)
 - [x] 15.6 Kapalı CI hazırlığı ve test belgesi (29.12.2026)
 - [x] 15.7 `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
+- [x] 15.8 `npm audit` temiz, CI açıldı ve yeşil (29.12.2026)
 
 Eksik haritası:
 - [x] Kalıcı tarayıcı testi yok; Faz 13-14 denemeleri elle yapılmıştı.
@@ -232,7 +233,7 @@ Eksik haritası:
 - [x] Denetimi unutulmuş yeni bir sayfa veya işlemi yakalayan test yok.
 - [x] CSP, başlık, çerez, yabancı köken, açık yönlendirme ve XSS üretim derlemesinde otomatik sınanmıyor.
 - [x] Menü, klavye, 320 px, koyu tema ve erişilebilirlik otomatik sınanmıyor.
-- [ ] CI yalnızca sır taraması yapıyor.
+- [x] CI yalnızca sır taraması yapıyor.
 
 Zaten yeterli olanlar (tekrar yazılmadı): RLS ve yetki listesi, doğrulama kuralları, çift gönderim, kesinti, istek sınırının ayrıntıları, fotoğraf temizleme.
 
