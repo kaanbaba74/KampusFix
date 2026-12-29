@@ -12,7 +12,7 @@ export function ProfileForm({ fullName }: { fullName: string }) {
   const [state, submit, pending] = useActionState(updateProfile, {});
   useResultFocus(form, state, pending);
   return (
-    <form ref={form} action={submit} noValidate className="flex flex-col gap-4">
+    <form ref={form} action={submit} noValidate className="flex flex-col gap-4 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
       {state.message && (
         <p role="alert" tabIndex={-1} data-message className="rounded-control border border-destructive p-3 text-destructive">
           {state.message}
@@ -28,7 +28,7 @@ export function ProfileForm({ fullName }: { fullName: string }) {
         defaultValue={state.fullName ?? fullName}
         errors={state.errors}
       />
-      <button type="submit" disabled={pending} className={`${buttonClass} disabled:opacity-60`}>
+      <button type="submit" disabled={pending} className={`${buttonClass} disabled:opacity-60 md:self-start`}>
         {pending ? "Kaydediliyor…" : "Kaydet"}
       </button>
       {state.saved && !pending && (

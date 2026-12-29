@@ -18,14 +18,14 @@ export default async function UserPage({ params }: { params: Promise<{ id: strin
     ["Kayıt tarihi", formatDate(user.created_at)],
   ];
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
         <Link href={userListHref()} className={textLinkClass}>
           Kullanıcılara dön
         </Link>
         <h1 className="max-w-full text-title wrap-anywhere">{name}</h1>
       </div>
-      <dl className="flex flex-col gap-3 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
+      <dl className="grid gap-3 sm:grid-cols-2 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
         {facts.map(([term, value]) => (
           <div key={term}>
             <dt className="text-sm text-muted-foreground">{term}</dt>

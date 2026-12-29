@@ -14,8 +14,8 @@ export default async function ProfilePage() {
     ["Kayıt tarihi", formatDate(profile.createdAt)],
   ];
   return (
-    <div className="flex w-full max-w-md flex-col gap-6">
-      <h1 className="text-title">Profil</h1>
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <h1 className="text-title md:col-span-2">Profil</h1>
       <dl className="flex flex-col gap-3 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm">
         {details.map(([term, value]) => (
           <div key={term}>
