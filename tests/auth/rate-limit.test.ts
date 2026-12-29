@@ -87,6 +87,14 @@ describe("sayaç", () => {
     expect(await isRateLimited("signIn", email)).toBe(true);
   });
 
+  it("staging ve üretim aynı sayaç servisini kullansa da sayaçları ayrıdır", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    for (let i = 0; i < 11; i++) await isRateLimited("signIn", email);
+    expect(await isRateLimited("signIn", email)).toBe(true);
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await isRateLimited("signIn", email)).toBe(false);
+  });
+
   it("servise e-posta ve IP açık yazılmaz", async () => {
     await isRateLimited("signIn", email);
     const keys = [...upstash.counters.keys()].join();

@@ -4,7 +4,7 @@ Bu proje için hedeflenen kararlı sürüm tabanı (15.12.2026 kontrolü):
 
 | Katman | Teknoloji | Sabit başlangıç sürümü / politika |
 |---|---|---|
-| Runtime | Node.js | 24 LTS, kurulan 24.22.3 (24.24.0 yayında yok) |
+| Runtime | Node.js | 24 LTS; bilgisayarda ve CI'da 24.22.3, Vercel'de 24'ün en yeni sürümü (Vercel yalnızca ana sürüm seçtirir) |
 | Paket yöneticisi | npm | 11.19.1; `package-lock.json` zorunlu |
 | Framework | Next.js | 16.5.1 |
 | UI runtime | React / React DOM | 19.3.1 |

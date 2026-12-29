@@ -1553,3 +1553,12 @@ Tarih: 29 Aralık 2026
 - Hesapsız işler `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir. Faz 16 bitmedi; `TODO.md` işaretlenmedi.
 
 Açık (kullanıcı ve hesap gerekir): Vercel, SMTP, Upstash, üretim Supabase projesi, uptime servisi, danışman onayı.
+
+## Alt faz 16.8: Staging (sürüyor)
+
+Tarih: 29 Aralık 2026
+
+- Kullanıcı projeyi Vercel'e bağladı. İlk yayın, beklendiği gibi eksik ayarlar yüzünden derlemede durdu; koruma gerçek Vercel'de çalıştı.
+- Vercel yalnızca ana Node sürümünü seçtiriyor; `engines` 24.x oldu. Bilgisayarda ve CI'da 24.22.3 kalır.
+- Upstash'in ücretsiz planı tek veritabanı veriyor. Sayaçlar ortam adıyla ayrıldı; üretimde ikinci veritabanı açılıp açılmayacağı 16.10'da kararlaştırılacak.
+- Kontrol: lint, typecheck, 816 test ve 51 tarayıcı testi geçti.
