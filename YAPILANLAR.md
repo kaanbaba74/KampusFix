@@ -1589,3 +1589,4 @@ Tarih: 29 Aralık 2026
 - "Hareketi azalt" ayarında geçişler tamamen kapandı; kısaltılmış süre, tema değişince yazı rengini birkaç kare geciktiriyordu.
 - Eski görünüm `eski-tasarim` etiketinde duruyor. Kullanıcı yeni görünümü onayladı; deneme sitesine ve `main`e alındı. Yayında herkese açık sayfalar, giriş yönlendirmesi ve CSP denetlendi; girişli sayfalar yayında yeniden denenmedi.
 - Kontrol: lint, typecheck, 818 test ve 51 tarayıcı testi geçti.
+- Kullanıcı yayındaki paneli gördü ve beğendi. İsteğiyle yarım duran yerler genişletildi: yeni talep formu iki sütun, yorum kutusu tam genişlik, bir veya iki talep varken kartlar satırı doldurur. Kontrol: lint, typecheck, 818 test, 51 tarayıcı testi.

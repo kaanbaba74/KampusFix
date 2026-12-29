@@ -10,6 +10,10 @@ import { StatusBadge } from "./status-badge";
 const listClass = "grid gap-4 md:grid-cols-2 lg:grid-cols-3";
 const cardClass = "rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm";
 
+/** Az talep varken kartlar genişler; satırın yanı boş kalmaz. */
+const columnClass = (count: number) =>
+  count === 1 ? "grid gap-4" : count === 2 ? "grid gap-4 md:grid-cols-2" : listClass;
+
 type Props<Row> = {
   requests: Row[];
   /** Yalnızca personel listesinde: öncelik ve atanan kişi */
@@ -18,7 +22,7 @@ type Props<Row> = {
 
 export function RequestList<Row extends RequestSummary>({ requests, note }: Props<Row>) {
   return (
-    <ul className={listClass}>
+    <ul className={columnClass(requests.length)}>
       {requests.map((request) => (
         // Başlıktaki bağlantı bütün kartı kaplar (after:inset-0).
         <li

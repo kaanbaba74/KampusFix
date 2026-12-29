@@ -29,7 +29,7 @@ export function CommentForm({ requestId, submissionId, audience }: Props) {
   }
 
   return (
-    <form ref={form} action={submit} onSubmit={check} noValidate className="flex max-w-2xl flex-col gap-4">
+    <form ref={form} action={submit} onSubmit={check} noValidate className="flex flex-col gap-4">
       {result.message && (
         <p
           role={result.sent ? "status" : "alert"}

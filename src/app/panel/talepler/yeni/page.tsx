@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Yeni talep" };
 export default async function NewRequestPage() {
   await requireRole("student");
   return (
-    <div className="flex w-full max-w-2xl flex-col gap-6">
+    <div className="flex w-full flex-col gap-6">
       <div className="flex flex-col items-start gap-2">
         <h1 className="text-title">Yeni talep</h1>
         <p className="text-muted-foreground">Fotoğraf dışındaki bütün alanlar zorunlu.</p>

@@ -79,13 +79,13 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
   };
 
   return (
-    <form ref={form} action={submit} onSubmit={check} noValidate className="flex flex-col gap-5 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
+    <form ref={form} action={submit} onSubmit={check} noValidate className="grid grid-cols-1 gap-5 md:grid-cols-2 rounded-card border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6">
       {problem.message && (
         <p
           role="alert"
           tabIndex={-1}
           data-message
-          className="rounded-control border border-destructive p-3 text-destructive"
+          className="rounded-control border border-destructive p-3 text-destructive md:col-span-2"
         >
           {problem.message}
         </p>
@@ -107,20 +107,24 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
         autoComplete="off"
         maxLength={requestLimits.location}
       />
-      <TextField
-        {...field("title")}
-        type="text"
-        label="Başlık"
-        hint="Sorunu birkaç kelimeyle yaz. Örnek: Koridor lambası yanmıyor"
-        autoComplete="off"
-        maxLength={requestLimits.title}
-      />
-      <TextAreaField
-        {...field("description")}
-        label="Açıklama"
-        hint={`En fazla ${requestLimits.description} karakter. Telefon veya kimlik numarası gibi kişisel bilgi yazma.`}
-        rows={6}
-      />
+      <div className="md:col-span-2">
+        <TextField
+          {...field("title")}
+          type="text"
+          label="Başlık"
+          hint="Sorunu birkaç kelimeyle yaz. Örnek: Koridor lambası yanmıyor"
+          autoComplete="off"
+          maxLength={requestLimits.title}
+        />
+      </div>
+      <div className="md:col-span-2">
+        <TextAreaField
+          {...field("description")}
+          label="Açıklama"
+          hint={`En fazla ${requestLimits.description} karakter. Telefon veya kimlik numarası gibi kişisel bilgi yazma.`}
+          rows={6}
+        />
+      </div>
       <SelectField {...field("priority")} label="Öncelik" defaultValue={state.values?.priority ?? "normal"}>
         {requestPriorities.map((priority) => (
           <option key={priority} value={priority}>
@@ -158,7 +162,7 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
           </button>
         )}
       </div>
-      <button type="submit" disabled={pending || preparing} className={`${buttonClass} disabled:opacity-60`}>
+      <button type="submit" disabled={pending || preparing} className={`${buttonClass} disabled:opacity-60 md:col-span-2 md:justify-self-end`}>
         {preparing ? "Fotoğraf hazırlanıyor…" : pending ? "Gönderiliyor…" : "Talebi gönder"}
       </button>
     </form>
