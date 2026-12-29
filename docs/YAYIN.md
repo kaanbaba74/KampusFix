@@ -30,6 +30,8 @@ Vercel'de **Settings → Environment Variables** altında, Preview ve Production
 | `DATA_CONTROLLER_NAME` | aydınlatma metnindeki ad | hayır, herkes görür |
 | `CONTACT_EMAIL` | aydınlatma metnindeki başvuru adresi | hayır, herkes görür |
 
+Kolay yol: `node scripts/vercel-ayarlari.mjs https://SITE_ADRESI` eksik değerleri sorar, dokuz ayarı panoya koyar; Vercel'de **Key** kutusuna tek seferde yapıştırılır. Üretimde ikinci değer olarak `.env.uretim.local` yazılır.
+
 Gizli olanlar Vercel'de "Sensitive" işaretlenir. Rastgele değer üretmek için:
 
 ```powershell
