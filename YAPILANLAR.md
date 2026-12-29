@@ -1490,3 +1490,10 @@ Tarih: 29 Aralık 2026
 
 - `npm audit`: 0 açık.
 - `kontroller.yml` `.github/workflows/` klasörüne taşındı. **Kontroller** ve **Secret taraması** işlerinin yeşil olduğunu kullanıcı GitHub'da gördü ve bildirdi.
+
+## Alt faz 16.1: Eksik haritası ve plan
+
+Tarih: 29 Aralık 2026
+
+- Yayın için altı eksik bulundu, Faz 16 on iki alt faza bölündü (`CALISMA_PLANI.md`).
+- Staging ve üretimin ayrımı ile fotoğraf saklama süresi (90 gün) kararlaştırıldı.
