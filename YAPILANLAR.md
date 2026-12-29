@@ -1587,5 +1587,5 @@ Tarih: 29 Aralık 2026
 - Tasarımın kodu alınmadı: dış yazı tipi, simge ve stil dosyaları CSP'ye takılırdı. Simgeler sitenin içinde çizildi (`src/components/ui/icon.tsx`), yeni paket yok.
 - Alınmayanlar: herkesin talebini gösteren liste (gizlilik), harita, oylama, arama ve uydurma istatistikler.
 - "Hareketi azalt" ayarında geçişler tamamen kapandı; kısaltılmış süre, tema değişince yazı rengini birkaç kare geciktiriyordu.
-- Eski görünüm `eski-tasarim` etiketinde duruyor. Yeni görünüm kullanıcı onaylamadan deneme sitesine ve `main`e alınmaz.
+- Eski görünüm `eski-tasarim` etiketinde duruyor. Kullanıcı yeni görünümü onayladı; deneme sitesine ve `main`e alındı. Yayında herkese açık sayfalar, giriş yönlendirmesi ve CSP denetlendi; girişli sayfalar yayında yeniden denenmedi.
 - Kontrol: lint, typecheck, 818 test ve 51 tarayıcı testi geçti.

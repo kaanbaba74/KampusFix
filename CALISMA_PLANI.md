@@ -255,7 +255,7 @@ Hesap ve kullanıcı gerektiren işler (sırayla):
 - [ ] 16.10 (kapsam dışı) Üretim: `vercel.json` içindeki `main` yayın engelini kaldırma, Vercel korumasını "All Deployments"tan "Standard Protection"a döndürme, staging'de kullanılan Upstash anahtarını yenileme, ayrı Supabase projesi, Upstash kararı (ücretsiz plan tek veritabanı veriyor), ayarlar, ilk yönetici (onay gerekir)
 - [ ] 16.11 (kapsam dışı) Üretim smoke testi, uptime izleme, geri alma denemesi
 - [ ] 16.12 Teslim ZIP'i ve sunum özeti (`docs/SUNUM.md`) hazır; danışman onayı ve sürüm etiketi bekliyor
-- [ ] 16.13 Yeni görünüm `tasarim/yeni` dalında hazır; kullanıcı onayı, ardından deneme sitesi ve yeni teslim ZIP'i bekliyor
+- [x] 16.13 Yeni görünüm: kullanıcı onayladı, deneme sitesinde yayında, teslim ZIP'i yenilendi (eski görünüm: `eski-tasarim` etiketi)
 
 Kapsam kararı (kullanıcı, 29.12.2026): Proje yalnızca hocaya, kullanıcının bilgisayarından ve deneme sitesinden gösterilecek. SMTP, alan adı ve ayrı üretim ortamı yapılmadı. Site gerçek kullanıma açılacaksa 16.10 ve 16.11 yapılır.
 
