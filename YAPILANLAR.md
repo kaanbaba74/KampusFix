@@ -1587,7 +1587,7 @@ Tarih: 29 Aralık 2026
 - Tasarımın kodu alınmadı: dış yazı tipi, simge ve stil dosyaları CSP'ye takılırdı. Simgeler sitenin içinde çizildi (`src/components/ui/icon.tsx`), yeni paket yok.
 - Alınmayanlar: herkesin talebini gösteren liste (gizlilik), harita, oylama, arama ve uydurma istatistikler.
 - "Hareketi azalt" ayarında geçişler tamamen kapandı; kısaltılmış süre, tema değişince yazı rengini birkaç kare geciktiriyordu.
-- Eski görünüm `eski-tasarim` etiketinde duruyor. Kullanıcı yeni görünümü onayladı; deneme sitesine ve `main`e alındı. Yayında herkese açık sayfalar, giriş yönlendirmesi ve CSP denetlendi; girişli sayfalar yayında yeniden denenmedi.
+- Eski görünümün `eski-tasarim` etiketi kullanıcı isteğiyle sonradan silindi; kod `72e18a3` kaydında kalır. Kullanıcı yeni görünümü onayladı; deneme sitesine ve `main`e alındı. Yayında herkese açık sayfalar, giriş yönlendirmesi ve CSP denetlendi; girişli sayfalar yayında yeniden denenmedi.
 - Kontrol: lint, typecheck, 818 test ve 51 tarayıcı testi geçti.
 - Kullanıcı yayındaki paneli gördü ve beğendi. İsteğiyle yarım duran yerler genişletildi: yeni talep formu iki sütun, yorum kutusu tam genişlik, bir veya iki talep varken kartlar satırı doldurur. Kontrol: lint, typecheck, 818 test, 51 tarayıcı testi.
 - Profil sayfası iki kart yan yana, kullanıcı detayı tam genişlik oldu (kullanıcı isteği). Kontrol: lint, typecheck, 818 test, 51 tarayıcı testi.
