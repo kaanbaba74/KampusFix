@@ -154,6 +154,53 @@ describe("talep fotoğrafları", () => {
     });
   });
 
+  // Kapanma gününü denetim kaydı belirler; test o kaydın tarihini geriye alır.
+  const closeRequest = async (tx: Transaction, daysAgo: number) => {
+    await actAs(tx, student);
+    await addRequest(tx, photo);
+    await actAsOwner(tx);
+    await tx.exec("update public.requests set status = 'closed'");
+    await tx.query("update public.audit_log set created_at = now() - make_interval(days => $1)", [daysAgo]);
+  };
+  const release = async (tx: Transaction) => {
+    await tx.exec("set local role service_role");
+    return (await tx.query<{ count: number }>("select public.release_expired_photos() as count")).rows[0].count;
+  };
+
+  it("kapanalı 90 günü geçen talebin fotoğrafı ayrılır; talep kalır, dosya temizlik listesine girer", async () => {
+    await run(async (tx) => {
+      await closeRequest(tx, 91);
+      await tx.query("update public.request_photos set created_at = now() - interval '100 days' where id = $1", [photo]);
+      expect(await release(tx)).toBe(1);
+      expect((await tx.query("select status, photo_id from public.requests")).rows).toEqual([{ status: "closed", photo_id: null }]);
+      expect(await stale(tx)).toEqual([photo]);
+      expect(await release(tx)).toBe(0);
+    });
+  });
+
+  it.each([
+    ["90 günü dolmamış", 89, ""],
+    ["yeniden açılmış", 91, "update public.requests set status = 'progress'"],
+    ["denetim kaydı olmayan", 91, "delete from public.audit_log"],
+    // Eski kapanış değil, son kapanış sayılır.
+    ["yeniden açılıp yeni kapanmış", 91, "update public.requests set status = 'progress'; update public.requests set status = 'closed'"],
+  ])("%s talebin fotoğrafına dokunulmaz", async (_name, days, change) => {
+    await run(async (tx) => {
+      await closeRequest(tx, days);
+      if (change) await tx.exec(change);
+      expect(await release(tx)).toBe(0);
+      expect((await tx.query("select photo_id from public.requests")).rows).toEqual([{ photo_id: photo }]);
+    });
+  });
+
+  it("kapandıktan sonraki öncelik değişikliği süreyi uzatmaz", async () => {
+    await run(async (tx) => {
+      await closeRequest(tx, 91);
+      await tx.exec("update public.requests set priority = 'high'");
+      expect(await release(tx)).toBe(1);
+    });
+  });
+
   it("talebe bağlı fotoğrafın kaydı silinemez", async () => {
     await run(async (tx) => {
       await actAs(tx, student);

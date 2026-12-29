@@ -32,6 +32,7 @@ describe("tüm tablolar", () => {
       "service_role",
       [
         "execute public.change_user_role",
+        "execute public.release_expired_photos",
         "execute public.stale_request_photos",
         "profiles SELECT",
         ...["requests", "request_comments"].flatMap((table) =>

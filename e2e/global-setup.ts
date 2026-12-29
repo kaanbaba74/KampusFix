@@ -22,6 +22,9 @@ export default async function globalSetup() {
     SITE_URL: `http://127.0.0.1:${appPort}`,
     UPSTASH_REDIS_REST_URL: "",
     UPSTASH_REDIS_REST_TOKEN: "",
+    CRON_SECRET: "e2e-bakim-".repeat(4),
+    DATA_CONTROLLER_NAME: "Örnek Kişi",
+    CONTACT_EMAIL: "iletisim@example.test",
     NEXT_TELEMETRY_DISABLED: "1",
   });
   const build = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "build"], {

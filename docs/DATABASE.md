@@ -188,7 +188,7 @@ Dosyalar private `request-photos` deposunda durur; adı `request_photos.id` değ
 - **Bağlama:** Öğrenci yalnızca kendi, 30 dakikadan yeni ve başka talepte kullanılmamış fotoğrafı talebine bağlayabilir. Bağ sonradan değişmez.
 - **Okuma:** Talebi görebilen, fotoğrafını da görür. Storage RLS bunu `requests` tablosunun kuralıyla denetler.
 - **Temizlik:** `public.stale_request_photos()` bir saatten eski ve talebe bağlı olmayan fotoğrafları verir. Sunucu bunları her yeni yüklemeden sonra siler. Dosyalar SQL ile değil Storage API ile silinir.
-- **Kapanan talep:** Fotoğrafı kalır. Saklama süresi henüz belirlenmedi.
+- **Saklama süresi:** Talep kapandıktan 90 gün sonra fotoğraf kalıcı olarak silinir; talep, yorumlar ve geçmiş kalır. `public.release_expired_photos()` fotoğrafı talepten ayırır, sunucu dosyayı siler. Kapanış günü denetim kaydından okunur; yeniden açılan talepte süre son kapanışla baştan başlar. Bunu Vercel her gün `/bakim` adresini çağırarak yapar.
 
 ## Bildirimler
 

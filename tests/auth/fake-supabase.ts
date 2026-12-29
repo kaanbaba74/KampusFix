@@ -423,6 +423,15 @@ export async function startFakeSupabase(port = 0) {
       const linked = requests.map(({ photo_id }) => photo_id);
       return send(200, photos.filter(({ id, created_at }) => created_at < limit && !linked.includes(id)).map(({ id }) => id));
     }
+    if (path === "/rest/v1/rpc/release_expired_photos") {
+      if (!isServer) return fail(403, "42501");
+      const limit = new Date(Date.now() - 90 * 86_400_000).toISOString();
+      const closedAt = (id: string) =>
+        history.filter((change) => change.request_id === id && change.action === "request.status_changed").map(({ created_at }) => created_at).sort().at(-1);
+      const expired = requests.filter((row) => row.photo_id && row.status === "closed" && (closedAt(row.id) ?? limit) < limit);
+      for (const row of expired) row.photo_id = null;
+      return send(200, expired.length);
+    }
     if (path === "/rest/v1/rpc/get_users") {
       const viewer = current()?.userId;
       if (!viewer) return fail(401, "42501");

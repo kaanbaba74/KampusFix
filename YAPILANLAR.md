@@ -1506,3 +1506,12 @@ Tarih: 29 Aralık 2026
 - `deploy-env.ts`: Vercel'de derleme başlarken bütün ayarları denetler. Eksik veya hatalı ayar varsa yayın durur, önceki sürüm açık kalır. Yalnızca ayarın adı yazılır.
 - `vercel.json`: sunucu Frankfurt'ta (veritabanıyla aynı yer), günlük bakım 01.00-01.59 UTC arasında.
 - Kontrol: lint, typecheck, 795 test ve 49 tarayıcı testi geçti.
+
+## Alt faz 16.3: Fotoğraf saklama süresi
+
+Tarih: 29 Aralık 2026
+
+- Kapanan talebin fotoğrafı 90 gün sonra kalıcı olarak silinir (kullanıcı kararı). Talep, yorumlar ve geçmiş kalır.
+- Migration `20261229190000_photo_retention.sql`: fotoğrafı yalnızca sunucu anahtarı ayırabilir. Süre, son kapanıştan sayılır; yeniden açılan veya kapanış kaydı olmayan talebe dokunulmaz.
+- `/bakim` adresini Vercel her gün çağırır. Parolasız çağrı 401 alır ve veritabanına ulaşmaz.
+- Kontrol: lint, typecheck, 811 test ve 49 tarayıcı testi geçti. Aynı anda çok fazla test grubu başlatılınca bir sağlık testi zaman aşımına uğradı; tek başına ve sınırlı işçiyle tekrarlarda geçti.

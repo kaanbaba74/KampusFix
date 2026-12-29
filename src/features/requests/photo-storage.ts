@@ -59,16 +59,43 @@ export async function discardPhoto(id: string) {
   }
 }
 
+// Veritabanı bir çağrıda en çok bu kadar sahipsiz fotoğraf verir.
+const batchSize = 20;
+
+async function removeStaleBatch(admin: ReturnType<typeof createSupabaseAdminClient>) {
+  const { data, error } = await admin.rpc("stale_request_photos");
+  if (error) throw error;
+  const ids: string[] = data ?? [];
+  if (ids.length > 0) await remove(admin, ids);
+  return ids.length;
+}
+
 /** Yarım kalmış yüklemeleri ve talebi silinmiş fotoğrafları siler. */
 export async function removeStalePhotos() {
   try {
-    const admin = createSupabaseAdminClient();
-    const { data, error } = await admin.rpc("stale_request_photos");
-    if (error) throw error;
-    const ids: string[] = data ?? [];
-    if (ids.length > 0) await remove(admin, ids);
+    await removeStaleBatch(createSupabaseAdminClient());
   } catch (error) {
     logFailure("cleanup", error);
+  }
+}
+
+/** Günlük bakım: 90 gün önce kapanan taleplerin fotoğraflarını ve sahipsiz dosyaları siler. Kalan olursa ertesi gün sürer. */
+export async function removeExpiredPhotos(): Promise<boolean> {
+  try {
+    const admin = createSupabaseAdminClient();
+    const { data: released, error } = await admin.rpc("release_expired_photos");
+    if (error) throw error;
+    let removed = 0;
+    for (let batch = 0; batch < 10; batch++) {
+      const count = await removeStaleBatch(admin);
+      removed += count;
+      if (count < batchSize) break;
+    }
+    logEvent("info", "photos.maintenance", { released: Number(released), removed });
+    return true;
+  } catch (error) {
+    logFailure("maintenance", error);
+    return false;
   }
 }
 
