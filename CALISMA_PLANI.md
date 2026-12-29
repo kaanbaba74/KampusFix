@@ -252,7 +252,7 @@ Hesap gerektirmeyen işler:
 Hesap ve kullanıcı gerektiren işler (sırayla):
 - [ ] 16.8 Staging: Vercel, e-posta (SMTP), Upstash; hepsi `kampusfix-dev` ile
 - [ ] 16.9 Staging smoke testi, üç rol
-- [ ] 16.10 Üretim: ayrı Supabase projesi, Upstash kararı (ücretsiz plan tek veritabanı veriyor), ayarlar, ilk yönetici (onay gerekir)
+- [ ] 16.10 Üretim: `vercel.json` içindeki `main` yayın engelini kaldırma, staging'de kullanılan Upstash anahtarını yenileme, ayrı Supabase projesi, Upstash kararı (ücretsiz plan tek veritabanı veriyor), ayarlar, ilk yönetici (onay gerekir)
 - [ ] 16.11 Üretim smoke testi, uptime izleme, geri alma denemesi
 - [ ] 16.12 Danışman onayı, sürüm etiketi, teslim ZIP'i ve raporu
 
