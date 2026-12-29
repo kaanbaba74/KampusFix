@@ -21,6 +21,7 @@ const pages: Record<string, Row> = {
   "/giris": [200, "/panel", "/panel", "/panel", "/panel"],
   // Hiçbir oturum açamaz; yalnızca bakım parolası açar.
   "/bakim": [401, 401, 401, 401, 401],
+  "/aydinlatma": open,
   "/icon.svg": open,
   "/kayit": open,
   "/kayit/onay": open,

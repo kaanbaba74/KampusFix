@@ -4,6 +4,11 @@ test("kayıt, e-posta onayı, ilk giriş ve çıkış", async ({ app: { fake }, 
   const email = `yeni-${crypto.randomUUID().slice(0, 8)}@example.test`;
   await page.goto("/");
   await page.getByRole("main").getByRole("link", { name: "Kayıt ol" }).click();
+  // Aydınlatma metni kayıttan önce okunabilir; veri sorumlusu ve başvuru adresi görünür.
+  await page.getByRole("main").getByRole("link", { name: "aydınlatma metninde" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Aydınlatma metni");
+  await expect(page.getByRole("main").getByRole("link", { name: "iletisim@example.test" })).toHaveAttribute("href", "mailto:iletisim@example.test");
+  await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kayıt ol");
 
   await page.getByLabel("E-posta").fill(email);

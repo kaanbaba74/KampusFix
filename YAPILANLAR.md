@@ -1515,3 +1515,13 @@ Tarih: 29 Aralık 2026
 - Migration `20261229190000_photo_retention.sql`: fotoğrafı yalnızca sunucu anahtarı ayırabilir. Süre, son kapanıştan sayılır; yeniden açılan veya kapanış kaydı olmayan talebe dokunulmaz.
 - `/bakim` adresini Vercel her gün çağırır. Parolasız çağrı 401 alır ve veritabanına ulaşmaz.
 - Kontrol: lint, typecheck, 811 test ve 49 tarayıcı testi geçti. Aynı anda çok fazla test grubu başlatılınca bir sağlık testi zaman aşımına uğradı; tek başına ve sınırlı işçiyle tekrarlarda geçti.
+
+## Alt faz 16.4: Aydınlatma metni
+
+Tarih: 29 Aralık 2026
+
+- `/aydinlatma` sayfası: işlenen bilgiler, amaç, kimlerin gördüğü, saklama süreleri, çerezler, haklar ve başvuru adresi. Alt bilgiden ve kayıt ekranından açılır.
+- Veri sorumlusunun adı ve e-postası kodda değil ayarda durur; eksikse Vercel yayını durdurur.
+- Kontrol: lint, typecheck, 815 test ve 49 tarayıcı testi geçti (320 px, koyu tema ve WCAG denetimi yeni sayfayı kapsar).
+
+Açık: metin hukuki görüş değildir; danışman onayı gerekir.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { SiteHeader } from "@/components/layout/site-header";
+import { textLinkClass } from "@/components/ui/text-link-class";
 import { appName } from "@/lib/app-info";
 import "./globals.css";
 
@@ -33,9 +35,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {children}
         </main>
         <footer className="border-t border-border">
-          <p className="mx-auto max-w-5xl px-gutter py-4 text-sm text-muted-foreground">
-            {appName}: kampüs arıza ve talep sistemi
-          </p>
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 px-gutter py-4 text-sm text-muted-foreground">
+            <p>{appName}: kampüs arıza ve talep sistemi</p>
+            <Link href="/aydinlatma" className={textLinkClass}>
+              Aydınlatma metni
+            </Link>
+          </div>
         </footer>
       </body>
     </html>

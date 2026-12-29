@@ -25,6 +25,13 @@ export default function SignUpPage() {
         ]}
       />
       <p>
+        Kayıt olunca bilgilerinin nasıl kullanılacağını{" "}
+        <Link href="/aydinlatma" className={textLinkClass}>
+          aydınlatma metninde
+        </Link>{" "}
+        okuyabilirsin.
+      </p>
+      <p>
         Hesabın var mı?{" "}
         <Link href="/giris" className={textLinkClass}>
           Giriş yap

@@ -76,7 +76,7 @@ Sayaç servisi (Upstash) yoksa aynı sınırlar sunucu belleğinde sayılır; he
 
 **HTTP başlıkları (Faz 1):** `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: DENY` (veya `frame-ancestors 'none'`), `Cross-Origin-Opener-Policy` ve `Cross-Origin-Resource-Policy: same-origin`. Kullanılmayan `/_next/image` ucu kapalıdır.
 
-**Gizlilik (KVKK):** Gereksiz kişisel veri toplama · fotoğraf yalnızca yetkili kişiye · silme/anonimleştirme planı.
+**Gizlilik (KVKK):** Gereksiz kişisel veri toplama · fotoğraf yalnızca yetkili kişiye, kapanıştan 90 gün sonra silinir · aydınlatma metni `/aydinlatma` adresinde, veri sorumlusunun adı ve e-postası Vercel ayarından gelir. Saklama süresi, hizmet sağlayıcı veya toplanan bilgi değişirse metin de değiştirilir. Metin hukuki görüş değildir; yayından önce danışman onaylamalı, özellikle hukuki sebep ve yurt dışına aktarım bölümü. Hesap silme isteği elle karşılanır (`docs/YAYIN.md`).
 
 **Kayıtlar ve kesinti:** Sunucu kaydının tek yolu `src/lib/log.ts` dosyasıdır; her satır JSON'dur.
 - Yalnızca olay adı, hata kodu, süre ve sayfa yolu yazılır. Parola, token, anahtar, e-posta, ad, kimlik numarası ve talep metni yazılmaz; Next.js'in kendi satırları da maskelenir.
