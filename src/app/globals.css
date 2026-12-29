@@ -12,6 +12,9 @@
   --muted-foreground: light-dark(#475569, #a3b1c6);
   --primary: light-dark(#4f46e5, #a5b4fc);
   --primary-foreground: light-dark(#ffffff, #0b1220);
+  /* Yalnızca "Giriş yap" düğmeleri */
+  --sign-in: light-dark(#047857, #6ee7b7);
+  --sign-in-foreground: light-dark(#ffffff, #0b1220);
   --accent: light-dark(#eef2ff, #262b56);
   --accent-foreground: light-dark(#4338ca, #c7d2fe);
   --destructive: light-dark(#b91c1c, #ff9b9b);
@@ -49,6 +52,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-sign-in: var(--sign-in);
+  --color-sign-in-foreground: var(--sign-in-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);

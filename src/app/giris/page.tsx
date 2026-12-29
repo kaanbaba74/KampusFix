@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signIn } from "@/features/auth/actions";
 import { AuthForm } from "@/features/auth/auth-form";
+import { signInButtonClass } from "@/components/ui/button-class";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { AuthPage } from "@/features/auth/auth-page";
 import { ClearDraft, DraftNotice } from "@/features/requests/draft-notice";
@@ -36,6 +37,7 @@ export default async function SignInPage({
       <AuthForm
         action={signIn}
         submitLabel="Giriş yap"
+        submitClass={signInButtonClass}
         fields={[
           { name: "email", label: "E-posta", autoComplete: "email" },
           { name: "password", label: "Parola", autoComplete: "current-password" },

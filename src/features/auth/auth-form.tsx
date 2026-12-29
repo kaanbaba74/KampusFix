@@ -18,12 +18,14 @@ export function AuthForm({
   action,
   fields,
   submitLabel,
+  submitClass = buttonClass,
   hidden = {},
   children,
 }: {
   action: AuthFormAction;
   fields: AuthField[];
   submitLabel: string;
+  submitClass?: string;
   hidden?: Record<string, string>;
   /** Alanların üstünde, formun içinde görünür. */
   children?: React.ReactNode;
@@ -61,7 +63,7 @@ export function AuthForm({
           errors={state.fieldErrors?.[name]}
         />
       ))}
-      <button type="submit" disabled={pending} className={`${buttonClass} disabled:opacity-60`}>
+      <button type="submit" disabled={pending} className={`${submitClass} disabled:opacity-60`}>
         {pending ? "Gönderiliyor…" : submitLabel}
       </button>
     </form>

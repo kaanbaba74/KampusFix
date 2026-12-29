@@ -9,6 +9,12 @@ import { hasSessionCookie } from "@/lib/supabase/session-cookie";
 const linkClass = "inline-flex min-h-touch items-center rounded-control px-3";
 const menuItemClass = `${linkClass} w-full font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground`;
 const mainItemClass = `${linkClass} w-full bg-accent font-semibold text-accent-foreground transition hover:bg-primary hover:text-primary-foreground`;
+const signInItemClass = `${linkClass} w-full bg-sign-in font-semibold text-sign-in-foreground transition hover:bg-sign-in/90`;
+
+function itemClass(href: string) {
+  if (href === "/giris") return signInItemClass;
+  return href === "/panel" || href === "/kayit" ? mainItemClass : menuItemClass;
+}
 
 export async function SiteHeader() {
   // Yalnızca menüyü seçer, yetki vermez; bu yüzden Supabase'e sorulmaz.
@@ -26,7 +32,7 @@ export async function SiteHeader() {
 
   const items = [...links, ...accountLinks].map((link) => (
     <li key={link.href}>
-      <Link href={link.href} className={link.href === "/panel" || link.href === "/kayit" ? mainItemClass : menuItemClass}>
+      <Link href={link.href} className={itemClass(link.href)}>
         {link.label}
       </Link>
     </li>

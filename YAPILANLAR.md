@@ -1603,3 +1603,4 @@ Tarih: 29 Aralık 2026
 - Sayfa geçişleri 300 ms'lik yumuşak bir belirmeyle açılır; "hareketi azalt" ayarında animasyon görünmez.
 - Sınır: e-posta onayı başka sekmede açılırsa taslak oraya taşınmaz; ilk sekmeye dönüp giriş yapmak gerekir.
 - Kontrol: lint, typecheck, 826 test ve 53 tarayıcı testi geçti (tarayıcı testleri Edge yerine Chromium ile).
+- "Giriş yap" düğmeleri (üst menü, giriş formu, e-posta onayı sayfası) yeşil oldu (kullanıcı isteği); renk `globals.css` içindeki `--sign-in` belirtecinden gelir. Kontrol: lint, typecheck, 828 test ve 53 tarayıcı testi (Chromium) geçti.
