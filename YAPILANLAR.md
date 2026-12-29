@@ -1473,3 +1473,13 @@ Tarih: 29 Aralık 2026
 
 - `docs/ci/kontroller.yml` hazır ama kapalı: `npm audit`, lint, typecheck, test, derleme, tarayıcı testi ve 7 gün saklanan rapor. Gizli değer kullanmaz. GitHub üzerinde denenmedi; açılması kullanıcının kararıdır. Kota etkisi `docs/TEST.md` içinde.
 - `docs/SECURITY.md` kontrol listesi, maddeyi sınayan test dosyalarıyla dolduruldu.
+
+## Alt faz 15.7: Birleştirme
+
+Tarih: 29 Aralık 2026
+
+- Veritabanı değişmedi, migration yok. Yetki, RLS ve CSP değişmedi, yeni paket eklenmedi.
+- Dal `main`'e birleştirilip GitHub'a kalıcı onayla gönderilir.
+- **Faz 15'in kabul koşulu "CI yeşil" henüz sağlanmadı**; bu yüzden `TODO.md` işaretlenmedi. Bunun için iki onay gerekir: `npm audit` ve CI'ın açılması.
+
+Açık: Upstash hesabı, ilk yönetici ile gerçek hesap denemesi, gerçek telefon ve ekran okuyucu, site simgesi, fotoğraf saklama süresi (Faz 16).

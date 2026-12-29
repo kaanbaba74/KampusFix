@@ -224,7 +224,7 @@ Branch: `phase/15-test-guvenlik`.
 - [x] 15.4 Hesap, öğrenci, personel ve yönetici akışları; menü, klavye, 320 px, koyu tema, erişilebilirlik (29.12.2026)
 - [x] 15.5 Korumaları bozarak testlerin kanıtlanması, kararlılık (29.12.2026)
 - [x] 15.6 Kapalı CI hazırlığı ve test belgesi (29.12.2026)
-- [ ] 15.7 `main`'e birleştirme, GitHub'a gönderme
+- [x] 15.7 `main`'e birleştirme, GitHub'a gönderme (29.12.2026)
 
 Eksik haritası:
 - [x] Kalıcı tarayıcı testi yok; Faz 13-14 denemeleri elle yapılmıştı.
