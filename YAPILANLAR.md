@@ -1564,4 +1564,5 @@ Tarih: 29 Aralık 2026
 - Ayarlar önce yanlışlıkla Production ortamına girilmişti: `main` geliştirme veritabanıyla kısa süre herkese açık yayınlandı, `staging` ayar bulamayıp durdu. Gerçek site Vercel girişinin arkasına alındı (koruma: All Deployments), dokuz ayar yalnızca Preview ortamına taşındı, `staging` yayına girdi.
 - Yayındaki deneme sitesinde bakıldı: `/saglik` çalışıyor, `/panel` girişe yönleniyor, `/bakim` anahtarsız 401, HSTS ve CSP geliyor; dışarıdan gelen Vercel girişine yönleniyor. Üç rol ve e-posta henüz denenmedi.
 - Smoke denetimi, kapalı görsel küçültme için Vercel'in 400 yanıtını da kabul ediyor (Next.js sunucusu 404 verir).
+- Kullanıcı deneme sitesinde parola yeniledi: hazır Supabase e-postasındaki bağlantı deneme sitesine döndü, yeni parolayla giriş yaptı. Supabase ekibi dışındaki adrese gönderim denenmedi; SMTP hizmeti alan adı kararını bekliyor.
 - Kontrol: lint, typecheck, 816 test ve 51 tarayıcı testi geçti.
