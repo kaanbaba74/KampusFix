@@ -57,3 +57,4 @@ $env:VERCEL_BYPASS = Read-Host "Bypass değeri"
 
 | Tarih | Ortam | Sürüm | Otomatik | Elle | Yapan | Kalan sorun |
 |---|---|---|---|---|---|---|
+| 29.12.2026 | Staging | 4ab331c | bekliyor | üç rol ve parola yenileme geçti | proje sahibi | otomatik denetim, telefon, ikinci öğrenci, yeni kayıt, 11 yanlış parola, çerez, sahte fotoğraf, ekip dışı e-posta |

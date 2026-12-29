@@ -1565,4 +1565,5 @@ Tarih: 29 Aralık 2026
 - Yayındaki deneme sitesinde bakıldı: `/saglik` çalışıyor, `/panel` girişe yönleniyor, `/bakim` anahtarsız 401, HSTS ve CSP geliyor; dışarıdan gelen Vercel girişine yönleniyor. Üç rol ve e-posta henüz denenmedi.
 - Smoke denetimi, kapalı görsel küçültme için Vercel'in 400 yanıtını da kabul ediyor (Next.js sunucusu 404 verir).
 - Kullanıcı deneme sitesinde parola yeniledi: hazır Supabase e-postasındaki bağlantı deneme sitesine döndü, yeni parolayla giriş yaptı. Supabase ekibi dışındaki adrese gönderim denenmedi; SMTP hizmeti alan adı kararını bekliyor.
+- Kullanıcı deneme sitesinde öğrenci, personel ve yönetici akışlarını denedi, hepsi geçti. Veritabanında atama ve durum kayıtları oluştu, roller değişmedi; Vercel'in son 30 dakikalık çalışma kayıtlarında satır yok.
 - Kontrol: lint, typecheck, 816 test ve 51 tarayıcı testi geçti.
