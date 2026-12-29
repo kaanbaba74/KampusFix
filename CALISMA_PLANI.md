@@ -242,7 +242,7 @@ Branch: `phase/16-yayin`.
 
 Hesap gerektirmeyen işler:
 - [x] 16.1 Eksik haritası ve plan (29.12.2026)
-- [ ] 16.2 Site simgesi, yayın ayarlarının denetimi
+- [x] 16.2 Site simgesi, yayın ayarlarının denetimi (29.12.2026)
 - [ ] 16.3 Kapanan talebin fotoğrafı 90 gün sonra silinir
 - [ ] 16.4 Aydınlatma metni (KVKK)
 - [ ] 16.5 Yedek alma ve geri dönme, denemesiyle
@@ -257,8 +257,8 @@ Hesap ve kullanıcı gerektiren işler (sırayla):
 - [ ] 16.12 Danışman onayı, sürüm etiketi, teslim ZIP'i ve raporu
 
 Eksik haritası:
-- [ ] Site simgesi yok.
-- [ ] Yanlış veya eksik ayarla yayın yapılabiliyor; hata ancak kullanımda görülüyor.
+- [x] Site simgesi yok.
+- [x] Yanlış veya eksik ayarla yayın yapılabiliyor; hata ancak kullanımda görülüyor.
 - [ ] Kapanan talebin fotoğrafı süresiz kalıyor.
 - [ ] Aydınlatma metni yok.
 - [ ] Ücretsiz Supabase otomatik yedek almıyor; elle yedek ve geri dönüş denenmedi.

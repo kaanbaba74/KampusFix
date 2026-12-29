@@ -19,6 +19,7 @@ const studentOnly: Row = [signInPage, 200, 200, 200, 404];
 const pages: Record<string, Row> = {
   "/": open,
   "/giris": [200, "/panel", "/panel", "/panel", "/panel"],
+  "/icon.svg": open,
   "/kayit": open,
   "/kayit/onay": open,
   "/parola-yenile": open,

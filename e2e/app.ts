@@ -112,8 +112,7 @@ export const test = base.extend<Fixtures, { app: App }>({
     async ({ context, allowedErrors }, provide) => {
       const problems: string[] = [];
       context.on("console", (message) => {
-        // Sitenin simgesi yok; tarayıcı kendiliğinden ister ve 404 alır.
-        if (message.type() === "error" && !message.location().url.endsWith("/favicon.ico")) problems.push(message.text());
+        if (message.type() === "error") problems.push(message.text());
       });
       context.on("weberror", (error) => problems.push(String(error.error())));
       await provide();

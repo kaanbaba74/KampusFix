@@ -1497,3 +1497,12 @@ Tarih: 29 Aralık 2026
 
 - Yayın için altı eksik bulundu, Faz 16 on iki alt faza bölündü (`CALISMA_PLANI.md`).
 - Staging ve üretimin ayrımı ile fotoğraf saklama süresi (90 gün) kararlaştırıldı.
+
+## Alt faz 16.2: Site simgesi, yayın ayarlarının denetimi
+
+Tarih: 29 Aralık 2026
+
+- Simge `src/app/icon.svg`. Tarayıcı testindeki `favicon.ico` istisnası kaldırıldı; simge hatası artık testi düşürür.
+- `deploy-env.ts`: Vercel'de derleme başlarken bütün ayarları denetler. Eksik veya hatalı ayar varsa yayın durur, önceki sürüm açık kalır. Yalnızca ayarın adı yazılır.
+- `vercel.json`: sunucu Frankfurt'ta (veritabanıyla aynı yer), günlük bakım 01.00-01.59 UTC arasında.
+- Kontrol: lint, typecheck, 795 test ve 49 tarayıcı testi geçti.
