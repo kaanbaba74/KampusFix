@@ -53,10 +53,12 @@ export async function isRateLimited(action: RateLimitedAction, account = "") {
   const ip = await clientIp();
   const subjects = { ip, account, ipAndAccount: `${ip}|${account}` };
   const period = Math.floor(Date.now() / 1000 / windowSeconds);
+  // Staging ve üretim aynı sayaç veritabanını kullansa da sayaçları karışmaz.
+  const site = process.env.VERCEL_ENV || "yerel";
   const rules = Object.entries(limits[action]).map(([kind, limit]) => {
     // Servise IP ve e-posta açık yazılmaz.
     const subject = createHash("sha256").update(subjects[kind as keyof typeof subjects]).digest("base64url");
-    return { limit, key: `kampusfix:${action}:${kind}:${subject}:${period}` };
+    return { limit, key: `kampusfix:${site}:${action}:${kind}:${subject}:${period}` };
   });
   const keys = rules.map(({ key }) => key);
 

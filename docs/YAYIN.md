@@ -6,9 +6,11 @@
 |---|---|---|---|
 | Nerede | bu bilgisayar | Vercel, Preview, `staging` dalı | Vercel, Production, `main` dalı |
 | Veritabanı | `kampusfix-dev` | `kampusfix-dev` | ayrı proje |
-| İstek sayacı (Upstash) | bellekte | ayrı veritabanı | ayrı veritabanı |
+| İstek sayacı (Upstash) | bellekte | ücretsiz veritabanı | 16.10'da kararlaştırılacak |
 | Kim açabilir | sen | yalnızca Vercel hesabın | herkes |
 | Günlük bakım | elle | elle | Vercel, her gün |
+
+Upstash'in ücretsiz planı tek veritabanı verir. Sayaçlar ortam adıyla ayrıldığı için ikisi aynı veritabanını kullansa da karışmaz; tam ayrım için ikinci, ücretli bir veritabanı gerekir.
 
 Staging'e gerçek öğrenci verisi girilmez. Üretim anahtarı staging'e veya bu bilgisayardaki `.env.local` dosyasına yazılmaz.
 
