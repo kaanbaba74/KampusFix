@@ -6,12 +6,6 @@ import { ThemeSelect } from "@/components/theme/theme-select";
 import { signOut } from "@/features/auth/actions";
 import { hasSessionCookie } from "@/lib/supabase/session-cookie";
 
-const links = [
-  { href: "/", label: "Ana sayfa" },
-  { href: "/#nasil-calisir", label: "Nasıl çalışır?" },
-  { href: "/#durumlar", label: "Durumlar" },
-];
-
 const linkClass = "inline-flex min-h-touch items-center rounded-control px-3";
 const menuItemClass = `${linkClass} w-full font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground`;
 const mainItemClass = `${linkClass} w-full bg-accent font-semibold text-accent-foreground transition hover:bg-primary hover:text-primary-foreground`;
@@ -19,6 +13,10 @@ const mainItemClass = `${linkClass} w-full bg-accent font-semibold text-accent-f
 export async function SiteHeader() {
   // Yalnızca menüyü seçer, yetki vermez; bu yüzden Supabase'e sorulmaz.
   const signedIn = hasSessionCookie((await cookies()).getAll());
+  const links = [
+    { href: "/", label: signedIn ? "Ana sayfa" : "Arıza bildir" },
+    { href: "/nasil-calisir", label: "Nasıl çalışır?" },
+  ];
   const accountLinks = signedIn
     ? [{ href: "/panel", label: "Panel" }]
     : [

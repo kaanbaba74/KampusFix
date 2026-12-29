@@ -2,15 +2,17 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { buttonClass, secondaryButtonClass } from "@/components/ui/button-class";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/text-field";
+import { SelectField, TextField } from "@/components/ui/text-field";
 import { useResultFocus } from "@/components/ui/use-result-focus";
-import { requestCategories, requestPriorities } from "@/lib/db-enums";
+import { requestPriorities } from "@/lib/db-enums";
 import { createRequest } from "./actions";
 import type { RequestFormState } from "./form-state";
-import { categoryLabels, priorityLabels } from "./labels";
+import { priorityLabels } from "./labels";
 import { requestMessages } from "./messages";
 import { photoProblem, photoTypes } from "./photo-rules";
-import { requestFieldErrors, requestFields, requestLimits, requestSchema, type RequestField } from "./schemas";
+import { RequestContentFields } from "./request-content-fields";
+import { useDraft } from "./request-draft";
+import { requestFieldErrors, requestFields, requestSchema, type RequestField } from "./schemas";
 import { shrinkPhoto } from "./shrink-photo";
 
 type Problem = Pick<RequestFormState, "fieldErrors" | "message">;
@@ -19,6 +21,8 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
   const [state, submit, pending] = useActionState(createRequest, { submissionId });
+  // Giriş yapmadan ana sayfada yazılanlar
+  const draft = useDraft();
   const [clientProblem, setClientProblem] = useState<Problem | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);
   const [preparing, setPreparing] = useState(false);
@@ -75,7 +79,8 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
 
   const field = (name: RequestField) => {
     const error = problem.fieldErrors?.[name];
-    return { id: `${id}-${name}`, name, required: true, defaultValue: state.values?.[name], errors: error ? [error] : undefined };
+    const saved = name === "priority" ? undefined : draft?.[name];
+    return { id: `${id}-${name}`, name, required: true, defaultValue: state.values?.[name] ?? saved, errors: error ? [error] : undefined };
   };
 
   return (
@@ -90,41 +95,13 @@ export function RequestForm({ submissionId }: { submissionId: string }) {
           {problem.message}
         </p>
       )}
+      {draft && !problem.message && (
+        <p role="status" className="rounded-control bg-accent p-3 text-accent-foreground md:col-span-2">
+          {requestMessages.draftReady}
+        </p>
+      )}
       <input type="hidden" name="submissionId" value={state.submissionId} />
-      <SelectField {...field("category")} label="Kategori" defaultValue={state.values?.category ?? ""}>
-        <option value="">Kategori seç</option>
-        {requestCategories.map((category) => (
-          <option key={category} value={category}>
-            {categoryLabels[category]}
-          </option>
-        ))}
-      </SelectField>
-      <TextField
-        {...field("location")}
-        type="text"
-        label="Konum"
-        hint="Bina, kat ve oda yaz. Örnek: A Blok, 2. kat, 214 numaralı oda"
-        autoComplete="off"
-        maxLength={requestLimits.location}
-      />
-      <div className="md:col-span-2">
-        <TextField
-          {...field("title")}
-          type="text"
-          label="Başlık"
-          hint="Sorunu birkaç kelimeyle yaz. Örnek: Koridor lambası yanmıyor"
-          autoComplete="off"
-          maxLength={requestLimits.title}
-        />
-      </div>
-      <div className="md:col-span-2">
-        <TextAreaField
-          {...field("description")}
-          label="Açıklama"
-          hint={`En fazla ${requestLimits.description} karakter. Telefon veya kimlik numarası gibi kişisel bilgi yazma.`}
-          rows={6}
-        />
-      </div>
+      <RequestContentFields field={field} rows={6} />
       <SelectField {...field("priority")} label="Öncelik" defaultValue={state.values?.priority ?? "normal"}>
         {requestPriorities.map((priority) => (
           <option key={priority} value={priority}>

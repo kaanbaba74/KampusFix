@@ -5,6 +5,7 @@ import { signIn } from "@/features/auth/actions";
 import { AuthForm } from "@/features/auth/auth-form";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { AuthPage } from "@/features/auth/auth-page";
+import { ClearDraft, DraftNotice } from "@/features/requests/draft-notice";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Giriş yap" };
@@ -22,7 +23,8 @@ export default async function SignInPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   if (await getCurrentUser()) redirect("/panel");
-  const notice = notices.get(String((await searchParams).durum));
+  const { durum } = await searchParams;
+  const notice = notices.get(String(durum));
 
   return (
     <AuthPage title="Giriş yap">
@@ -38,7 +40,9 @@ export default async function SignInPage({
           { name: "email", label: "E-posta", autoComplete: "email" },
           { name: "password", label: "Parola", autoComplete: "current-password" },
         ]}
-      />
+      >
+        {durum === "cikis" ? <ClearDraft /> : <DraftNotice>Talebin hazır. Göndermek için giriş yap; hesabın yoksa önce kayıt ol.</DraftNotice>}
+      </AuthForm>
       <Link href="/parolami-unuttum" className={textLinkClass}>
         Parolamı unuttum
       </Link>

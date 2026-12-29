@@ -5,6 +5,7 @@ import { AuthForm } from "@/features/auth/auth-form";
 import { textLinkClass } from "@/components/ui/text-link-class";
 import { AuthPage } from "@/features/auth/auth-page";
 import { minPasswordLength } from "@/features/auth/schemas";
+import { DraftNotice } from "@/features/requests/draft-notice";
 
 export const metadata: Metadata = { title: "Kayıt ol" };
 
@@ -23,7 +24,9 @@ export default function SignUpPage() {
             hint: `En az ${minPasswordLength} karakter. Başka yerde kullanmadığın bir parola seç.`,
           },
         ]}
-      />
+      >
+        <DraftNotice>Yazdığın talep bu sekmede bekliyor. E-postanı onayladıktan sonra bu sekmeye dönüp giriş yap.</DraftNotice>
+      </AuthForm>
       <p>
         Kayıt olunca bilgilerinin nasıl kullanılacağını{" "}
         <Link href="/aydinlatma" className={textLinkClass}>

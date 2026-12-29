@@ -24,6 +24,7 @@ const pages: Record<string, Row> = {
   "/aydinlatma": open,
   "/icon.svg": open,
   "/kayit": open,
+  "/nasil-calisir": open,
   "/kayit/onay": open,
   "/parola-yenile": open,
   "/parolami-unuttum": open,

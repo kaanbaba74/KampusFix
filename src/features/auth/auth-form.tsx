@@ -19,11 +19,14 @@ export function AuthForm({
   fields,
   submitLabel,
   hidden = {},
+  children,
 }: {
   action: AuthFormAction;
   fields: AuthField[];
   submitLabel: string;
   hidden?: Record<string, string>;
+  /** Alanların üstünde, formun içinde görünür. */
+  children?: React.ReactNode;
 }) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -43,6 +46,7 @@ export function AuthForm({
       {Object.entries(hidden).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}
+      {children}
       {fields.map(({ name, label, autoComplete, hint }) => (
         <TextField
           key={name}

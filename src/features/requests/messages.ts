@@ -1,6 +1,9 @@
 export const requestMessages = {
   created: "Talebin açıldı. Durumunu bu sayfadan izleyebilirsin.",
   checkFields: "Talep gönderilmedi. İşaretli alanları düzeltip tekrar gönder.",
+  checkDraft: "İşaretli alanları düzeltip tekrar dene.",
+  draftNotSaved: "Tarayıcın yazdıklarını saklamaya izin vermiyor. Önce giriş yap, sonra panelden yeni talep aç.",
+  draftReady: "Yazdıkların burada. Önceliği seç, istersen fotoğraf ekle ve gönder.",
   invalidForm: "Form okunamadı. Tekrar gönder; olmazsa sayfayı yenile.",
   tooManyRequests: "Kısa sürede çok fazla talep gönderdin. 15 dakika sonra tekrar dene.",
   tooManyPhotos: "Kısa sürede çok fazla fotoğraf gönderdin. 15 dakika sonra tekrar dene veya talebi fotoğrafsız gönder.",

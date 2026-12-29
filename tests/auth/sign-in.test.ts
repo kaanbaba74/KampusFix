@@ -54,6 +54,17 @@ describe("giriş", () => {
     expect(await requireUser()).toEqual({ id: userId, email });
   });
 
+  it("bekleyen talebi olan öğrenciyi yeni talebe, diğer rolleri panele götürür; formdaki adres kullanılmaz", async () => {
+    const enter = (devam: string) => submit({ email, password, devam });
+    fake.roles.set(userId, "student");
+    await expect(enter("talep")).rejects.toMatchObject({ to: "/panel/talepler/yeni" });
+    await expect(enter("https://evil.example")).rejects.toMatchObject({ to: "/panel" });
+    fake.roles.set(userId, "staff");
+    await expect(enter("talep")).rejects.toMatchObject({ to: "/panel" });
+    fake.roles.delete(userId);
+    await expect(enter("talep")).rejects.toMatchObject({ to: "/panel" });
+  });
+
   it("hesap yok, parola yanlış ve e-posta onaysız durumları aynı yanıtı alır", async () => {
     const messages = [
       await submit({ email: "yok@example.test", password }),

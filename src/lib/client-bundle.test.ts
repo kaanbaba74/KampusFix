@@ -35,8 +35,8 @@ const reaching = (name: string) =>
   clientFiles.filter((file) => reaches(file, name)).map((file) => relative(root, file).replaceAll("\\", "/")).sort();
 
 describe("tarayıcıya giden kod", () => {
-  it("Zod'u yalnızca iki uzun form yükler", () => {
-    expect(reaching("zod")).toEqual(["features/requests/comment-form.tsx", "features/requests/request-form.tsx"]);
+  it("Zod'u yalnızca talep ve yorum formları yükler", () => {
+    expect(reaching("zod")).toEqual(["features/requests/comment-form.tsx", "features/requests/quick-request-form.tsx", "features/requests/request-form.tsx"]);
   });
 
   it("Supabase ve sunucu modülü içermez", () => {

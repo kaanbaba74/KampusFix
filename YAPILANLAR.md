@@ -1591,3 +1591,15 @@ Tarih: 29 Aralık 2026
 - Kontrol: lint, typecheck, 818 test ve 51 tarayıcı testi geçti.
 - Kullanıcı yayındaki paneli gördü ve beğendi. İsteğiyle yarım duran yerler genişletildi: yeni talep formu iki sütun, yorum kutusu tam genişlik, bir veya iki talep varken kartlar satırı doldurur. Kontrol: lint, typecheck, 818 test, 51 tarayıcı testi.
 - Profil sayfası iki kart yan yana, kullanıcı detayı tam genişlik oldu (kullanıcı isteği). Kontrol: lint, typecheck, 818 test, 51 tarayıcı testi.
+
+## Ana sayfadan arıza bildirme (`tasarim/hizli-bildirim` dalı)
+
+Tarih: 29 Aralık 2026
+
+- Oturumsuz ziyaretçi ana sayfada kategori, konum, başlık ve açıklamayı yazar; "Devam et" girişe götürür. Öğrenci girişten sonra dolu gelen yeni talep formuna gider, önceliği ve isterse fotoğrafı ekleyip gönderir. Diğer roller panele gider.
+- Yazılanlar girişten önce sunucuya gönderilmez; yalnızca o sekmenin `sessionStorage` alanında durur. Talep açılınca ve çıkışta silinir. Veritabanı, RLS, CSP ve `createRequest` değişmedi.
+- Girişteki `devam` alanı adres taşımaz; yalnızca sabit yeni talep sayfasını seçer (açık yönlendirme yok).
+- "Nasıl çalışır?" ve durum açıklamaları `/nasil-calisir` sayfasına taşındı.
+- Sayfa geçişleri 300 ms'lik yumuşak bir belirmeyle açılır; "hareketi azalt" ayarında animasyon görünmez.
+- Sınır: e-posta onayı başka sekmede açılırsa taslak oraya taşınmaz; ilk sekmeye dönüp giriş yapmak gerekir.
+- Kontrol: lint, typecheck, 826 test ve 53 tarayıcı testi geçti (tarayıcı testleri Edge yerine Chromium ile).

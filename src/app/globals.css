@@ -87,6 +87,14 @@
 
   --radius-control: 0.75rem;
   --radius-card: 1rem;
+
+  --animate-page-in: page-in 300ms ease-out;
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
 }
 
 @layer base {

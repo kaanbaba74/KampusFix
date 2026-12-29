@@ -3,7 +3,7 @@ import { addPerson, expect, password, signIn, test } from "./app";
 test("kayıt, e-posta onayı, ilk giriş ve çıkış", async ({ app: { fake }, page }) => {
   const email = `yeni-${crypto.randomUUID().slice(0, 8)}@example.test`;
   await page.goto("/");
-  await page.getByRole("main").getByRole("link", { name: "Kayıt ol" }).click();
+  await page.getByRole("banner").getByRole("link", { name: "Kayıt ol" }).click();
   // Aydınlatma metni kayıttan önce okunabilir; veri sorumlusu ve başvuru adresi görünür.
   await page.getByRole("main").getByRole("link", { name: "aydınlatma metninde" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Aydınlatma metni");
@@ -52,6 +52,8 @@ test("parola sıfırlama: eski oturum ve eski parola geçersiz olur, bağlantı 
 
   await page.goto("/giris");
   await page.getByRole("link", { name: "Parolamı unuttum" }).click();
+  // Giriş sayfasında da aynı adlı alan var; yeni sayfa beklenir.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Parolamı unuttum");
   await page.getByLabel("E-posta").fill(person.email);
   await page.getByRole("main").getByRole("button").click();
   await expect(page.getByText("İsteğini aldık.")).toBeVisible();

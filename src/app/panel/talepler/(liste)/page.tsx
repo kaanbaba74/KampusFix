@@ -5,6 +5,7 @@ import { buttonClass, chipClass, currentChipClass } from "@/components/ui/button
 import { Icon } from "@/components/ui/icon";
 import { FocusedNotice } from "@/components/ui/focused-notice";
 import { textLinkClass } from "@/components/ui/text-link-class";
+import { ClearDraft } from "@/features/requests/draft-notice";
 import { statusLabels } from "@/features/requests/labels";
 import { requestMessages } from "@/features/requests/messages";
 import { getOwnRequestPage } from "@/features/requests/own-requests";
@@ -34,7 +35,12 @@ export default async function RequestsPage({
           Yeni talep
         </Link>
       </div>
-      {params.bildirim === "talep-acildi" && <FocusedNotice>{requestMessages.created}</FocusedNotice>}
+      {params.bildirim === "talep-acildi" && (
+        <>
+          <ClearDraft />
+          <FocusedNotice>{requestMessages.created}</FocusedNotice>
+        </>
+      )}
       <nav aria-label="Duruma göre süz">
         <ul className="flex flex-wrap gap-2">
           {[undefined, ...requestStatuses].map((status) => {

@@ -40,11 +40,16 @@ export async function signIn(_state: AuthFormState, formData: FormData): Promise
   if (await isRateLimited("signIn", input.data.email)) return failedForm(formData, authMessages.tooManyRequests);
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword(input.data);
+  const { data, error } = await supabase.auth.signInWithPassword(input.data);
   if (error) {
     if (wrongCredentials.includes(error.code ?? "")) return failedForm(formData, authMessages.signInFailed);
     logAuthError("signIn", error);
     return failedForm(formData, accountNeutralProblem(error) ?? authMessages.unavailable);
+  }
+  // Formdaki değer adres değildir, yalnızca bu sabit sayfayı seçer. Talebi yalnızca öğrenci açabilir; yetkiyi sayfa yine kendisi denetler.
+  if (formData.get("devam") === "talep") {
+    const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+    if (profile?.role === "student") redirect("/panel/talepler/yeni");
   }
   redirect("/panel");
 }

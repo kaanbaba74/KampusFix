@@ -11,6 +11,8 @@ const axeSource = readFileSync(createRequire(fromEslint.resolve("eslint-plugin-j
 type AxeResult = { violations: { id: string; nodes: { target: string[] }[] }[] };
 
 async function expectAccessible(page: Page, name: string) {
+  // Belirme animasyonu sürerken renkler yarı saydamdır; bitince ölçülür.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map(({ finished }) => finished)));
   await page.evaluate(axeSource);
   const violations = await page.evaluate(async () => {
     const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
@@ -40,7 +42,7 @@ function fill(fake: FakeSupabase, owner: string, viewer: string) {
 }
 
 const pagesOf: Record<Role | "anon", (fake: FakeSupabase, viewer: string) => string[]> = {
-  anon: () => ["/", "/aydinlatma", "/giris?durum=giris-gerekli", "/kayit", "/kayit/onay", "/parolami-unuttum", "/parola-yenile?code=x", "/yok"],
+  anon: () => ["/", "/nasil-calisir", "/aydinlatma", "/giris?durum=giris-gerekli", "/kayit", "/kayit/onay", "/parolami-unuttum", "/parola-yenile?code=x", "/yok"],
   student: (fake, me) => ["/panel", "/panel/talepler", "/panel/talepler/yeni", "/panel/bildirimler", "/panel/profil", fill(fake, me, me)],
   staff: (fake, me) => ["/panel", "/panel/personel", "/panel/bildirimler", "/panel/profil", fill(fake, addPerson(fake, "student").id, me)],
   admin: (fake, me) => {

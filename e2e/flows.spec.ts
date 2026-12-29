@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { picture } from "../tests/auth/photos";
 import { addPerson, addRequest, expect, password, signIn, test } from "./app";
 
@@ -135,4 +136,63 @@ test("yönetici: yanlış parolayla rol değişmez, doğru parolayla değişir v
   const entry = page.getByRole("list", { name: "Denetim kayıtları" }).getByRole("listitem").first();
   await expect(entry).toContainText("Ekin Aday");
   await expect(entry).toContainText("Ada Yönetici");
+});
+
+/** Ana sayfadaki formu doldurup girişe geçer. */
+async function writeDraft(page: Page, title: string) {
+  await page.goto("/");
+  await page.getByLabel("Başlık").fill(title);
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByLabel("Kategori")).toBeFocused();
+  await expect(page.getByLabel("Başlık")).toHaveValue(title);
+  await page.getByLabel("Kategori").selectOption("Elektrik");
+  await page.getByLabel("Konum").fill("Kütüphane, 1. kat");
+  await page.getByLabel("Açıklama").fill("Okuma salonundaki lamba yanmıyor.");
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page).toHaveURL(/\/giris$/);
+  await expect(page.getByText("Talebin hazır.")).toBeVisible();
+}
+
+async function enter(page: Page, email: string) {
+  await page.getByLabel("E-posta").fill(email);
+  await page.getByLabel("Parola", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Giriş yap" }).click();
+}
+
+test("ziyaretçi: ana sayfada yazar, giriş yapar, dolu formu gönderir; taslak silinir", async ({ app: { fake }, page }) => {
+  const person = addPerson(fake, "student");
+  const mine = () => fake.requests.filter(({ created_by }) => created_by === person.id);
+  const calls = fake.state.calls.length;
+  await writeDraft(page, "Girişsiz yazılan talep");
+  // Girişten önce hiçbir şey sunucuya veya veritabanına gitmez.
+  expect(JSON.stringify(fake.state.calls.slice(calls))).not.toContain("Girişsiz");
+  await page.getByRole("link", { name: "Kayıt ol" }).last().click();
+  await expect(page.getByText("Yazdığın talep bu sekmede bekliyor.")).toBeVisible();
+  await page.goBack();
+  await enter(page, person.email);
+
+  await expect(page).toHaveURL(/\/panel\/talepler\/yeni$/);
+  await expect(page.getByText("Yazdıkların burada.")).toBeVisible();
+  await expect(page.getByLabel("Kategori")).toHaveValue("electrical");
+  await expect(page.getByLabel("Konum")).toHaveValue("Kütüphane, 1. kat");
+  await page.reload();
+  await expect(page.getByLabel("Başlık")).toHaveValue("Girişsiz yazılan talep");
+  await expect(page.getByLabel("Açıklama")).toHaveValue("Okuma salonundaki lamba yanmıyor.");
+  expect(mine()).toHaveLength(0);
+  await page.getByRole("button", { name: "Talebi gönder" }).click();
+  await expect(page.getByText("Talebin açıldı.")).toBeFocused();
+  expect(mine()).toHaveLength(1);
+  await page.goto("/panel/talepler/yeni");
+  await expect(page.getByLabel("Başlık")).toHaveValue("");
+});
+
+test("ziyaretçi taslağı: personel panele gider, çıkış yapınca taslak silinir", async ({ app: { fake }, page }) => {
+  await writeDraft(page, "Personelin yazdığı");
+  await enter(page, addPerson(fake, "staff").email);
+  await expect(page).toHaveURL(/\/panel$/);
+  await page.getByRole("button", { name: "Çıkış yap" }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/durum=cikis$/);
+  await expect.poll(() => page.evaluate(() => sessionStorage.length)).toBe(0);
+  await page.goto("/giris");
+  await expect(page.getByText("Talebin hazır.")).toHaveCount(0);
 });
